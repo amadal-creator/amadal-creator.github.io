@@ -94,7 +94,7 @@ The spoken text must total about ${target()} words. If you reach your limit, sto
 Start each chapter with a line: [[CHAPTER]] its short name
 then use exactly this layout:\n${FORMAT}
 After the last chapter add [[SOURCES]] and one line for each new fact: the fact | https link`};
-const FORMAT=`Use exactly this layout, with the markers in English and nothing outside it:
+const FORMAT=`Use exactly this layout, with the markers in English, everything else (also what is under SHOW and CHECK) in the language of the script, and nothing outside it:
 [[SAY]]
 the spoken words only, in paragraphs
 [[SHOW]]
@@ -109,7 +109,7 @@ const share=i=>{const n=P.beats.length;return Math.max(35,Math.round(target()*(n
 
 const strip=t=>t.replace(/[\u200e\u200f\u202a-\u202e]/g,'').replace(/\*\*/g,'');
 const chapterOf=t=>{t=strip(t);const cut=(a,b)=>{const i=t.indexOf(`[[${a}]]`);if(i<0)return'';const r=t.slice(i+a.length+4),ends=b.map(x=>r.indexOf(`[[${x}]]`)).filter(x=>x>=0);return r.slice(0,ends.length?Math.min(...ends):undefined).trim()};
- const lines=s=>s.split('\n').map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(x=>x&&!/^(none|nothing|والو|لا شيء)\.?$/i.test(x)).slice(0,12),all=['SAY','SHOW','FACTS','CHECK','END','CHAPTER','SOURCES'];
+ const lines=s=>s.split('\n').map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(x=>x&&!/^\[?(none|nothing|والو|لا شيء|لا يوجد شيء)(\s+(to (verify|check)|required|يحتاج).*)?\.?\]?$/i.test(x)).slice(0,12),all=['SAY','SHOW','FACTS','CHECK','END','CHAPTER','SOURCES'];
  let text=cut('SAY',all.slice(1));if(!text&&!t.includes('[['))text=t.trim();return{text,visuals:lines(cut('SHOW',['FACTS','CHECK','END','CHAPTER','SOURCES','SAY'])),refs:[...new Set(cut('FACTS',['CHECK','END','CHAPTER','SOURCES','SAY']).match(/F\d+/g)||[])],check:lines(cut('CHECK',['END','CHAPTER','SOURCES','SAY','FACTS'])),ended:t.includes('[[END]]')||t.includes('[[CHECK]]')}};
 const blank=b=>({name:b.name,text:'',visuals:[],refs:[],check:[],lock:false,state:'empty'});
 
@@ -165,10 +165,14 @@ const act={
  localRm:async()=>{AI.local.stop();await AI.local.remove($('#lm').value);draw();say('تمسح النموذج من الجهاز.')}};
 const ERRL=e=>AI.error(e)+(e?.detail?` (${e.detail.slice(0,120)})`:'');
 let del=false;
+// ملي كنطلبو التكملة، النماذج الصغار كيعاودو نفس الجمل. كنخليو غير الجديد
+const fresh=(t,old)=>{const has=letters2(old);return t.split('\n').map(p=>(p.match(/[^.!?؟]+[.!?؟]*\s*/g)||[]).filter(x=>words(x)<5||!has.includes(letters2(x))).join('').trim()).filter(p=>words(p)>4).join('\n\n')};
+const letters2=t=>String(t).replace(/[^\p{L}\p{N}]/gu,'');
 async function one(i,signal,c,live){const w=share(i),nm=`الجزء ${i+1} من ${P.beats.length}: ${P.beats[i].name}`;c.state='part';let full='';
  const show=t=>{const x=chapterOf(t).text;if(live&&x){c.text=(full?full+'\n\n':'')+x;const a=$(`#ch${i}`);if(a){a.value=c.text;grow(a)}}say(`كنكتبو ${nm}. ${words((full||'')+' '+x)} كلمة من ${w}`)};
  try{say(`كنكتبو ${nm}...`);
   for(let k=0;k<3;k++){const r=await AI.text(Q.chapter(i,full),{signal,onText:show}),x=chapterOf(r.text);if(!x.text)throw{code:'net'};
+   if(full){x.text=fresh(x.text,full);if(!x.text)break}
    full=(full?full+'\n\n':'')+x.text;c.text=full;c.visuals=[...new Set([...c.visuals,...x.visuals])];c.refs=[...new Set([...c.refs,...x.refs])].filter(f=>+f.slice(1)<=P.facts.length);c.check=[...new Set([...c.check,...x.check])];c.engine=r.engine;
    if(words(full)>=w*.75&&!r.cut)break}
   c.state=words(full)>=w*.5?'done':'part';if(live)await flush()}
