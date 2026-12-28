@@ -66,6 +66,10 @@ The other two use two other methods from this list, whichever fit best:\n${Objec
 Different means a different opening, order and payoff, with the same facts. For each, give ${beatsN()} beats that cover the whole video, in order, including the opening and the ending.
 ${TRUTH}
 Write every value in simple Moroccan Darija. Reply with only this JSON: {"angles":[{"name":"short name","method":"key from the list","angle":"what makes it different, one sentence","payoff":"what the viewer gets at the end","beats":[{"name":"short chapter name","purpose":"what changes for the viewer here","question":"what the viewer is asking now","facts":["F1"],"visual":"what we can film or show"}]}]}`,
+angle:k=>`You plan one video for a Moroccan creator. ${brief()}
+Tell it with this method: ${METHODS[k].how}
+Make exactly ${beatsN()} beats that cover the whole video, in order, including the opening and the ending. Every value is one short sentence in simple Moroccan Darija.
+Reply with only this JSON: {"name":"short name","angle":"what makes this way of telling different","payoff":"what the viewer gets at the end","beats":[{"name":"chapter name, 2 to 5 words","purpose":"what the viewer learns here","facts":["F1"]}]}`,
 chapter:(i,more)=>{const b=P.beats[i],w=share(i),prev=P.chapters.slice(0,i).map(c=>c.text).filter(Boolean).join('\n');
 return`You write the words a Moroccan creator will say on camera. This is the script itself, not advice and not an outline.
 ${VOICE()}
@@ -113,13 +117,20 @@ const blank=b=>({name:b.name,text:'',visuals:[],refs:[],check:[],lock:false,stat
 const run=async f=>{if(busy)return;busy=new AbortController();draw();try{await f(busy.signal)}catch(e){say(AI.error(e),e?.code!=='cancelled'&&e?.name!=='AbortError')}busy=null;await flush();draw()};
 const need=()=>{if(AI.engine())return true;say(AI.error({code:'none'}),true);$('.eng')?.setAttribute('open','');return false};
 const str=(v,n)=>String(v??'').trim().slice(0,n);
+// شي نماذج كيرجعو نص المعلومة فبلاصة الرقم ديالها
+const letters=t=>String(t).replace(/[^\p{L}\p{N}]/gu,'').slice(0,24);
+const factId=f=>{const m=String(f).match(/^\W*F(\d+)\b/);if(m)return P.facts[m[1]-1]?'F'+m[1]:'';const i=letters(f).length>9?P.facts.findIndex(x=>letters(x.text)===letters(f)):-1;return i<0?'':'F'+(i+1)};
+// النموذج الصغير ما كيقدرش يكمل 3 خطط فجواب واحد، داكشي علاش كنطلبو وحدة بوحدة
+const anglesOneByOne=async signal=>{const angles=[],keys=[P.method,...['investigation','moment','experiment'].filter(k=>k!==P.method)].slice(0,3);
+ for(const[n,k]of keys.entries()){say(`كنفكرو فالطريقة ${n+1} من ${keys.length}: ${METHODS[k].n}...`);for(let go=0;go<2;go++){try{angles.push({...(await AI.json(Q.angle(k),{signal})).value,method:k});break}catch(e){if(e?.code!=='invalid_json')throw e}}}
+ return{value:{angles}}};
 const act={
  research:()=>need()&&run(async signal=>{say('كنقلبو على المعلومات فالويب. هادي تقدر تاخد دقيقة...');const r=await AI.json(Q.research(),{signal,search:true}),v=r.value,seen=new Set(r.sources.map(s=>s.url)),names=r.sources.map(s=>(s.title+' '+host(s.url)).toLowerCase()).join(' ');
   const add=(Array.isArray(v.facts)?v.facts:[]).slice(0,14).map(f=>({text:str(f?.text,500),url:safe(f?.url),title:str(f?.title,160),date:str(f?.date,20),by:'web'})).filter(f=>f.text&&!P.facts.some(x=>x.text===f.text));
   for(const f of add)f.open=!(f.url&&(seen.has(f.url)||names.includes(host(f.url))));P.facts.push(...add);P.unknown=[...new Set([...P.unknown,...(v.conflicts||[]).map(x=>'المصادر ما متافقينش: '+str(x,300)),...(v.unknown||[]).map(x=>str(x,300))])].slice(0,12);
   P.sources=r.sources.slice(0,20);say(add.length?`زدنا ${add.length} معلومات بالمصادر. قراهم وحيد اللي ما عجبكش.`:'ما لقينا والو جديد. زيد مقال بيدك.',!add.length)}),
- angles:()=>need()&&run(async signal=>{say('كنفكرو ف3 ديال الطرق باش تتحكى...');const r=await AI.json(Q.angles(),{signal});
-  const a=(r.value.angles||[]).slice(0,3).map(x=>({name:str(x?.name,90),method:METHODS[x?.method]?x.method:P.method,angle:str(x?.angle,400),payoff:str(x?.payoff,300),beats:(x?.beats||[]).slice(0,12).map(b=>({name:str(b?.name,90),purpose:str(b?.purpose,300),question:str(b?.question,200),facts:(b?.facts||[]).filter(f=>/^F\d+$/.test(f)),visual:str(b?.visual,300)})).filter(b=>b.name)})).filter(x=>x.beats.length>1);
+ angles:()=>need()&&run(async signal=>{say('كنفكرو ف3 ديال الطرق باش تتحكى...');const r=AI.engine()==='local'?await anglesOneByOne(signal):await AI.json(Q.angles(),{signal});
+  const a=(r.value.angles||[]).slice(0,3).map(x=>({name:str(x?.name,90),method:METHODS[x?.method]?x.method:P.method,angle:str(x?.angle,400),payoff:str(x?.payoff,300),beats:(x?.beats||[]).slice(0,12).map(b=>({name:str(b?.name,90),purpose:str(b?.purpose,300),question:str(b?.question,200),facts:[...new Set([].concat(b?.facts||[]).map(factId).filter(Boolean))],visual:str(b?.visual,300)})).filter(b=>b.name)})).filter(x=>x.beats.length>1);
   if(a.length<2)throw{code:'invalid_json'};P.angles=a;say('ختار الطريقة اللي عجباتك. القديم ما كيتمسحش.')}),
  use:i=>{const a=P.angles[i];if(P.chapters.some(c=>c.text))snap(`قبل "${a.name}"`);P.angle={name:a.name,angle:a.angle,payoff:a.payoff};P.method=a.method;P.beats=structuredClone(a.beats);P.chapters=P.beats.map(blank);P.hooks=[];prop=null;keep();draw();say('الخطة واجدة. بدل فيها إلا بغيتي، ومن بعد كتب السكريبت.')},
  write:()=>{if(!need())return;if(!P.beats.length)return say('ختار طريقة هي الأولى، ولا زيد الأجزاء بيدك.',true);run(async signal=>{
