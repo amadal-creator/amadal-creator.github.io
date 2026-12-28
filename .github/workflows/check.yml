@@ -1,0 +1,28 @@
+name: Check article reading
+on:
+  push:
+    branches: [check-articles]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q -r scripts/requirements.txt
+      - run: |
+          git fetch -q --depth 1 origin data && git show FETCH_HEAD:data/signals.json > /tmp/s.json
+          cd scripts && python - <<'P'
+          import json, weekly
+          c=json.load(open('../config/sources.json')); hosts={f['id']:f['hosts'] for f in c['feeds'] if f.get('enabled')}
+          items=json.load(open('/tmp/s.json'))['items']; n={}
+          for i in items:
+              if i['type']!='news' or i['source'] not in hosts or n.get(i['source'],0)>=2: continue
+              n[i['source']]=n.get(i['source'],0)+1
+              try: t=weekly.read_article(i['url'],hosts[i['source']]); print('RESULT',i['source'],len(t),repr(t[:90]))
+              except Exception as e: print('RESULT',i['source'],'ERR',e)
+          P

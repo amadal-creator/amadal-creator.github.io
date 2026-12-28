@@ -149,6 +149,7 @@ def update(premises: list[dict], signals: dict, earlier: dict, curated: dict, no
               [w["dropped"] for w in curated.get("weeks", []) if w.get("dropped")]
     ideas = build(premises, signals, history, current, start)
     return {"schema": 1, "updated_at": stamp(now), "signals_at": signals.get("collected_at"),
+            **({"weekly": earlier["weekly"]} if earlier.get("weekly") else {}),
             "weeks": weeks + [{"start": start, "ideas": ideas}]}
 
 
