@@ -1,0 +1,423 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-28T18:34:09Z",
+ "signals_at": "2026-12-28T18:34:06Z",
+ "weeks": [
+  {
+   "start": "2026-12-28",
+   "ideas": [
+    {
+     "id": "w2026-12-28-water-day",
+     "premise": "water-day",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "water",
+     "tag": "near",
+     "kind": "تجربة",
+     "time": "4 أيام",
+     "method": "experiment",
+     "title": "شحال ديال الما كنضيعو فالنهار؟ حسبتها قطرة بقطرة",
+     "titles": [
+      "شحال ديال الما كنضيعو فالنهار؟ حسبتها قطرة بقطرة",
+      "عشت نهار ب50 لتر ديال الما"
+     ],
+     "question": "شحال ديال الما كتستهلك دار وحدة فالنهار، وفين كيمشي أكثر؟",
+     "why": "تجربة تقدر تديرها فالدار بسطل وعداد، وكلشي عندو روبيني.",
+     "footage": "العداد ديال الما، سطولة مرقمين، الحمام والكوزينة.",
+     "unknown": "الرقم ديالك ماشي هو المعدل ديال المغاربة. قلب على الرقم الرسمي قبل ما تقارن.",
+     "next": "قرا العداد ديال الما دابا، وعاود قراه غدا فنفس الساعة.",
+     "signals": [
+      {
+       "url": "https://trends.google.com/trends/explore?q=%D8%B3%D8%AF&geo=MA&date=now+7-d",
+       "title": "سد",
+       "source": "Google Trends المغرب",
+       "type": "trend",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "سد"
+       ],
+       "volume": "200+"
+      },
+      {
+       "url": "https://fr.hespress.com/501788-dessalement-de-nouveaux-projets-en-preparation.html",
+       "title": "Dessalement : de nouveaux projets en préparation",
+       "source": "Hespress FR",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "dessalement"
+       ]
+      },
+      {
+       "url": "https://www.aljazeera.net/news/2026/12/28/%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86-%d9%81%d9%8a-2026-%d8%a3%d9%85%d8%b7%d8%a7%d8%b1-%d8%b9%d9%86%d8%af-%d8%a3%d8%af%d9%86%d9%89-%d9%85%d8%b3%d8%aa%d9%88%d9%89-%d9%85%d9%86%d8%b0-42",
+       "title": "السودان في 2026.. أمطار عند أدنى مستوى منذ 42 عاما وجفاف يضرب الحقول والمراعي",
+       "source": "الجزيرة نت",
+       "type": "news",
+       "region": "arab",
+       "date": "2026-12-28",
+       "matched": [
+        "جفاف"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-rent-math",
+     "premise": "rent-math",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "home",
+     "tag": "near",
+     "kind": "حساب وتحقيق",
+     "time": "4 أيام",
+     "method": "investigation",
+     "title": "علاش الديور خاويين والناس ما لقاوش فين يسكنو؟",
+     "titles": [
+      "علاش الديور خاويين والناس ما لقاوش فين يسكنو؟",
+      "شكون ساد هاد الديور كاملين؟"
+     ],
+     "question": "كيفاش يقدرو يكونو ديور خاويين وناس كيقلبو على السكن فنفس الوقت؟",
+     "why": "سؤال كيمس الشباب والجالية بجوج، وكيتصور فأي حومة.",
+     "footage": "واجهات ديال عمارات، إعلانات الكراء، هضرة مع سمسار وكاري.",
+     "unknown": "سبب الخوا كيختالف من دار لدار. قلب على إحصاء رسمي قبل ما تعمم.",
+     "next": "حسب فزنقتك شحال من شقة مسدودة، وصور غير الواجهات بلا سميات.",
+     "signals": [
+      {
+       "url": "https://trends.google.com/trends/explore?q=%D9%85%D8%B3%D9%83%D9%86&geo=MA&date=now+7-d",
+       "title": "مسكن",
+       "source": "Google Trends المغرب",
+       "type": "trend",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "مسكن"
+       ],
+       "volume": "200+"
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-tax-freelance",
+     "premise": "tax-freelance",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "work",
+     "tag": "near",
+     "kind": "شرح",
+     "time": "3 أيام",
+     "method": "explainer",
+     "title": "خدام مع راسك فالمغرب؟ ها فين كتمشي فلوسك",
+     "titles": [
+      "خدام مع راسك فالمغرب؟ ها فين كتمشي فلوسك",
+      "شحال كيبقى ليك من 10.000 درهم إلا كنتي فريلانسر؟"
+     ],
+     "question": "من كل 1000 درهم كيربحها فريلانسر، شحال كيبقى فجيبو؟",
+     "why": "كتعرف هاد العالم من الداخل، والشرح بالموشن كيبسطو.",
+     "footage": "شاشة، فاتورة تجريبية، موشن ديال التقسيم.",
+     "unknown": "القوانين كيتبدلو كل عام. راجع النص الرسمي ديال 2027 قبل ما تسجل.",
+     "next": "حمل النسخة الجديدة ديال القانون وقلب على الجزء ديال المقاول الذاتي.",
+     "signals": [
+      {
+       "url": "https://www.hespress.com/%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a7-%d8%aa%d8%a8%d8%ad%d8%ab-%d9%85%d9%88%d8%a7%d9%83%d8%a8%d8%a9-%d9%85%d9%82%d8%a7%d9%88%d9%84%d8%a7%d8%aa-%d9%85%d8%ba%d8%b1%d8%a8%d9%8a%d8%a9-1862846.html",
+       "title": "ألمانيا تبحث مواكبة مقاولات مغربية",
+       "source": "هسبريس",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "مقاولات"
+       ]
+      },
+      {
+       "url": "https://fr.hespress.com/501835-ir-is-tva-ce-que-change-la-loi-de-finances-2027.html",
+       "title": "IR, IS, TVA : Ce que change la loi de finances 2027",
+       "source": "Hespress FR",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "tva"
+       ]
+      },
+      {
+       "url": "https://www.yabiladi.com/articles/details/211732/publie-code-general-impots-actualise.html",
+       "title": "La DGI publie le Code général des impôts actualisé pour 2027",
+       "source": "Yabiladi",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "impots"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-vote-first",
+     "premise": "vote-first",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "life",
+     "tag": "new",
+     "kind": "شرح إنساني",
+     "time": "3 أيام",
+     "method": "explainer",
+     "title": "شنو كيوقع للورقة من بعد ما تحطها فالصندوق؟",
+     "titles": [
+      "شنو كيوقع للورقة من بعد ما تحطها فالصندوق؟",
+      "تبعت الورقة من الصندوق حتى للنتيجة"
+     ],
+     "question": "كيفاش كيتحسبو الأصوات، خطوة بخطوة، بلا ما نهضرو على حتى حزب؟",
+     "why": "شرح محايد بالموشن، وقليل اللي كيديرو.",
+     "footage": "موشن ديال الخطوات، النص القانوني على الشاشة.",
+     "unknown": "راجع القانون الرسمي وتفادى أي اقتراح ديال التصويت.",
+     "next": "قرا الجزء الرسمي ديال الفرز وكتبو ف6 ديال الجمل.",
+     "signals": [
+      {
+       "url": "https://fr.hespress.com/502107-chambres-professionnelles-le-31-decembre-2026-dernier-delai-pour-sinscrire-sur-les-listes-electorales.html",
+       "title": "Chambres professionnelles : le 31 décembre 2026, dernier délai pour s’inscrire sur les listes électorales",
+       "source": "Hespress FR",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "electorales",
+        "listes"
+       ]
+      },
+      {
+       "url": "https://www.yabiladi.com/articles/details/211725/listes-electorales-demandes-d-inscription-ouvertes.html",
+       "title": "Listes électorales : les demandes d’inscription ouvertes jusqu’au 31 décembre",
+       "source": "Yabiladi",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "electorales",
+        "listes"
+       ]
+      },
+      {
+       "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261228-%D8%B5%D8%B1%D8%A8%D9%8A%D8%A7-%D9%81%D9%88%D8%B2-%D9%83%D8%A7%D8%B3%D8%AD-%D9%84%D9%85%D8%B1%D8%B4%D8%AD-%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D9%83%D8%B1%D8%A9",
+       "title": "صربيا: فوز كاسح لمرشح \"قائمة الطلاب\" في الانتخابات الرئاسية المبكرة",
+       "source": "فرانس 24",
+       "type": "news",
+       "region": "arab",
+       "date": "2026-12-28",
+       "matched": [
+        "انتخابات"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-border-history",
+     "premise": "border-history",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "archive",
+     "tag": "new",
+     "kind": "قصة ديال التاريخ",
+     "time": "4 أيام",
+     "method": "archive",
+     "title": "13 يوم قريب تبدا فيهم حرب نووية. شنو دار المغرب؟",
+     "titles": [
+      "13 يوم قريب تبدا فيهم حرب نووية. شنو دار المغرب؟",
+      "نهار العالم كامل حبس النفس"
+     ],
+     "question": "شنو كان كيتكتب فالجرائد ديالنا فديك الأيام ديال 1962؟",
+     "why": "حدث عالمي معروف، والسؤال المغربي هو الجديد.",
+     "footage": "أرشيف مرخص، جرائد قدام، خريطة بالموشن.",
+     "unknown": "يقدر ما يكون حتى دور مباشر للمغرب. إلا ما لقيتيش وثيقة، قولها فالفيديو.",
+     "next": "قلب فأرشيف ديال الجرائد على أعداد أكتوبر 1962.",
+     "signals": [
+      {
+       "url": "https://www.yabiladi.com/articles/details/211766/polisario-condamne-l-attaque-americaine-contre.html",
+       "title": "Le Polisario condamne l’attaque américaine contre Cuba, l’Algérie garde le silence",
+       "source": "Yabiladi",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "cuba"
+       ]
+      },
+      {
+       "url": "https://www.hespress.com/%d8%a7%d9%84%d9%83%d8%aa%d8%a7%d8%a8-%d9%8a%d9%86%d8%af%d8%af-%d8%a8%d9%87%d8%ac%d9%88%d9%85-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7-%d8%b9%d9%84%d9%89-%d9%83%d9%88%d8%a8%d8%a7-1863023.html",
+       "title": "\"الكتاب\" يندد بالهجوم الأمريكي على كوبا",
+       "source": "هسبريس",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "كوبا"
+       ]
+      },
+      {
+       "url": "https://fr.hespress.com/502122-cuba-annonce-la-rupture-de-ses-relations-diplomatiques-avec-les-etats-unis.html",
+       "title": "Cuba annonce la rupture de ses relations diplomatiques avec les Etats-Unis",
+       "source": "Hespress FR",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "cuba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-fame-price",
+     "premise": "fame-price",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "culture",
+     "tag": "new",
+     "kind": "تحليل",
+     "time": "4 أيام",
+     "method": "explainer",
+     "title": "علاش الجدل كيدوز أكثر من الخدمة؟",
+     "titles": [
+      "علاش الجدل كيدوز أكثر من الخدمة؟",
+      "شنو كيبقى من الجدل من بعد سيمانة؟"
+     ],
+     "question": "علاش كنتبعو الجدل، وشكون كيربح من التعليق ديالنا؟",
+     "why": "تقدر تهضر على النظام، بلا ما تحكم على حتى واحد.",
+     "footage": "موشن ديال كيفاش كيمشي الخبر، شاشة، هضرة ديالك.",
+     "unknown": "كاين قضايا باقين عند القضاء. ما تهضرش على شكون الغالط.",
+     "next": "تبع موضوع واحد 3 أيام وكتب شكون زاد شنو.",
+     "signals": [
+      {
+       "url": "https://www.hespress.com/%d8%ac%d8%af%d9%84-%d8%b7%d9%88%d8%b7%d9%88-%d9%8a%d8%b5%d9%84-%d8%a5%d9%84%d9%89-%d8%a7%d9%84%d8%a8%d8%b1%d9%84%d9%85%d8%a7%d9%86-1863028.html",
+       "title": "جدل \"طوطو\" يصل إلى البرلمان",
+       "source": "هسبريس",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "جدل"
+       ]
+      },
+      {
+       "url": "https://fr.hespress.com/502131-le-parquet-dagadir-ouvre-une-enquete-visant-le-rappeur-toto-apres-plusieurs-plaintes.html",
+       "title": "Le parquet d’Agadir ouvre une enquête visant le rappeur Toto après plusieurs plaintes",
+       "source": "Hespress FR",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "rappeur"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-eid-sheep",
+     "premise": "eid-sheep",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "food",
+     "tag": "near",
+     "kind": "تحقيق",
+     "time": "5 أيام",
+     "method": "investigation",
+     "title": "شكون كيربح فالحولي ديال العيد؟",
+     "titles": [
+      "شكون كيربح فالحولي ديال العيد؟",
+      "تبعت الثمن ديال الحولي من الكساب حتى للسوق"
+     ],
+     "question": "فين كيمشي الثمن ديال الحولي ما بين الكساب والشاري؟",
+     "why": "الموضوع كيخلي كل دار تهضر، والجواب كيبان بالحساب.",
+     "footage": "كساب، سوق، شاحنة، موشن ديال التقسيم ديال الثمن.",
+     "unknown": "الناس يقدرو ما يعطيوكش الأرقام. خلي بلاصة ل\"ما بغاش يجاوب\".",
+     "next": "عيط لكساب واحد وسولو شحال كيخسر على راس واحد فالعام.",
+     "signals": [
+      {
+       "url": "https://www.yabiladi.com/articles/details/211741/jeunes-agneaux-pourraient-renforcer-l-offre.html",
+       "title": "De jeunes agneaux pourraient renforcer l’offre de moutons au Maroc pour l’Aïd al-Adha 2027",
+       "source": "Yabiladi",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "agneaux",
+        "moutons"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-mre-italy",
+     "premise": "mre-italy",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "road",
+     "tag": "near",
+     "kind": "شهادات",
+     "time": "5 أيام",
+     "method": "investigation",
+     "title": "شنو ما كيقولوش ليك على أول شتوا فأوروبا؟",
+     "titles": [
+      "شنو ما كيقولوش ليك على أول شتوا فأوروبا؟",
+      "أول شتوا برا: 3 ديال الناس حكاو ليا"
+     ],
+     "question": "شنو أكثر حاجة صدماتهم فالشهور اللولين، وما قالوهاش للدار؟",
+     "why": "كتهضر مع الجالية نيشان، والتسجيل من بعيد كيكفي.",
+     "footage": "تسجيلات بالفيديو من بعيد، تصاور ديالهم بالإذن.",
+     "unknown": "3 ديال الناس ما كيمثلوش الجالية كاملة.",
+     "next": "صيفط لواحد كتعرفو برا سؤال واحد: شنو خبيتي على الوالدين؟",
+     "signals": [
+      {
+       "url": "https://www.yabiladi.com/articles/details/211689/jeune-marocain-perd-main-italie.html",
+       "title": "Un jeune Marocain perd une main en Italie : la police enquête sur une possible agression liée au harcèlement",
+       "source": "Yabiladi",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "italie"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w2026-12-28-ev-morocco",
+     "premise": "ev-morocco",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "tech",
+     "tag": "new",
+     "kind": "شرح",
+     "time": "4 أيام",
+     "method": "explainer",
+     "title": "واش الطوموبيل الكهربائية كتصلح لينا؟",
+     "titles": [
+      "واش الطوموبيل الكهربائية كتصلح لينا؟",
+      "شحال كيكلف طريق طويل بالكهربا؟"
+     ],
+     "question": "شنو كيربح وشنو كيخسر مول الطوموبيل الكهربائية فالمغرب؟",
+     "why": "موضوع جديد عليك، والحساب كيتشرح مزيان بالموشن.",
+     "footage": "محطة شحن، شاشة ديال الخريطة، مقارنة بالأرقام.",
+     "unknown": "الأثمنة كيتبدلو. كتب نهار قريتيهم وفين.",
+     "next": "عيط لواحد عندو وحدة وسولو على أطول طريق دارها.",
+     "signals": [
+      {
+       "url": "https://trends.google.com/trends/explore?q=station+de+recharge&geo=FR&date=now+7-d",
+       "title": "station de recharge",
+       "source": "Google Trends فرنسا",
+       "type": "trend",
+       "region": "world",
+       "date": "2026-12-28",
+       "matched": [
+        "recharge"
+       ],
+       "volume": "2000+"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
