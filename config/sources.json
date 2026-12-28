@@ -1,35 +1,171 @@
 {
-  "window_days": 7,
-  "max_per_source": 40,
-  "trends": [
-    {"id": "trends-ma", "geo": "MA", "name": "Google Trends المغرب", "region": "maroc", "enabled": true},
-    {"id": "trends-fr", "geo": "FR", "name": "Google Trends فرنسا", "region": "world", "enabled": true},
-    {"id": "trends-es", "geo": "ES", "name": "Google Trends إسبانيا", "region": "world", "enabled": true}
-  ],
-  "feeds": [
-    {"id": "hespress", "name": "هسبريس", "region": "maroc", "lang": "ar", "enabled": true,
-     "url": "https://www.hespress.com/feed", "hosts": ["www.hespress.com", "hespress.com"]},
-    {"id": "hespress-fr", "name": "Hespress FR", "region": "maroc", "lang": "fr", "enabled": true,
-     "url": "https://fr.hespress.com/feed", "hosts": ["fr.hespress.com"]},
-    {"id": "snrt", "name": "SNRTnews", "region": "maroc", "lang": "ar", "enabled": true,
-     "url": "https://snrtnews.com/rss.xml", "hosts": ["snrtnews.com", "www.snrtnews.com"]},
-    {"id": "map", "name": "MAP", "region": "maroc", "lang": "ar", "enabled": true,
-     "url": "https://www.mapnews.ma/ar/rss.xml", "hosts": ["www.mapnews.ma", "mapnews.ma"]},
-    {"id": "yabiladi", "name": "Yabiladi", "region": "maroc", "lang": "fr", "enabled": true,
-     "url": "https://www.yabiladi.com/rss/news.xml", "hosts": ["www.yabiladi.com", "yabiladi.com"]},
-    {"id": "medias24", "name": "Médias24", "region": "maroc", "lang": "fr", "enabled": true,
-     "url": "https://medias24.com/feed/", "hosts": ["medias24.com", "www.medias24.com"]},
-    {"id": "aljazeera-ar", "name": "الجزيرة نت", "region": "arab", "lang": "ar", "enabled": true,
-     "url": "https://www.aljazeera.net/aljazeerarss/ar", "hosts": ["www.aljazeera.net", "aljazeera.net"]},
-    {"id": "bbc-ar", "name": "BBC عربي", "region": "arab", "lang": "ar", "enabled": true,
-     "url": "https://feeds.bbci.co.uk/arabic/rss.xml", "hosts": ["feeds.bbci.co.uk"]},
-    {"id": "f24-ar", "name": "فرانس 24", "region": "arab", "lang": "ar", "enabled": true,
-     "url": "https://www.france24.com/ar/rss", "hosts": ["www.france24.com"]},
-    {"id": "aljazeera-en", "name": "Al Jazeera English", "region": "world", "lang": "en", "enabled": true,
-     "url": "https://www.aljazeera.com/xml/rss/all.xml", "hosts": ["www.aljazeera.com"]},
-    {"id": "bbc-world", "name": "BBC World", "region": "world", "lang": "en", "enabled": true,
-     "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "hosts": ["feeds.bbci.co.uk"]},
-    {"id": "un-news", "name": "أخبار الأمم المتحدة", "region": "world", "lang": "ar", "enabled": true,
-     "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml", "hosts": ["news.un.org"]}
-  ]
+ "window_days": 7,
+ "max_per_source": 40,
+ "trends": [
+  {
+   "id": "trends-ma",
+   "geo": "MA",
+   "name": "Google Trends المغرب",
+   "region": "maroc",
+   "enabled": true
+  },
+  {
+   "id": "trends-fr",
+   "geo": "FR",
+   "name": "Google Trends فرنسا",
+   "region": "world",
+   "enabled": true
+  },
+  {
+   "id": "trends-es",
+   "geo": "ES",
+   "name": "Google Trends إسبانيا",
+   "region": "world",
+   "enabled": true
+  }
+ ],
+ "feeds": [
+  {
+   "id": "hespress",
+   "name": "هسبريس",
+   "region": "maroc",
+   "lang": "ar",
+   "enabled": true,
+   "url": "https://www.hespress.com/feed",
+   "hosts": [
+    "www.hespress.com",
+    "hespress.com"
+   ]
+  },
+  {
+   "id": "hespress-fr",
+   "name": "Hespress FR",
+   "region": "maroc",
+   "lang": "fr",
+   "enabled": true,
+   "url": "https://fr.hespress.com/feed",
+   "hosts": [
+    "fr.hespress.com"
+   ]
+  },
+  {
+   "id": "snrt",
+   "name": "SNRTnews",
+   "region": "maroc",
+   "lang": "ar",
+   "enabled": false,
+   "url": "https://snrtnews.com/rss.xml",
+   "hosts": [
+    "snrtnews.com",
+    "www.snrtnews.com"
+   ],
+   "disabled_because": "HTTP 404 on 2026-12-28; no working feed address found"
+  },
+  {
+   "id": "map",
+   "name": "MAP",
+   "region": "maroc",
+   "lang": "ar",
+   "enabled": false,
+   "url": "https://www.mapnews.ma/ar/rss.xml",
+   "hosts": [
+    "www.mapnews.ma",
+    "mapnews.ma"
+   ],
+   "disabled_because": "robots.txt refused or unreadable on 2026-12-28"
+  },
+  {
+   "id": "yabiladi",
+   "name": "Yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "enabled": true,
+   "url": "https://www.yabiladi.com/rss/news.xml",
+   "hosts": [
+    "www.yabiladi.com",
+    "yabiladi.com"
+   ]
+  },
+  {
+   "id": "medias24",
+   "name": "Médias24",
+   "region": "maroc",
+   "lang": "fr",
+   "enabled": false,
+   "url": "https://medias24.com/feed/",
+   "hosts": [
+    "medias24.com",
+    "www.medias24.com"
+   ],
+   "disabled_because": "robots.txt refused or unreadable on 2026-12-28"
+  },
+  {
+   "id": "aljazeera-ar",
+   "name": "الجزيرة نت",
+   "region": "arab",
+   "lang": "ar",
+   "enabled": true,
+   "url": "https://www.aljazeera.net/aljazeerarss/ar",
+   "hosts": [
+    "www.aljazeera.net",
+    "aljazeera.net"
+   ]
+  },
+  {
+   "id": "bbc-ar",
+   "name": "BBC عربي",
+   "region": "arab",
+   "lang": "ar",
+   "enabled": true,
+   "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+   "hosts": [
+    "feeds.bbci.co.uk"
+   ]
+  },
+  {
+   "id": "f24-ar",
+   "name": "فرانس 24",
+   "region": "arab",
+   "lang": "ar",
+   "enabled": true,
+   "url": "https://www.france24.com/ar/rss",
+   "hosts": [
+    "www.france24.com"
+   ]
+  },
+  {
+   "id": "aljazeera-en",
+   "name": "Al Jazeera English",
+   "region": "world",
+   "lang": "en",
+   "enabled": true,
+   "url": "https://www.aljazeera.com/xml/rss/all.xml",
+   "hosts": [
+    "www.aljazeera.com"
+   ]
+  },
+  {
+   "id": "bbc-world",
+   "name": "BBC World",
+   "region": "world",
+   "lang": "en",
+   "enabled": true,
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "hosts": [
+    "feeds.bbci.co.uk"
+   ]
+  },
+  {
+   "id": "un-news",
+   "name": "أخبار الأمم المتحدة",
+   "region": "world",
+   "lang": "ar",
+   "enabled": false,
+   "url": "https://news.un.org/feed/subscribe/ar/news/all/rss.xml",
+   "hosts": [
+    "news.un.org"
+   ],
+   "disabled_because": "robots.txt refused or unreadable on 2026-12-28"
+  }
+ ]
 }
