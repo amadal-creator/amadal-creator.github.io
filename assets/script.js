@@ -43,7 +43,9 @@ const make=x=>({id:'s'+Date.now(),idea:x?.id||'',title:x?.title||'سكريبت �
 // ---------- الطلبات ----------
 const target=()=>Math.round(P.minutes*P.wpm);
 const ready=()=>{const f=P.facts.filter(x=>x.by!=='headline'&&x.text.trim());return{n:f.length,hosts:new Set(f.map(x=>host(x.url)).filter(Boolean)).size}};
-const thin=()=>{const r=ready();return r.n<3||r.hosts<2};
+// فيديو طويل بمعلومات قليلة كيولي حشو: معلومة على الأقل لكل جوج دقايق
+const needFacts=()=>Math.max(3,Math.ceil(P.minutes/2));
+const thin=()=>{const r=ready();return r.n<needFacts()||r.hosts<2};
 const sheet=()=>P.facts.map((f,i)=>`F${i+1} [${f.by==='headline'?'HEADLINE ONLY, not verified':f.url?'source: '+host(f.url):'no source given'}] ${f.text}`).join('\n')||'(no facts yet)';
 const VOICE=()=>`VOICE. Write ${LANG[P.lang][1]}, exactly as a Moroccan man talks to one friend on camera.${P.lang==='darija'?`
 Use كن/كت/كي verbs, ديال، اللي، شنو، علاش، فين، دابا، بزاف، حيت، واخا. Never use formal words such as سوف، لماذا، ماذا، الذي، حيث أن، يعتبر، بالإضافة، في هذا الفيديو.
@@ -58,7 +60,7 @@ const brief=()=>`VIDEO. Title: ${P.title}\nQuestion the video must answer: ${P.q
 const Q={
 research:()=>`You research a YouTube video for a Moroccan creator. Search the web now. Prefer primary and official sources, then established press. Read more than one source for anything disputed.
 Title: ${P.title}\nQuestion: ${P.question||P.title}\nAlready collected:\n${sheet()}
-Give 6 to 12 facts that help answer the question. One checkable statement each, with its number, place and date when it has one, in simple Moroccan Darija or Arabic. Put your own reading of things under "unknown" and never under facts. If the sources disagree, say so in "conflicts".
+Give ${Math.max(6,needFacts())} to ${Math.max(12,needFacts()+4)} facts that help answer the question. One checkable statement each, with its number, place and date when it has one, in simple Moroccan Darija or Arabic. Put your own reading of things under "unknown" and never under facts. If the sources disagree, say so in "conflicts".
 Reply with only this JSON: {"facts":[{"text":"...","url":"https://...","title":"publisher and page title","date":"YYYY-MM-DD or empty"}],"conflicts":["..."],"unknown":["what could not be confirmed"]}`,
 angles:()=>`You are a documentary story editor for a Moroccan creator. ${brief()}
 Propose exactly 3 really different ways to tell this one video. The first uses the method "${P.method}": ${METHODS[P.method].how}
@@ -107,7 +109,7 @@ the facts used, such as F1, F3
 const beatsN=()=>P.minutes<=1.5?3:P.minutes<=6?5:P.minutes<=12?7:P.minutes<=17?8:10;
 const share=i=>{const n=P.beats.length;return Math.max(35,Math.round(target()*(n>3&&(i===0||i===n-1)?.75:n>3?1+.5/(n-2):1)/n))};
 
-const strip=t=>t.replace(/[\u200e\u200f\u202a-\u202e]/g,'').replace(/\*\*/g,'');
+const strip=t=>t.replace(/[\u200e\u200f\u202a-\u202e]/g,'').replace(/\*\*/g,'').replace(/\s*(<\/|\[+\/)\s*(SAY|SHOW|FACTS|CHECK|END)\s*[\]>]*/g,'\n');
 const chapterOf=t=>{t=strip(t);const cut=(a,b)=>{const i=t.indexOf(`[[${a}]]`);if(i<0)return'';const r=t.slice(i+a.length+4),ends=b.map(x=>r.indexOf(`[[${x}]]`)).filter(x=>x>=0);return r.slice(0,ends.length?Math.min(...ends):undefined).trim()};
  const lines=s=>s.split('\n').map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(x=>x&&!/^\[?(none|nothing|والو|لا شيء|لا يوجد شيء)(\s+(to (verify|check)|required|يحتاج).*)?\.?\]?$/i.test(x)).slice(0,12),all=['SAY','SHOW','FACTS','CHECK','END','CHAPTER','SOURCES'];
  let text=cut('SAY',all.slice(1));if(!text&&!t.includes('[['))text=t.trim();return{text,visuals:lines(cut('SHOW',['FACTS','CHECK','END','CHAPTER','SOURCES','SAY'])),refs:[...new Set(cut('FACTS',['CHECK','END','CHAPTER','SOURCES','SAY']).match(/F\d+/g)||[])],check:lines(cut('CHECK',['END','CHAPTER','SOURCES','SAY','FACTS'])),ended:t.includes('[[END]]')||t.includes('[[CHECK]]')}};
@@ -126,7 +128,7 @@ const anglesOneByOne=async signal=>{const angles=[],keys=[P.method,...['investig
  return{value:{angles}}};
 const act={
  research:()=>need()&&run(async signal=>{say('كنقلبو على المعلومات فالويب. هادي تقدر تاخد دقيقة...');const r=await AI.json(Q.research(),{signal,search:true}),v=r.value,seen=new Set(r.sources.map(s=>s.url)),names=r.sources.map(s=>(s.title+' '+host(s.url)).toLowerCase()).join(' ');
-  const add=(Array.isArray(v.facts)?v.facts:[]).slice(0,14).map(f=>({text:str(f?.text,500),url:safe(f?.url),title:str(f?.title,160),date:str(f?.date,20),by:'web'})).filter(f=>f.text&&!P.facts.some(x=>x.text===f.text));
+  const add=(Array.isArray(v.facts)?v.facts:[]).slice(0,20).map(f=>({text:str(f?.text,500),url:safe(f?.url),title:str(f?.title,160),date:str(f?.date,20),by:'web'})).filter(f=>f.text&&!P.facts.some(x=>x.text===f.text));
   for(const f of add)f.open=!(f.url&&(seen.has(f.url)||names.includes(host(f.url))));P.facts.push(...add);P.unknown=[...new Set([...P.unknown,...(v.conflicts||[]).map(x=>'المصادر ما متافقينش: '+str(x,300)),...(v.unknown||[]).map(x=>str(x,300))])].slice(0,12);
   P.sources=r.sources.slice(0,20);say(add.length?`زدنا ${add.length} معلومات بالمصادر. قراهم وحيد اللي ما عجبكش.`:'ما لقينا والو جديد. زيد مقال بيدك.',!add.length)}),
  angles:()=>need()&&run(async signal=>{say('كنفكرو ف3 ديال الطرق باش تتحكى...');const r=AI.engine()==='local'?await anglesOneByOne(signal):await AI.json(Q.angles(),{signal});
@@ -216,7 +218,7 @@ el.innerHTML=`<h1>السكريبت</h1><p class="lead"><a href="#script">كاع 
  ${engineBox()}</section>
 <p id="wst" role="status"></p>${busy?`<button class="btn soft" data-w="stop" style="justify-self:start">وقف</button>`:''}
 <section class="box"><div class="top" style="margin:0 0 8px"><h2>1. المعلومات</h2><button class="btn ${t?'':'soft'}" data-w="research" ${busy?'disabled':''}>${ic('search')}قلب فالويب</button></div>
- ${t?`<p class="x">البحث باقي ناقص: عندنا ${ready().n} معلومات من ${ready().hosts} مصادر. خاص 3 معلومات من جوج مصادر على الأقل باش ما يكونش السكريبت مبني على العناوين.</p>`:''}
+ ${t?`<p class="x">البحث باقي ناقص: عندنا ${ready().n} معلومات من ${ready().hosts} مصادر. خاص ${needFacts()} معلومات من جوج مصادر على الأقل لهاد المدة، باش ما يكونش السكريبت حشو ولا مبني على العناوين.</p>`:''}
  <ul class="facts">${P.facts.map(factRow).join('')}</ul>${P.unknown.length?`<h4>باقي ما عارفينش</h4><ul>${P.unknown.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <details class="man"><summary>زيد معلومة ولا مقال بيدك</summary><label for="ft">النص<textarea id="ft" placeholder="لصق الجزء المهم من المقال، ولا كتب المعلومة"></textarea></label><label for="fu">الرابط<input class="f" id="fu" dir="ltr" placeholder="https://"></label><button class="btn soft" data-w="addFact">زيدها</button></details></section>
 <section class="box"><div class="top" style="margin:0 0 8px"><h2>2. كيفاش تتحكى</h2><button class="btn ${P.angles.length?'soft':''}" data-w="angles" ${busy?'disabled':''}>${ic('spark')}${P.angles.length?'جرب طرق أخرى':'اقترح 3 طرق'}</button></div>
