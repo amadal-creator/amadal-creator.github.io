@@ -258,7 +258,7 @@ async function one(i,signal,c,live){const w=share(i),nm=`الجزء ${i+1} من 
  catch(e){if(c.text)c.state='part';else c.state='fail';throw e}}
 // كنقبلو التصليح غير إلا بقا الطول قريب، وما تزاد حتى رقم جديد، وما تعمرات حتى بلاصة ديال ذكرى
 const numbers=t=>digits(t).match(/\d+([.,]\d+)?/g)||[],slots=t=>(t.match(/\[[^\]]{2,}\]/g)||[]).length;
-const better=(old,now)=>{const a=words(old),b=words(now),ok=digits(old+' '+P.facts.map(f=>f.text).join(' ')+' '+P.story.map(x=>x.a).join(' ')+' '+P.title+' '+P.question);return b>=a*.6&&b<=Math.max(a*1.5,a+60)&&slots(now)>=slots(old)&&numbers(now).every(n=>ok.includes(n))};
+const better=(old,now)=>{const a=words(old),b=words(now),ok=digits(old+' '+P.facts.map(f=>f.text).join(' ')+' '+P.story.map(x=>x.a).join(' ')+' '+P.title+' '+P.question);return b>=a*.8&&b<=Math.max(a*1.5,a+60)&&slots(now)>=slots(old)&&numbers(now).every(n=>ok.includes(n))};
 async function polish(signal,auto){const ids=P.chapters.map((c,i)=>i).filter(i=>{const c=P.chapters[i];return c.text.trim()&&!c.lock&&!(auto&&c.mine)});if(!ids.length)return 0;
  const max=AI.engine()==='local'?1:1100,groups=[];let n=0;for(const i of ids){const w=words(P.chapters[i].text);if(!groups.length||n+w>max){groups.push([]);n=0}groups.at(-1).push(i);n+=w}
  snap('قبل المراجعة');let fixed=0;

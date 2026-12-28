@@ -27,6 +27,7 @@ API = "https://generativelanguage.googleapis.com/v1beta/"
 WANTED = 3
 ROUNDS = 3
 PAUSE = 60
+STOP_AT = time.monotonic() + 540  # keep what is ready, and let the workflow save it
 METHODS = ("moment", "curiosity", "acts", "turn", "archive", "small", "spoken", "investigation", "observational", "experiment", "explainer")
 VOICE = """Write in simple spoken Moroccan Darija in Arabic script, the way a friend talks. Not formal Arabic.
 The channel: one Moroccan creator who films alone, at home or close by, with almost no budget, for Moroccans in Morocco and abroad.
@@ -41,7 +42,7 @@ class ModelError(Exception):
 def call(path: str, key: str, body: dict | None = None) -> dict:
     request = urllib.request.Request(API + path, data=json.dumps(body).encode() if body else None,
                                      headers={"x-goog-api-key": key, "content-type": "application/json"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT if body is None else 180) as response:
+    with urllib.request.urlopen(request, timeout=TIMEOUT if body is None else 100) as response:
         return json.load(response)
 
 
@@ -58,8 +59,10 @@ def ask(prompt: str, key: str, names: list[str]) -> dict:
     """Try every model, then wait and try again: free models are often busy for a minute or two."""
     status, gone = "no model", set()
     for name in [n for _ in range(ROUNDS) for n in [*names, None]][:-1]:
+        if time.monotonic() > STOP_AT:
+            break
         if name is None:
-            if len(gone) == len(names):
+            if gone >= set(names):
                 break
             time.sleep(PAUSE)
             continue
@@ -78,7 +81,11 @@ def ask(prompt: str, key: str, names: list[str]) -> dict:
         except (KeyError, IndexError, ValueError):
             status = "answer could not be read"
         except (urllib.error.URLError, TimeoutError, OSError):
-            status = "network"
+            status = "no answer in time"
+            # When one big model hangs, the others do too: leave them all for the rest of this run.
+            slow = [n for n in names if "lite" not in n] if "lite" not in name else [name]
+            gone.update(slow)
+            names[:] = [n for n in names if n not in slow] or names
     raise ModelError(status)
 
 
