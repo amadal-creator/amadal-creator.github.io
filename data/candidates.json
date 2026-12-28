@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T18:28:39Z",
- "signals_at": "2026-12-28T18:14:28Z",
+ "updated_at": "2026-12-28T18:35:31Z",
+ "signals_at": "2026-12-28T18:34:06Z",
  "weeks": [
   {
    "start": "2026-12-28",
@@ -95,62 +95,6 @@
         "مسكن"
        ],
        "volume": "200+"
-      }
-     ]
-    },
-    {
-     "id": "w2026-12-28-tax-freelance",
-     "premise": "tax-freelance",
-     "week": "2026-12-28",
-     "origin": "rules",
-     "scene": "work",
-     "tag": "near",
-     "kind": "شرح",
-     "time": "3 أيام",
-     "method": "explainer",
-     "title": "خدام مع راسك فالمغرب؟ ها فين كتمشي فلوسك",
-     "titles": [
-      "خدام مع راسك فالمغرب؟ ها فين كتمشي فلوسك",
-      "شحال كيبقى ليك من 10.000 درهم إلا كنتي فريلانسر؟"
-     ],
-     "question": "من كل 1000 درهم كيربحها فريلانسر، شحال كيبقى فجيبو؟",
-     "why": "كتعرف هاد العالم من الداخل، والشرح بالموشن كيبسطو.",
-     "footage": "شاشة، فاتورة تجريبية، موشن ديال التقسيم.",
-     "unknown": "القوانين كيتبدلو كل عام. راجع النص الرسمي ديال 2027 قبل ما تسجل.",
-     "next": "حمل النسخة الجديدة ديال القانون وقلب على الجزء ديال المقاول الذاتي.",
-     "signals": [
-      {
-       "url": "https://www.hespress.com/%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a7-%d8%aa%d8%a8%d8%ad%d8%ab-%d9%85%d9%88%d8%a7%d9%83%d8%a8%d8%a9-%d9%85%d9%82%d8%a7%d9%88%d9%84%d8%a7%d8%aa-%d9%85%d8%ba%d8%b1%d8%a8%d9%8a%d8%a9-1862846.html",
-       "title": "ألمانيا تبحث مواكبة مقاولات مغربية",
-       "source": "هسبريس",
-       "type": "news",
-       "region": "maroc",
-       "date": "2026-12-28",
-       "matched": [
-        "مقاولات"
-       ]
-      },
-      {
-       "url": "https://fr.hespress.com/501835-ir-is-tva-ce-que-change-la-loi-de-finances-2027.html",
-       "title": "IR, IS, TVA : Ce que change la loi de finances 2027",
-       "source": "Hespress FR",
-       "type": "news",
-       "region": "maroc",
-       "date": "2026-12-28",
-       "matched": [
-        "tva"
-       ]
-      },
-      {
-       "url": "https://www.yabiladi.com/articles/details/211732/publie-code-general-impots-actualise.html",
-       "title": "La DGI publie le Code général des impôts actualisé pour 2027",
-       "source": "Yabiladi",
-       "type": "news",
-       "region": "maroc",
-       "date": "2026-12-28",
-       "matched": [
-        "impots"
-       ]
       }
      ]
     },
@@ -269,6 +213,51 @@
      ]
     },
     {
+     "id": "w2026-12-28-tax-freelance",
+     "premise": "tax-freelance",
+     "week": "2026-12-28",
+     "origin": "rules",
+     "scene": "work",
+     "tag": "near",
+     "kind": "شرح",
+     "time": "3 أيام",
+     "method": "explainer",
+     "title": "خدام مع راسك فالمغرب؟ ها فين كتمشي فلوسك",
+     "titles": [
+      "خدام مع راسك فالمغرب؟ ها فين كتمشي فلوسك",
+      "شحال كيبقى ليك من 10.000 درهم إلا كنتي فريلانسر؟"
+     ],
+     "question": "من كل 1000 درهم كيربحها فريلانسر، شحال كيبقى فجيبو؟",
+     "why": "كتعرف هاد العالم من الداخل، والشرح بالموشن كيبسطو.",
+     "footage": "شاشة، فاتورة تجريبية، موشن ديال التقسيم.",
+     "unknown": "القوانين كيتبدلو كل عام. راجع النص الرسمي ديال 2027 قبل ما تسجل.",
+     "next": "حمل النسخة الجديدة ديال القانون وقلب على الجزء ديال المقاول الذاتي.",
+     "signals": [
+      {
+       "url": "https://fr.hespress.com/501835-ir-is-tva-ce-que-change-la-loi-de-finances-2027.html",
+       "title": "IR, IS, TVA : Ce que change la loi de finances 2027",
+       "source": "Hespress FR",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "tva"
+       ]
+      },
+      {
+       "url": "https://www.yabiladi.com/articles/details/211732/publie-code-general-impots-actualise.html",
+       "title": "La DGI publie le Code général des impôts actualisé pour 2027",
+       "source": "Yabiladi",
+       "type": "news",
+       "region": "maroc",
+       "date": "2026-12-28",
+       "matched": [
+        "impots"
+       ]
+      }
+     ]
+    },
+    {
      "id": "w2026-12-28-fame-price",
      "premise": "fame-price",
      "week": "2026-12-28",
@@ -344,40 +333,6 @@
        "matched": [
         "agneaux",
         "moutons"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "w2026-12-28-mre-italy",
-     "premise": "mre-italy",
-     "week": "2026-12-28",
-     "origin": "rules",
-     "scene": "road",
-     "tag": "near",
-     "kind": "شهادات",
-     "time": "5 أيام",
-     "method": "investigation",
-     "title": "شنو ما كيقولوش ليك على أول شتوا فأوروبا؟",
-     "titles": [
-      "شنو ما كيقولوش ليك على أول شتوا فأوروبا؟",
-      "أول شتوا برا: 3 ديال الناس حكاو ليا"
-     ],
-     "question": "شنو أكثر حاجة صدماتهم فالشهور اللولين، وما قالوهاش للدار؟",
-     "why": "كتهضر مع الجالية نيشان، والتسجيل من بعيد كيكفي.",
-     "footage": "تسجيلات بالفيديو من بعيد، تصاور ديالهم بالإذن.",
-     "unknown": "3 ديال الناس ما كيمثلوش الجالية كاملة.",
-     "next": "صيفط لواحد كتعرفو برا سؤال واحد: شنو خبيتي على الوالدين؟",
-     "signals": [
-      {
-       "url": "https://www.yabiladi.com/articles/details/211689/jeune-marocain-perd-main-italie.html",
-       "title": "Un jeune Marocain perd une main en Italie : la police enquête sur une possible agression liée au harcèlement",
-       "source": "Yabiladi",
-       "type": "news",
-       "region": "maroc",
-       "date": "2026-12-28",
-       "matched": [
-        "italie"
        ]
       }
      ]

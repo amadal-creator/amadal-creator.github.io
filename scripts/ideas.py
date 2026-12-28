@@ -17,8 +17,8 @@ from rapidfuzz import fuzz
 from collect import ROOT, UTC, read_json, stamp, write_json
 
 TARGET, MAX_EVERGREEN, MAX_THEME, WEEKS, SAME = 10, 3, 1, 12, 72
-# Sport and party politics fill the feeds, but they are not this channel's subjects.
-SKIP = re.compile(r"مباراة|مباريات|الدوري|برشلونة|ريال مدريد|هداف|منتخب|كأس|لاعب|league|football|soccer|liga|coupe du monde|"
+# Sport, war, crime and accidents fill the feeds, but they are not a reason for this channel to film.
+SKIP = re.compile(r"جثة|اغتصاب|اعتداء|جريمة|انتحار|agression|perd une main|murder|suicide|مباراة|مباريات|الدوري|برشلونة|ريال مدريد|هداف|منتخب|كأس|لاعب|league|football|soccer|liga|coupe du monde|"
                   r"raja|wydad|قصف|غارة|ضربات|صاروخ|صواريخ|قتلى|مقتل|tué|killed|strike|viol|sexuel|meurt|mort", re.I)
 ALIASES = {"الما": "ماء", "ما": "", "ديال": "", "د": "", "فلوس": "مال", "درهم": "مال", "دار": "سكن", "الديور": "سكن", "ديور": "سكن",
            "بيت": "سكن", "الماكله": "طعام", "ماكله": "طعام", "كلينا": "طعام", "طوموبيل": "سيارة", "شحال": "كم", "كيفاش": "كيف",
