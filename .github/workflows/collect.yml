@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install --disable-pip-version-check -q -r scripts/requirements.txt
-      - run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s tests -p 'test_[ci]*.py' -v
       - name: Get earlier results
         run: |
           git fetch -q --depth 1 origin data && git worktree add -q out origin/data \

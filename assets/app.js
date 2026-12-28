@@ -232,6 +232,6 @@ const take=(s,c)=>{let n=false;if(goodS(s)&&newer(s,signals,'collected_at')){sig
 const getJ=u=>fetch(u,{cache:'no-cache',signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():null).catch(()=>null);
 const loadLive=async()=>{const n=take(...await Promise.all([getJ(LIVE+'signals.json'),getJ(LIVE+'candidates.json')]));if(n)try{localStorage.setItem(CACHE,JSON.stringify({signals,cands}))}catch{}return n};
 window.AC={save:saveFile,find};
-Promise.all([fetch('data/ideas.json').then(r=>{if(!r.ok)throw r.status;return r.json()}),getJ('data/signals.json'),getJ('data/candidates.json')]).then(([j,s,c])=>{data=j;take(s,c);try{const o=JSON.parse(localStorage.getItem(CACHE)||'null');if(o)take(o.signals,o.cands)}catch{}migrate();save();route();
+Promise.all([fetch('data/ideas.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}),getJ('data/signals.json'),getJ('data/candidates.json')]).then(([j,s,c])=>{data=j;take(s,c);try{const o=JSON.parse(localStorage.getItem(CACHE)||'null');if(o)take(o.signals,o.cands)}catch{}migrate();save();route();
  loadLive().then(n=>{if(n&&['home','week','radar'].includes(page)&&!dlg.open&&!q)render()})}).catch(()=>{view.innerHTML='<h1>شنو نصوّرو اليوم؟</h1><p class="lead">ما قدرناش نحملو الأفكار. عاود حل الصفحة.</p>'});
 }

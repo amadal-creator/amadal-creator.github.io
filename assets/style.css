@@ -10,7 +10,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-aside{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,#200b14,#1e0811 60%,#240811);border-inline-end:1px solid #492733;border-inline-start:1px solid #492733;padding:28px 14px 24px;display:flex;flex-direction:column}
+aside{position:sticky;top:0;height:100vh;overflow:auto;scrollbar-width:none;background:linear-gradient(180deg,#200b14,#1e0811 60%,#240811);border-inline-end:1px solid #492733;border-inline-start:1px solid #492733;padding:28px 14px 24px;display:flex;flex-direction:column}
 .brand{display:grid;justify-items:center;text-decoration:none;margin-bottom:30px}
 .mark{width:138px}.word{display:block;width:180px;margin-top:4px}
 .brand b{display:block;font-weight:400;letter-spacing:.42em;font-size:18px;line-height:1.5;text-align:center;margin-right:-.42em}
@@ -128,3 +128,4 @@ main{padding-top:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wk{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:minmax(0,1fr)}.nums{grid-column:auto}
 .cal{gap:4px}.cal div{min-height:48px;padding:4px;text-align:center}.cal a span{display:none}.cal b{font-size:13px}.box{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:1101px) and (max-height:940px){aside{padding:16px 14px 14px}.brand{margin-bottom:14px}.mark{width:78px}.word{width:138px}.brand b{font-size:14px}nav{gap:2px}nav a{min-height:40px;font-size:17px}nav .cut{margin:6px 18px}.me{padding-top:10px}.me img{width:44px;height:44px}}

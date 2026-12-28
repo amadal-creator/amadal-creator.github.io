@@ -22,3 +22,4 @@
 - **الاختبارات**: `python -m unittest discover -s tests` من بعد `pip install -r scripts/requirements.txt`.
 - الجدولة كتخدم غير ملي يكون الملف ف `main`. GitHub يقدر يأخرها، وكيوقفها من بعد 60 يوم بلا نشاط.
 - الرخص: `THIRD_PARTY_NOTICES.md`.
+- من بعد أي تبديل ف `assets/`: `python scripts/stamp.py`، باش المتصفح ما يبقاش شاد النسخة القديمة.
