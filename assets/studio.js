@@ -15,7 +15,7 @@ const store=async(mode,f)=>{const d=await idb();return new Promise((ok,no)=>{con
 let saveT;const keep=()=>{clearTimeout(saveT);saveT=setTimeout(()=>store('readwrite',s=>s.put({name:P.name,dur:P.dur,script:P.script,about:P.about,res:P.res,frames:P.frames.map(f=>({t:f.t,blob:f.blob})),design:P.design,imgs:P.imgs},'last')).catch(()=>{}),500)};
 
 let P={name:'',dur:0,script:'',about:'',res:null,frames:[],design:null,imgs:{}};
-let video=null,busy=null,bitmaps={},sel=-1,hist=[];
+let manOpen=false,video=null,busy=null,bitmaps={},sel=-1,hist=[];
 
 // ---------- قراية الفيديو ----------
 const seek=(v,t)=>new Promise((ok,no)=>{const end=()=>{clearTimeout(k);v.removeEventListener('seeked',end);ok()};const k=setTimeout(()=>{v.removeEventListener('seeked',end);no(new Error('seek'))},9000);v.addEventListener('seeked',end);v.currentTime=Math.min(Math.max(t,0),Math.max(0,v.duration-.05))});
@@ -36,7 +36,7 @@ async function loadVideo(file){
  }catch(e){busy=null;draw();say(P.frames.length?'وقفنا فواحد البلاصة، ولكن اللقطات اللي خدينا كافيين باش تكمل.':'المتصفح ما قدرش يحل هاد الفيديو. خرجو من المونتاج بصيغة MP4 (H.264) وعاود طلعو.',!P.frames.length)}
 }
 // كيجمع اللقطات فصور قلال، وكل لقطة مكتوب عليها الوقت
-async function sheets(){const out=[],cols=3,rows=4,cw=480,ch=270;
+async function sheets(cols=3,rows=4,cw=480){const out=[],ch=cw*9/16;
  for(let i=0;i<P.frames.length;i+=cols*rows){const part=P.frames.slice(i,i+cols*rows),c=document.createElement('canvas');c.width=cols*cw;c.height=Math.ceil(part.length/cols)*ch;const g=c.getContext('2d');
   for(let j=0;j<part.length;j++){const b=await createImageBitmap(part[j].blob),x=j%cols*cw,y=Math.floor(j/cols)*ch;g.drawImage(b,x,y,cw,ch);b.close();g.fillStyle='#000';g.fillRect(x,y,104,34);g.fillStyle='#fff';g.font='700 24px sans-serif';g.textAlign='left';g.direction='ltr';g.fillText(clock(part[j].t),x+8,y+26)}
   out.push(await toBlob(c,.85))}
@@ -91,14 +91,22 @@ async function askGemini(note){const hd={'x-goog-api-key':key,'content-type':'ap
   if(r.ok){const j=await r.json(),t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');try{return JSON.parse(t.replace(/^\s*```(json)?|```\s*$/g,''))}catch{throw{code:'invalid_json'}}}
   last=r.status;if(![403,404,429,503].includes(last))break}
  throw{code:last===429?'rate_limited':last===413?'big':'net'}}
+async function finish(raw){const res=clean(raw);P.res=res;P.pick=-1;busy=null;say('كنركبو الصور...');for(const c of res.concepts)c.frame=await nearest(c.t);
+  keep();draw();say('واجدين الصور والعناوين. ختار وحدة وبدل فيها كيف بغيتي.');if(res.concepts[0])await useConcept(0,false)}
+// بلا مفتاح: المستخدم كينسخ الطلب لـ ChatGPT ولا Gemini وكيلصق الجواب
+const read=t=>{t=t.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw{code:'invalid_json'};t=t.slice(a,b+1);try{return JSON.parse(t)}catch{try{return JSON.parse(t.replace(/[“”]/g,'"').replace(/,\s*([}\]])/g,'$1'))}catch{throw{code:'invalid_json'}}}};
+const saveFile=async(b,filename)=>{if(inClaude){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
+const inputs=()=>{P.script=$('#scr').value.trim();P.about=$('#abt').value.trim();if(P.frames.length||P.script||P.about)return true;say('طلع الفيديو ولا حط السكريبت هو الأول.',true)};
+const manual={
+ async copy(){if(!inputs())return;try{await navigator.clipboard.writeText(prompt(!P.script&&P.gaveAudio,''));say('تنسخ الطلب. لصقو فChatGPT ولا Gemini، وزيد معاه صورة اللقطات.')}catch{say('ما قدرناش ننسخو. عاود ورك.',true)}},
+ async pics(){if(!P.frames.length)return say('طلع الفيديو هو الأول.',true);try{await saveFile((await sheets(4,Math.ceil(P.frames.length/4),400))[0],'amadal-frames.jpg');say('تحملات صورة اللقطات. طلعها مع الطلب.')}catch{say('ما تحملاتش الصورة. عاود ورك.',true)}},
+ async sound(){if(busy)return;if(!video?.file)return say('عاود طلع الفيديو باش نخرجو الصوت.',true);busy={};try{P.audio||=await audio(video.file);await saveFile(P.audio,'amadal-audio.ogg');P.gaveAudio=true;say('تحمل الصوت. دابا نسخ الطلب من جديد.')}catch{say('ما قدرناش نخرجو الصوت من هاد الفيديو.',true)}busy=null},
+ async paste(){if(busy)return;const t=$('#ans').value;if(!t.trim())return say('لصق الجواب هو الأول.',true);busy={};try{await finish(read(t))}catch(e){busy=null;say('هاد الجواب ناقص ولا مخربق. نسخو كامل، من أول { حتى لآخر }.',true)}}};
 async function ask(note=''){if(busy)return;
- P.script=$('#scr').value.trim();P.about=$('#abt').value.trim();
- if(!P.frames.length&&!P.script&&!P.about)return say('طلع الفيديو ولا حط السكريبت هو الأول.',true);
- if(!inClaude&&!key)return say('حط المفتاح ديال Gemini هو الأول.',true);
+ if(!inputs())return;
+ if(!inClaude&&!key)return say('حط المفتاح ديال Gemini، ولا خدم بالطريقة اللي بلا مفتاح لتحت.',true);
  busy={};ctl=new AbortController();$$('[data-ask]').forEach(b=>b.disabled=true);$('#stop').hidden=false;say('كنوجدو اللقطات...');
- try{P.res=clean(await(inClaude?askClaude(note):askGemini(note)));busy=null;
-  say('كنركبو الصور...');for(const c of P.res.concepts)c.frame=await nearest(c.t);
-  keep();draw();say('واجدين 3 ديال الصور والعناوين. ختار وحدة وبدل فيها كيف بغيتي.');if(P.res.concepts[0])useConcept(0,false)
+ try{await finish(await(inClaude?askClaude(note):askGemini(note)))
  }catch(e){busy=null;draw();const c=e?.name==='AbortError'?'cancelled':e?.code;say(c==='cancelled'?'وقفنا.':ERR[c]||'وقع مشكل فالاتصال. عاود جرب من بعد شوية.',c!=='cancelled')}}
 async function nearest(t){if(!P.frames.length)return -1;if(isNaN(t))return 0;
  if(video&&t<P.dur&&!P.frames.some(f=>Math.abs(f.t-t)<.6)){try{await seek(video,t);P.frames.push(await grab(video));P.frames.sort((a,b)=>a.t-b.t);P.res.concepts.forEach(c=>{if(c.frame>=0&&c.ft!=null)c.frame=P.frames.findIndex(f=>f.t===c.ft)})}catch{}}
@@ -144,7 +152,13 @@ el.innerHTML=`<h1>الصورة والعنوان</h1><p class="lead">طلع ال�
  <label for="abt">شنو أهم حاجة فالفيديو؟ (اختياري)<input class="f" id="abt" maxlength="600" value="${esc(P.about)}" placeholder="مثلا: المفاجأة هي أن الثمن طلع قل من اللي توقعت"></label></div>
  ${inClaude?'':`<div class="fields key"><label for="gk">المفتاح ديال Gemini (فابور)<input class="f" id="gk" type="password" autocomplete="off" value="${esc(key)}" placeholder="لصق المفتاح هنا"></label><p class="dim">خودو من <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. كيبقى غير فهاد المتصفح. فالنسخة الفابور، Google تقدر تستعمل داكشي اللي كتصيفط باش تحسن الخدمات ديالها.</p></div>`}
  <div class="row go"><button class="btn" data-ask ${busy?'disabled':''}><svg class="i"><use href="#i-spark"/></svg>اقترح العناوين والصور</button><button class="btn soft" id="stop" hidden>وقف</button>${!d&&P.frames.length?'<button class="btn soft" id="self">صاوبها بيدي</button>':''}</div>
- <p id="sst" role="status"></p></section>
+ <p id="sst" role="status"></p>
+ <details class="man" ${manOpen?'open':''}><summary>بلا مفتاح: خدم بChatGPT ولا Gemini الفابور</summary><ol>
+  <li><button class="btn soft" data-man="copy"><svg class="i"><use href="#i-copy"/></svg>نسخ الطلب</button></li>
+  <li><div class="row"><button class="btn soft" data-man="pics"><svg class="i"><use href="#i-down"/></svg>تحميل صورة اللقطات</button>${!inClaude&&P.dur&&P.dur<=600&&!P.script?'<button class="btn soft" data-man="sound"><svg class="i"><use href="#i-down"/></svg>تحميل الصوت (لGemini)</button>':''}</div></li>
+  <li>حل <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> ولا <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>، لصق الطلب، وطلع معاه الصورة.</li>
+  <li><label for="ans">لصق الجواب هنا<textarea id="ans" dir="auto" placeholder='{"summary": ...}'></textarea></label><button class="btn" data-man="paste">ركب الصور والعناوين</button></li></ol>
+  <p class="dim">بلا الهضرة ديال الفيديو، الاقتراحات كيبقاو ضعاف. حط السكريبت ولا SRT قبل ما تنسخ الطلب.</p></details></section>
 ${r?`<section class="box"><h2>شنو فهمنا من الفيديو</h2><p>${esc(r.summary)}</p>${r.moment?`<p><b>أقوى لحظة:</b> ${esc(r.moment)}</p>`:''}${r.warning?`<p class="x">${esc(r.warning)}</p>`:''}</section>
 <section><h2>3 ديال الصور</h2><div class="grid cons">${r.concepts.map((c,i)=>`<article class="card ${P.pick===i?'on':''}"><canvas class="con" data-c="${i}" width="640" height="360" role="img" aria-label="${esc(c.name)}: ${esc(c.text)}"></canvas><div class="con-b"><h3>${esc(c.name)}</h3><p class="dim">${esc(c.why)}</p>${c.add.length?`<p class="dim">زيد ليها: ${c.add.map(a=>a.query?`<a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=${encodeURIComponent(a.query)}">${esc(a.what)}</a>`:esc(a.what)).join('، ')}</p>`:''}<button class="btn ${P.pick===i?'':'soft'}" data-use="${i}">خدم بهادي</button></div></article>`).join('')}</div></section>
 <section class="box"><h2>العناوين</h2>${r.titles.map((t,i)=>`<div class="ti"><div><h3>${esc(t.title)}</h3><p class="dim">${esc(t.why)}${t.title.length>60?' العنوان طويل، يقدر يتقطع فالتيليفون.':''}</p></div><button class="btn soft" data-title="${i}">جربو مع الصورة</button><button class="bm" data-copy="${i}" aria-label="نسخ: ${esc(t.title)}"><svg class="i"><use href="#i-copy"/></svg></button></div>`).join('')}
@@ -175,11 +189,12 @@ el.addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];t.live=0;
  if(f.size===0)return say('هاد الملف خاوي.',true);
  if(!['vf','sf','im','ib'].includes(t.id))return;
  if(t.id==='vf')loadVideo(f);else if(t.id==='sf'){if(f.size>2e6)return say('هاد الملف كبير بزاف على ترجمة.',true);P.script=(await f.text()).replace(/^\uFEFF/,'');keep();$('#scr').value=P.script;say('تزادت الهضرة ديال الفيديو.')}else addImg(f,t.id==='ib')});
+el.addEventListener('toggle',e=>{if(e.target.classList.contains('man'))manOpen=e.target.open},true);
 el.addEventListener('dragover',e=>e.preventDefault());
 el.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(!f)return;if(f.type.startsWith('video/'))loadVideo(f);else if(f.type.startsWith('image/')&&P.design)addImg(f)});
 el.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();if(e.target.id==='again')ask($('#nt2').value.trim()||'something different');if(e.target.id==='at'){const t=secs($('#tm').value.trim());if(isNaN(t)||t>=P.dur)return say('كتب وقت كاين فالفيديو، بحال 2:35.',true);seek(video,t).then(()=>grab(video)).then(f=>{P.frames.push(f);P.frames.sort((a,b)=>a.t-b.t);mark();P.design.bg={f:f.t};keep();draw()}).catch(()=>say('ما قدرناش ناخدو هاد اللقطة.',true))}});
 el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset,D=P.design;
- if('ask'in k)ask();else if(b.id==='stop')ctl?.abort();else if(b.id==='self'){P.design=design();sel=0;keep();draw()}
+ if(k.man)manual[k.man]();else if('ask'in k)ask();else if(b.id==='stop')ctl?.abort();else if(b.id==='self'){P.design=design();sel=0;keep();draw()}
  else if(k.use)useConcept(+k.use);else if(k.title){P.title=P.res.titles[k.title].title;keep();if(!P.design)P.design=design();draw();$('.pv').scrollIntoView({block:'center'})}
  else if(k.copy)navigator.clipboard.writeText(P.res.titles[k.copy].title).then(()=>say('تنسخ العنوان.'),()=>say('ما قدرناش ننسخو.',true));
  else if(b.id==='undo'){const h=hist.pop();if(h){P.design=JSON.parse(h);sel=-1;draw();keep()}}else if(b.id==='dl')download();
