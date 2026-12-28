@@ -13,3 +13,12 @@
 
 - داخل claude.ai: كيستعمل Claude (اللقطات + الهضرة اللي كيحطها المستخدم).
 - برا (GitHub Pages ولا الجهاز): كيستعمل Gemini API بالمفتاح ديال المستخدم. الصوت كيتخرج فالمتصفح بـ Mediabunny (MPL-2.0، `assets/vendor/`). المفتاح كيبقى فالمتصفح، وما خاصوش يدخل للكود.
+
+## V2
+
+- **الجمع** (`scripts/collect.py`، `config/sources.json`، `.github/workflows/collect.yml`): Google Trends RSS وأخبار، مرتين فالنهار. النتيجة كتمشي لبرانش `data`، والموقع كيقراها من تما. إلا طاح مصدر كيبقى آخر داكشي اللي جا منو، والحالة ديالو كتبان فالصفحة. ما كاينش scraping ديال يوتيوب.
+- **أفكار الأسبوع** (`scripts/ideas.py`، `data/premises.json`): قوالب أصلية كتطلع غير إلا كان عنوان ديال بصح كيقلب عليها، بلا تكرار 12 أسبوع. الأفكار المكتوبة باليد باقيين ف `data/ideas.json`.
+- **السكريبت** (`assets/script.js`، `assets/ai.js`): Claude داخل claude.ai، ولا Gemini بالمفتاح ديال المستخدم، ولا نسخ ولصق، ولا نموذج فالجهاز (تجريبي). السكريبتات كيبقاو ف IndexedDB ديال المتصفح.
+- **الاختبارات**: `python -m unittest discover -s tests` من بعد `pip install -r scripts/requirements.txt`.
+- الجدولة كتخدم غير ملي يكون الملف ف `main`. GitHub يقدر يأخرها، وكيوقفها من بعد 60 يوم بلا نشاط.
+- الرخص: `THIRD_PARTY_NOTICES.md`.
