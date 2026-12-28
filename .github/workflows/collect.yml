@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install --disable-pip-version-check -q -r scripts/requirements.txt
-      - run: python -m unittest discover -s tests -p 'test_[ci]*.py' -v
+      - run: python -m unittest discover -s tests -p 'test_[ciw]*.py' -v
       - name: Get earlier results
         run: |
           git fetch -q --depth 1 origin data && git worktree add -q out origin/data \
@@ -38,6 +38,12 @@ jobs:
       - name: Weekly ideas
         if: ${{ !cancelled() }}
         run: if [ -f scripts/ideas.py ]; then python scripts/ideas.py --signals out/data/signals.json --out out/data/candidates.json; fi
+      - name: Three deeper ideas with Gemini, once a week
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/weekly.py --signals out/data/signals.json --out out/data/candidates.json
       - name: Save results
         if: ${{ !cancelled() }}
         run: |

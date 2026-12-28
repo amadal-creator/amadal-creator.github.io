@@ -77,11 +77,10 @@ class SafeRedirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def download(url: str, hosts: list[str]) -> bytes:
+def download(url: str, hosts: list[str], accept: str = "application/rss+xml, application/atom+xml, application/xml, text/xml") -> bytes:
     check_url(url, hosts)
     opener = urllib.request.build_opener(SafeRedirects(hosts))
-    request = urllib.request.Request(url, headers={
-        "User-Agent": AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
+    request = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": accept})
     try:
         with opener.open(request, timeout=TIMEOUT) as response:
             body = response.read(MAX_BYTES + 1)
