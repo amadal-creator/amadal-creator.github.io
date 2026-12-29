@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ideas  # noqa: E402
 
 PREMISES = json.loads((ROOT / "data" / "premises.json").read_text(encoding="utf-8"))["premises"]
+CHANNEL = json.loads((ROOT / "data" / "channel.json").read_text(encoding="utf-8"))
 MONDAY = dt.datetime(2026, 12, 28, 18, tzinfo=dt.timezone.utc)
 
 
@@ -26,34 +27,46 @@ class Ideas(unittest.TestCase):
     def premise_ids(self, data):
         return {i["premise"] for i in week(data)}
 
-    def test_sources_change_the_ideas(self):
-        water = ideas.update(PREMISES, signals("سدود المغرب تنهي السنة بمخزون مائي"), {}, {}, MONDAY)
-        homes = ideas.update(PREMISES, signals("مفارقة السكن في المملكة"), {}, {}, MONDAY)
-        self.assertIn("water-day", self.premise_ids(water))
-        self.assertNotIn("water-day", self.premise_ids(homes))
-        self.assertIn("rent-math", self.premise_ids(homes))
+    def make(self, news, earlier=None, days=0):
+        return ideas.update(PREMISES, news, earlier or {}, {}, MONDAY + dt.timedelta(days=days), CHANNEL)
 
-    def test_every_dated_idea_links_to_what_was_collected(self):
-        data = ideas.update(PREMISES, signals("مفارقة السكن في المملكة"), {}, {}, MONDAY)
-        for idea in week(data):
-            for s in idea["signals"]:
-                self.assertEqual(s["url"], "https://example.org/0")
+    def test_every_premise_continues_real_videos(self):
+        known, pillars = {v["id"] for v in CHANNEL["videos"]}, {p["id"] for p in CHANNEL["pillars"]}
+        for premise in PREMISES:
+            self.assertTrue(premise["videos"] and set(premise["videos"]) <= known, premise["id"])
+            self.assertIn(premise["pillar"], pillars)
+
+    def test_no_headline_is_needed_and_none_brings_an_idea(self):
+        quiet, loud = self.make(signals("zzz")), self.make(signals("سدود المغرب", "أزمة السكن", "الذكاء الاصطناعي"))
+        self.assertEqual(self.premise_ids(quiet), self.premise_ids(loud))
+        self.assertEqual(len(week(quiet)), ideas.TARGET)
+        self.assertGreaterEqual(len({i["pillar"] for i in week(quiet)}), 3)
+
+    def test_matching_headline_is_linked(self):
+        found = [i for i in week(self.make(signals("انطلاق موسم جديد", "ارتفاع أسعار الخضر", "الناس يستعدون ليناير"))) if i["signals"]]
+        self.assertTrue(found)
+        self.assertTrue(all(s["url"].startswith("https://example.org/") for i in found for s in i["signals"]))
+
+    def test_season_opens_and_closes(self):
+        self.assertIn("yennayer-table", self.premise_ids(self.make(signals("zzz"))))
+        later = self.premise_ids(self.make(signals("zzz"), days=28))
+        self.assertTrue({"ramadan-village", "ramadan-old"} <= later)
+        self.assertNotIn("yennayer-table", later)
+
+    def test_old_headline_ideas_are_dropped(self):
+        old = {"weeks": [{"start": "2026-12-28", "ideas": [{"id": "x", "title": "أزمة السكن", "origin": "rules", "scene": "home", "signals": []}]}]}
+        self.assertNotIn("x", {i["id"] for i in week(self.make(signals("zzz"), old))})
 
     def test_next_week_has_no_repeat(self):
-        news = signals("سدود المغرب", "مفارقة السكن", "الذكاء الاصطناعي في العمل", "هجرة الشباب إلى إيطاليا")
-        one = ideas.update(PREMISES, news, {}, {}, MONDAY)
-        two = ideas.update(PREMISES, news, one, {}, MONDAY + dt.timedelta(days=7))
+        one = self.make(signals("zzz"))
+        two = self.make(signals("zzz"), one, 7)
         first, second = one["weeks"][-1]["ideas"], week(two)
-        self.assertTrue(second)
+        self.assertEqual(len(second), ideas.TARGET)
         self.assertFalse({i["premise"] for i in first} & {i["premise"] for i in second})
-        for idea in second:
-            self.assertIsNone(ideas.repeats(idea, first))
 
     def test_same_week_keeps_its_ideas(self):
-        one = ideas.update(PREMISES, signals("سدود المغرب"), {}, {}, MONDAY)
-        two = ideas.update(PREMISES, signals("مفارقة السكن"), one, {}, MONDAY + dt.timedelta(days=2))
-        before = [i["id"] for i in week(one)]
-        self.assertEqual([i["id"] for i in week(two)][:len(before)], before)
+        one = self.make(signals("zzz"))
+        self.assertEqual([i["id"] for i in week(self.make(signals("موسم"), one, 2))], [i["id"] for i in week(one)])
 
     def test_new_wording_is_still_the_same_idea(self):
         old = {"id": "a", "title": "شحال خاصك تخدم باش تشري دار فالمغرب؟", "question": "بصالير عادي، شحال ديال السنين باش تشري دار؟"}
@@ -67,10 +80,6 @@ class Ideas(unittest.TestCase):
         for n, premise in enumerate(PREMISES):
             twin = ideas.repeats({"title": premise["title"], "question": premise["question"]}, PREMISES[:n])
             self.assertIsNone(twin, f"{premise['id']} repeats {twin and twin['id']}")
-
-    def test_no_match_means_only_a_few_evergreen_ideas(self):
-        data = ideas.update(PREMISES, signals("zzz"), {}, {}, MONDAY)
-        self.assertLessEqual(len(week(data)), ideas.MAX_EVERGREEN)
 
 
 if __name__ == "__main__":

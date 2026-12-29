@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "checked": "2026-12-29",
+ "name": "Yassine Boufares",
+ "url": "https://www.youtube.com/@YassineBoufares",
+ "about": "Yassine Boufares, a Moroccan creator from Souss who tells stories of real people and old places, on location, in Darija: first 193 days in Vietnam, Malaysia and Indonesia, then villages, moussems and kasbahs in Morocco. Long videos, one face, calm and honest, respectful of religion and family.",
+ "audience": "Moroccans in Morocco and abroad, many from Souss and the Atlas, and some other Arab viewers. In the comments they thank him for showing their own country, ask for more of its regions, and like that he is spontaneous and respects people.",
+ "now": "For now he films at home or one day close by, and can reuse all the footage from the videos below. Topics should speak to all of Morocco, with Souss as an example and not as the limit. He likes titles that start with علاش.",
+ "avoid": [
+  "headlines, ministers, parliament and politics",
+  "household bills, budgets, housing, health system and other general society topics",
+  "technology and AI",
+  "experiments with a bucket or a notebook at home",
+  "travel diaries with no question",
+  "hotel and beach tourism"
+ ],
+ "pillars": [
+  {
+   "id": "people",
+   "name": "المواسم، الدين والعادات وسط الناس",
+   "scene": "culture",
+   "what": "A gathering or a religious custom, lived with the people who keep it: a moussem, a Quran graduation, Eid in a village. This is what viewers watched most."
+  },
+  {
+   "id": "places",
+   "name": "بلايص قديمة كتغبر",
+   "scene": "archive",
+   "what": "An old village, kasbah, granary or quarter: who lived there, how it worked, and what is being lost. Viewers write that they want to see the regions of Morocco this way."
+  },
+  {
+   "id": "market",
+   "name": "كيفاش الناس كتصور رزقها",
+   "scene": "food",
+   "what": "How a town, a market or a craft makes its living, told through the people who work there."
+  },
+  {
+   "id": "muslims",
+   "name": "مسلمين وقبائل من العالم، مقارنة معانا",
+   "scene": "road",
+   "what": "What Yassine saw among Muslims and tribes in Vietnam, Indonesia and Malaysia, compared with how we do the same thing in Morocco. Uses footage already filmed."
+  },
+  {
+   "id": "advice",
+   "name": "رأيي الصريح من بعد السفر",
+   "scene": "money",
+   "what": "A clear verdict from real experience: is it worth it, what it really cost, what nobody says. Not a diary of a travel day."
+  }
+ ],
+ "videos": [
+  {
+   "id": "3Pv9vj3piaY",
+   "title": "رحلة إلى مكداز: أغرب وأقدم قرية في المغرب",
+   "pillar": "places"
+  },
+  {
+   "id": "-axHOai-7Sc",
+   "title": "لن تصدق كيف تعلم أطفال القرى القرآن في الأطلس!",
+   "pillar": "people"
+  },
+  {
+   "id": "nxrOjHLhJVA",
+   "title": "هذا ما يحصل في قلب جبال الأطلس عند تخرج حفظة القرآن!",
+   "pillar": "people",
+   "strong": true
+  },
+  {
+   "id": "d1YNdMCKXao",
+   "title": "دمنات بوابة الدخول إلى أعماق الأطلس الكبير",
+   "pillar": "places"
+  },
+  {
+   "id": "ojoUcxw4ha0",
+   "title": "إنزكان المدينة التي تنافس الدار البيضاء في التجارة",
+   "pillar": "market",
+   "strong": true
+  },
+  {
+   "id": "Psls6wFfcxg",
+   "title": "قصبة تاريخية عمرها 300 سنة تحتضر ببطء🥺",
+   "pillar": "places",
+   "strong": true
+  },
+  {
+   "id": "8tIZdW07-nA",
+   "title": "أجواء الموسم الشعبي من بوابة الأطلس 🇲🇦 | أيت باها",
+   "pillar": "people",
+   "strong": true
+  },
+  {
+   "id": "tqyODlwczf4",
+   "title": "بعد 193 يوم من السفر هكذا انتهت رحلتي في تركيا 🇹🇷",
+   "pillar": "advice"
+  },
+  {
+   "id": "648N3n00DNQ",
+   "title": "ضحكت من كثرة التعب  رحلة 19 ساعة من ماليزيا إلى إسطنبول",
+   "pillar": "advice"
+  },
+  {
+   "id": "Ha3PJ2602vc",
+   "title": "هل ماليزيا تستحق الزيارة في 2026؟ رأيي الصريح بعد آخر زيارة",
+   "pillar": "advice",
+   "strong": true
+  },
+  {
+   "id": "osgHcePTl0k",
+   "title": "اخر فيديو في  جزيرة سولاويسي المعقدة",
+   "pillar": "advice"
+  },
+  {
+   "id": "QRySfQvfYS4",
+   "title": "كيفاش كانت 24 ساعة بدون خطة في سولاويسي ؟",
+   "pillar": "advice"
+  },
+  {
+   "id": "FhNE7otZZ5k",
+   "title": "التكلفة الحقيقية لزيارة قبائل التوراجا و هل تستحق؟",
+   "pillar": "advice"
+  },
+  {
+   "id": "GmHbz82twac",
+   "title": "هذه القبيلة لها عادات دفن غريبة لم تشهدها من قبل!",
+   "pillar": "muslims"
+  },
+  {
+   "id": "TvEygR-mzbY",
+   "title": "اول مرة نشوف قبيلة كيحتفلو فيها بالموت",
+   "pillar": "muslims"
+  },
+  {
+   "id": "RNXOZ__eZ58",
+   "title": "قرية إندونيسية تبني سفناً عملاقة بدون مخططات🚢",
+   "pillar": "market"
+  },
+  {
+   "id": "Nee6vJW22u0",
+   "title": "صدمتي في جزيرة سولاويسي بإندونيسيا الانطباع الأول 👎",
+   "pillar": "advice"
+  },
+  {
+   "id": "JFN1w4mWOXg",
+   "title": "أخطر تقليد عند شعب الساساك في إندونيسيا 😳🔥",
+   "pillar": "muslims"
+  },
+  {
+   "id": "FIkUgovR8ug",
+   "title": "200 بقرة🤯عيد أضحى صادم في  قرية إندونيسية",
+   "pillar": "people",
+   "strong": true
+  },
+  {
+   "id": "6nsCwlP7epo",
+   "title": "أجواء ما قبل عيد الأضحى في لومبوك، جزيرة الألف مسجد 🕌",
+   "pillar": "people",
+   "strong": true
+  },
+  {
+   "id": "ctjb6JWMz_c",
+   "title": "الجانب المنسي في كوالالمبور قرية الـ 126 عاماً المهددة بالاختفاء",
+   "pillar": "places"
+  },
+  {
+   "id": "wt5m4B6fdUY",
+   "title": "تحدي أغرب مسجد بماليزيا بالدراجة في ولاية فيها 97% مسلمين",
+   "pillar": "muslims"
+  },
+  {
+   "id": "H57L52juVRY",
+   "title": "تحدي أكل الشوارع في ملقا وانصدمنا بحفل لم نتوقعه!😲",
+   "pillar": "market"
+  },
+  {
+   "id": "2FkVTr-5V78",
+   "title": "ملكا أقدم مدينة في ماليزيا والفرق عن جورج تاون صادم",
+   "pillar": "places"
+  },
+  {
+   "id": "UB1BHpJd_UQ",
+   "title": "حقيقة مدينة الأشباح بـ 100 مليار دولار في ماليزيا🇲🇾👻",
+   "pillar": "places"
+  },
+  {
+   "id": "QVrdmOX3yj0",
+   "title": "تجربة أشهر حافلة نوم في الفيتنام(بدون مجاملة)",
+   "pillar": "advice"
+  },
+  {
+   "id": "3DS3pWJhi88",
+   "title": "كيف يتعلم كبار السن الإسلام في قرى فيتنام 😳؟",
+   "pillar": "muslims"
+  },
+  {
+   "id": "L3ORRm4kKJs",
+   "title": "صلاة الجمعة في قرية فيتنامية | تجربة لا تُنسى مع المسلمين",
+   "pillar": "muslims",
+   "strong": true
+  },
+  {
+   "id": "BFCKA8Jzw9s",
+   "title": "طريق قاسٍ في ريف ڤيتنام و رجل مسلم أنقذني!",
+   "pillar": "muslims"
+  },
+  {
+   "id": "Vhdle2BBsko",
+   "title": "أرخص وألذ أكل شارع في فيتنام مدينة دالات بـ 5 دولار فقط",
+   "pillar": "market",
+   "strong": true
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2027-01-14",
+   "name": "يناير، رأس السنة الأمازيغية"
+  },
+  {
+   "date": "2027-02-08",
+   "name": "أول رمضان (تقريبا)"
+  },
+  {
+   "date": "2027-03-10",
+   "name": "عيد الفطر (تقريبا)"
+  },
+  {
+   "date": "2027-05-17",
+   "name": "عيد الأضحى (تقريبا)"
+  },
+  {
+   "date": "2027-08-15",
+   "name": "عيد المولد النبوي (تقريبا)"
+  }
+ ]
+}

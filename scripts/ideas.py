@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build this week's candidate ideas from real signals, with plain rules and no AI.
+"""Build this week's candidate ideas from the channel itself, with plain rules and no AI.
 
-A premise from data/premises.json is suggested only when headlines or trends collected
-in the last seven days match it. Everything the site shows about "why now" is a link to
-one of those headlines. Premises and near-copies used in the last 12 weeks are skipped.
+Every premise in data/premises.json grows out of videos that are on the channel already
+(data/channel.json). The season decides first, then how well the videos behind it did. A
+headline of the last seven days can only help with timing: it never brings an idea in.
+Premises and near-copies used in the last 12 weeks are skipped.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from rapidfuzz import fuzz
 
 from collect import ROOT, UTC, read_json, stamp, write_json
 
-TARGET, MAX_EVERGREEN, MAX_THEME, WEEKS, SAME = 10, 3, 1, 12, 72
+TARGET, MAX_PILLAR, WEEKS, SAME = 3, 1, 12, 72
 # Sport, war, crime and accidents fill the feeds, but they are not a reason for this channel to film.
 SKIP = re.compile(r"جثة|اغتصاب|اعتداء|جريمة|انتحار|agression|perd une main|murder|suicide|مباراة|مباريات|الدوري|برشلونة|ريال مدريد|هداف|منتخب|كأس|لاعب|league|football|soccer|liga|coupe du monde|"
                   r"raja|wydad|قصف|غارة|ضربات|صاروخ|صواريخ|قتلى|مقتل|tué|killed|strike|viol|sexuel|meurt|mort", re.I)
@@ -102,52 +103,55 @@ def short(item: dict, names: dict) -> dict:
             **({"volume": item["volume"]} if item.get("volume") else {})}
 
 
-def build(premises: list[dict], signals: dict, history: list[dict], current: list[dict], start: str) -> list[dict]:
+def in_season(premise: dict, day: dt.date) -> bool:
+    """A premise without a season fits any week."""
+    first, last = premise.get("season") or ("", "9999")
+    return first <= day.isoformat() <= last
+
+
+def build(premises: list[dict], signals: dict, history: list[dict], current: list[dict], start: str, channel: dict) -> list[dict]:
     names = {s["id"]: s["name"] for s in signals.get("sources", [])}
+    strong = {v["id"] for v in channel.get("videos", []) if v.get("strong")}
+    monday = dt.date.fromisoformat(start)
     ideas = [dict(i) for i in current]
-    themes: dict[str, int] = {}
+    pillars: dict[str, int] = {}
     for idea in ideas:
-        themes[idea["scene"]] = themes.get(idea["scene"], 0) + 1
+        pillars[idea["pillar"]] = pillars.get(idea["pillar"], 0) + 1
+    # Rotate by week, so that premises of the same strength take turns.
+    turn = monday.toordinal() // 7 % max(1, len(premises))
     ranked = []
-    for premise in premises:
-        found = evidence_for(premise, signals["items"]) if premise["keys"] else []
-        if premise["keys"] and not found:
-            continue
-        local = sum(i["region"] == "maroc" for i in found)
-        ranked.append((bool(found), local, len(found), any(i["type"] == "trend" for i in found), premise, found))
-    ranked.sort(key=lambda r: (r[0], r[1] > 0, r[3], r[2]), reverse=True)
-    evergreen = sum(not i["signals"] for i in ideas)
-    # Rotate evergreen premises by week, so the same three are not always first.
-    turn = dt.date.fromisoformat(start).toordinal() // 7
-    supported = [r for r in ranked if r[0]]
-    timeless = [r for r in ranked if not r[0]]
-    timeless = timeless[turn % max(1, len(timeless)):] + timeless[:turn % max(1, len(timeless))]
-    for _, local, count, trend, premise, found in supported + timeless:
+    for premise in premises[turn:] + premises[:turn]:
+        if in_season(premise, monday + dt.timedelta(days=6)):
+            found = evidence_for(premise, signals["items"])
+            score = 4 * bool(premise.get("season")) + 2 * (premise["videos"][0] in strong) + bool(found)
+            ranked.append((score, premise, found))
+    ranked.sort(key=lambda r: r[0], reverse=True)
+    for _, premise, found in ranked:
         if len(ideas) >= TARGET:
             break
-        if themes.get(premise["theme"], 0) >= MAX_THEME or (not found and evergreen >= MAX_EVERGREEN):
+        if pillars.get(premise["pillar"], 0) >= MAX_PILLAR:
             continue
-        if found and any(found[0]["url"] == s["url"] for i in ideas for s in i["signals"][:1]):
-            continue  # one headline should not carry two ideas in the same week
-        idea = {"id": f"w{start}-{premise['id']}", "premise": premise["id"], "week": start, "origin": "rules",
-                "scene": premise["theme"], **{k: premise[k] for k in ("tag", "kind", "time", "method", "title", "titles", "question",
-                                                                     "why", "footage", "unknown", "next")},
-                "signals": [short(i, names) for i in found]}
+        idea = {"id": f"w{start}-{premise['id']}", "premise": premise["id"], "week": start, "origin": "rules", "scene": premise["theme"],
+                **{k: premise[k] for k in ("tag", "kind", "time", "method", "title", "titles", "question", "why", "footage", "unknown",
+                                           "next", "pillar", "videos")},
+                **({"by": premise["season"][1]} if premise.get("season") else {}), "signals": [short(i, names) for i in found]}
         if repeats(idea, history + ideas):
             continue
-        evergreen += not found
-        themes[premise["theme"]] = themes.get(premise["theme"], 0) + 1
+        pillars[premise["pillar"]] = pillars.get(premise["pillar"], 0) + 1
         ideas.append(idea)
     return ideas
 
 
-def update(premises: list[dict], signals: dict, earlier: dict, curated: dict, now: dt.datetime) -> dict:
+def update(premises: list[dict], signals: dict, earlier: dict, curated: dict, now: dt.datetime, channel: dict) -> dict:
     start = (now.date() - dt.timedelta(days=now.weekday())).isoformat()
-    weeks = [w for w in earlier.get("weeks", []) if w["start"] != start][-(WEEKS - 1):]
-    current = next((w["ideas"] for w in earlier.get("weeks", []) if w["start"] == start), [])
+    # Ideas from before 2026-12-29 came from headlines and had nothing to do with the channel.
+    old = [{**w, "ideas": [i for i in w["ideas"] if i.get("videos")]} for w in earlier.get("weeks", [])]
+    weeks = [w for w in old if w["start"] != start and w["ideas"]][-(WEEKS - 1):]
+    current = next((w["ideas"] for w in old if w["start"] == start), [])
     history = [i for w in weeks for i in w["ideas"]] + curated.get("ideas", []) + \
               [w["dropped"] for w in curated.get("weeks", []) if w.get("dropped")]
-    ideas = build(premises, signals, history, current, start)
+    ideas = [i for i in current if i.get("origin") == "weekly"]
+    ideas += build(premises, signals, history + ideas, [i for i in current if i.get("origin") != "weekly"], start, channel)
     return {"schema": 1, "updated_at": stamp(now), "signals_at": signals.get("collected_at"),
             **({"weekly": earlier["weekly"]} if earlier.get("weekly") else {}),
             "weeks": weeks + [{"start": start, "ideas": ideas}]}
@@ -163,7 +167,8 @@ def main() -> int:
         print("No signals, so no new ideas. The previous file was left as it was.")
         return 0
     data = update(read_json(ROOT / "data" / "premises.json")["premises"], signals, read_json(args.out),
-                  read_json(ROOT / "data" / "ideas.json"), dt.datetime.now(UTC))
+                  read_json(ROOT / "data" / "ideas.json"), dt.datetime.now(UTC),
+                  read_json(ROOT / "data" / "channel.json"))
     write_json(args.out, data)
     print(f"{len(data['weeks'][-1]['ideas'])} ideas for the week of {data['weeks'][-1]['start']}")
     return 0
