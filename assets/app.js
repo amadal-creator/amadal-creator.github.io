@@ -207,7 +207,7 @@ const openIdea=x=>{const sec=(h,b)=>b?`<section><h3>${h}</h3>${b}</section>`:'';
  const inp=st.entries.find(s=>s.idea===x.id),out=st.rejected.some(r=>r.id===x.id);
  dlg.innerHTML=`<button class="bm close" data-close aria-label="سد">${ic('x')}</button><div class="art">${art(x)}</div><div class="in">
  <div><h2 id="dt">${esc(x.title)}</h2>${x.question?`<p class="lead" style="font-size:18px">${esc(x.question)}</p>`:''}</div>
- <div class="row"><button class="btn soft" data-save="${esc(x.id)}" aria-pressed="${st.saved.includes(x.id)}">${ic('mark')}<span>${st.saved.includes(x.id)?'محفوظة':'حفظ الفكرة'}</span></button><button class="btn" data-script="${esc(x.id)}">${ic('pen')}كتب السكريبت</button>${inp?`<a class="btn soft" href="#plan">${ic('cal')}فالخطة: ${nice(inp.date)}</a>`:`<button class="btn soft" data-toplan="${esc(x.id)}">${ic('cal')}حطها فالخطة</button>`}${x.mine?`<button class="btn soft" data-del="${esc(x.id)}">${ic('bin')}مسح</button>`:''}</div>
+ <div class="row"><button class="btn soft" data-save="${esc(x.id)}" aria-pressed="${st.saved.includes(x.id)}">${ic('mark')}<span>${st.saved.includes(x.id)?'محفوظة':'حفظ الفكرة'}</span></button><button class="btn" data-script="${esc(x.id)}">${ic('pen')}كتب السكريبت</button><button class="btn soft" data-chat="${esc(x.id)}">${ic('copy')}كتبو بChatGPT</button>${inp?`<a class="btn soft" href="#plan">${ic('cal')}فالخطة: ${nice(inp.date)}</a>`:`<button class="btn soft" data-toplan="${esc(x.id)}">${ic('cal')}حطها فالخطة</button>`}${x.mine?`<button class="btn soft" data-del="${esc(x.id)}">${ic('bin')}مسح</button>`:''}</div>
  ${x.next?`<div class="quote"><b>دير هادي اليوم:</b> ${esc(x.next)}</div>`:''}
  ${sec('علاش كتناسبك؟',x.why&&`<p>${esc(x.why)}</p>`)}
  ${sec('من القناة ديالك',vids(x).length&&`<ul>${vids(x).map(v=>`<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></li>`).join('')}</ul>`)}
@@ -252,6 +252,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='think')think();
  if(d.mon){month.setMonth(month.getMonth()+ +d.mon);render();$(`[data-mon="${d.mon}"]`).focus()}
  if(d.del){st.mine=st.mine.filter(x=>x.id!==d.del);st.saved=st.saved.filter(i=>i!==d.del);for(const k of st.entries)if(k.idea===d.del)k.idea='';save();dlg.close();render();toast('تمسحات')}
+ if(d.chat){const x=find(d.chat);if(x){hold(x);save();SCRIPT.start(x,'chat')}}
  if(d.script){const x=find(d.script);if(x){hold(x);save();SCRIPT.start(x,true)}}
  if(d.toplan){const x=find(d.toplan),date=nextDate();hold(x);st.entries.push({id:'e'+Date.now(),date,idea:x.id,status:0,pin:true,note:''});save();openIdea(x);toast(`تزادت فالخطة نهار ${nice(date)}`)}
  if(d.out){const x=find(d.id);st.rejected=[{id:x.id,premise:x.premise,title:x.title,question:x.question||'',why:d.out,at:Date.now()},...st.rejected];hold(x);st.saved=st.saved.filter(i=>i!==x.id);save();dlg.close();render();toast('حيدناها. تلقاها فأفكاري إلا بغيتي ترجعها')}
