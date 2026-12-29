@@ -31,6 +31,8 @@ const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('amadal-scripts',1);r
 const tx=async(mode,f)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('s',mode),r=f(t.objectStore('s'));t.oncomplete=()=>{ok(r.result);d.close()};t.onabort=t.onerror=()=>{no(t.error);d.close()}})};
 let P=null,list=[],busy=null,msg=['',false],timer,prop=null,pick=null;
 const say=(m,bad)=>{msg=[m,!!bad];const n=$('#wst');if(n){n.textContent=m;n.classList.toggle('bad',!!bad)}};
+// عداد كيبين أن الخدمة غادة، حتى ملي Gemini باقي ساكت
+let t0=0;setInterval(()=>{const n=$('#wsec');if(n&&busy)n.textContent=`${Math.round((Date.now()-t0)/1000)} ثانية`},1000);
 const flush=async()=>{clearTimeout(timer);if(!P)return;P.updated=Date.now();try{await tx('readwrite',s=>s.put(structuredClone(P)))}catch{say('ما قدرناش نحفظو فهاد المتصفح. خرج السكريبت قبل ما تسد.',true)}};
 const keep=()=>{clearTimeout(timer);timer=setTimeout(flush,400)};
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
@@ -176,7 +178,7 @@ const chapterOf=t=>{t=strip(t);const cut=(a,b)=>{const i=t.indexOf(`[[${a}]]`);i
 const blank=b=>({name:b.name,text:'',visuals:[],refs:[],check:[],lock:false,state:'empty'});
 
 // ---------- الخدمة ----------
-const run=async f=>{if(busy)return;busy=new AbortController();draw();try{await f(busy.signal)}catch(e){say(AI.error(e),e?.code!=='cancelled'&&e?.name!=='AbortError')}busy=null;await flush();draw()};
+const run=async f=>{if(busy)return;busy=new AbortController();t0=Date.now();draw();try{await f(busy.signal)}catch(e){say(AI.error(e),e?.code!=='cancelled'&&e?.name!=='AbortError')}busy=null;await flush();const a=document.activeElement,id=el.contains(a)&&a.id,at=id&&a.selectionStart;draw();if(id){const n=$('#'+id);n?.focus({preventScroll:true});try{n?.setSelectionRange(at,at)}catch{}}};
 const need=()=>{if(AI.engine())return true;say(AI.error({code:'none'}),true);$('.eng')?.setAttribute('open','');return false};
 const str=(v,n)=>String(v??'').trim().slice(0,n);
 // شي نماذج كيرجعو نص المعلومة فبلاصة الرقم ديالها
@@ -186,8 +188,15 @@ const factId=f=>{const m=String(f).match(/^\W*F(\d+)\b/);if(m)return P.facts[m[1
 const anglesOneByOne=async signal=>{const angles=[],keys=[P.method,...['investigation','moment','experiment'].filter(k=>k!==P.method)].slice(0,3);
  for(const[n,k]of keys.entries()){say(`كنفكرو فالطريقة ${n+1} من ${keys.length}: ${METHODS[k].n}...`);for(let go=0;go<2;go++){try{angles.push({...(await AI.json(Q.angle(k),{signal})).value,method:k});break}catch(e){if(e?.code!=='invalid_json')throw e}}}
  return{value:{angles}}};
+const addWiki=async signal=>{const w=await act.wiki(signal);P.facts.push(...w.facts.map(f=>({...f,open:false})));P.unknown=[...new Set([...P.unknown,...[].concat(w.conflicts||[]).map(x=>'المصادر ما متافقينش: '+str(x,300)),...[].concat(w.unknown||[]).map(x=>str(x,300))])].filter(Boolean).slice(0,12);if(w.sources)P.sources=w.sources;return w};
+// ورقة وحدة كافية: إلا ما كايناش الخطة، كنقلبو على المعلومات وكنصاوبو الخطة، ومن بعد كنكتبو
+const within=async(signal,ms,f)=>{const c=new AbortController(),stop=()=>c.abort(),t=setTimeout(stop,ms);signal.addEventListener('abort',stop,{once:true});try{return await f(c.signal)}finally{clearTimeout(t);signal.removeEventListener('abort',stop)}};
+const plan=async signal=>{if(thin()&&AI.engine()==='gemini'&&!P.facts.some(f=>f.by==='web')){try{await within(signal,45000,addWiki)}catch(e){if(signal.aborted)throw e}await flush();draw()}
+ say('كنوجدو الخطة ديال الفيديو...');const x=(await AI.json(Q.angle(P.method),{signal,light:true})).value;
+ const beats=(Array.isArray(x.beats)?x.beats:[]).slice(0,12).map(b=>({name:str(b?.name,90),purpose:str(b?.purpose,300),question:str(b?.question,200),facts:[...new Set([].concat(b?.facts||[]).map(factId).filter(Boolean))],visual:str(b?.visual,300)})).filter(b=>b.name);
+ if(beats.length<2)throw{code:'invalid_json'};P.angle={name:str(x.name,90),angle:str(x.angle,400),payoff:str(x.payoff,300)};P.beats=beats;P.chapters=beats.map(blank);await flush();draw()};
 const act={
- research:()=>need()&&run(async signal=>{if(AI.engine()!=='claude'){const w=await act.wiki(signal);P.facts.push(...w.facts.map(f=>({...f,open:false})));P.unknown=[...new Set([...P.unknown,...[].concat(w.conflicts||[]).map(x=>'المصادر ما متافقينش: '+str(x,300)),...[].concat(w.unknown||[]).map(x=>str(x,300))])].filter(Boolean).slice(0,12);if(w.sources)P.sources=w.sources;return say(w.facts.length?`زدنا ${w.facts.length} معلومات من ويكيبيديا، وكل وحدة الجملة ديالها كاينة فالمقال. حل الرابط قبل ما تصور.`:'ما لقينا والو كافي فويكيبيديا. زيد مقال ولا جوج بيدك.',!w.facts.length)}say('كنقلبو على المعلومات فالويب. هادي تقدر تاخد دقيقة...');const r=await AI.json(Q.research(),{signal,search:true}),v=r.value,seen=new Set(r.sources.map(s=>s.url)),names=r.sources.map(s=>(s.title+' '+host(s.url)).toLowerCase()).join(' ');
+ research:()=>need()&&run(async signal=>{if(AI.engine()!=='claude'){const w=await addWiki(signal);return say(w.facts.length?`زدنا ${w.facts.length} معلومات من ويكيبيديا، وكل وحدة الجملة ديالها كاينة فالمقال. حل الرابط قبل ما تصور.`:'ما لقينا والو كافي فويكيبيديا. زيد مقال ولا جوج بيدك.',!w.facts.length)}say('كنقلبو على المعلومات فالويب. هادي تقدر تاخد دقيقة...');const r=await AI.json(Q.research(),{signal,search:true}),v=r.value,seen=new Set(r.sources.map(s=>s.url)),names=r.sources.map(s=>(s.title+' '+host(s.url)).toLowerCase()).join(' ');
   const add=(Array.isArray(v.facts)?v.facts:[]).slice(0,20).map(f=>({text:str(f?.text,500),url:safe(f?.url),title:str(f?.title,160),date:str(f?.date,20),by:'web'})).filter(f=>f.text&&!P.facts.some(x=>x.text===f.text));
   for(const f of add)f.open=!(f.url&&(seen.has(f.url)||names.includes(host(f.url))));P.facts.push(...add);P.unknown=[...new Set([...P.unknown,...(v.conflicts||[]).map(x=>'المصادر ما متافقينش: '+str(x,300)),...(v.unknown||[]).map(x=>str(x,300))])].slice(0,12);
   P.sources=r.sources.slice(0,20);say(add.length?`زدنا ${add.length} معلومات بالمصادر. قراهم وحيد اللي ما عجبكش.`:'ما لقينا والو جديد. زيد مقال بيدك.',!add.length)}),
@@ -208,11 +217,11 @@ const act={
   const a=(r.value.angles||[]).slice(0,3).map(x=>({name:str(x?.name,90),method:METHODS[x?.method]?x.method:P.method,angle:str(x?.angle,400),payoff:str(x?.payoff,300),beats:(x?.beats||[]).slice(0,12).map(b=>({name:str(b?.name,90),purpose:str(b?.purpose,300),question:str(b?.question,200),facts:[...new Set([].concat(b?.facts||[]).map(factId).filter(Boolean))],visual:str(b?.visual,300)})).filter(b=>b.name)})).filter(x=>x.beats.length>1);
   if(a.length<2)throw{code:'invalid_json'};P.angles=a;say('ختار الطريقة اللي عجباتك. القديم ما كيتمسحش.')}),
  use:i=>{const a=P.angles[i];if(P.chapters.some(c=>c.text))snap(`قبل "${a.name}"`);P.angle={name:a.name,angle:a.angle,payoff:a.payoff};P.method=a.method;P.beats=structuredClone(a.beats);P.chapters=P.beats.map(blank);P.hooks=[];prop=null;keep();draw();say('الخطة واجدة. بدل فيها إلا بغيتي، ومن بعد كتب السكريبت.')},
- write:()=>{if(!need())return;if(!P.beats.length)return say('ختار طريقة هي الأولى، ولا زيد الأجزاء بيدك.',true);run(async signal=>{
+ write:()=>{if(!need())return;run(async signal=>{if(!P.beats.length)await plan(signal);
   if(P.chapters.every(c=>c.state==='done'||c.lock)){return say('السكريبت كامل ديجا. عاود جزء واحد إلا بغيتي تبدل.')}
-  const t0=Date.now();for(let i=0;i<P.beats.length;i++){const c=P.chapters[i];if(c.lock||c.state==='done')continue;await one(i,signal,c,true)}
-  P.engine=AI.name();let n=0,why='';try{n=await polish(signal,true)}catch(e){if(signal.aborted)throw e;why=AI.error(e)}
-  P.took=Math.round((Date.now()-t0)/1000);say(`كملات الكتابة ف${mins(P.took/60)}. ${why?`المراجعة الثانية ما كملاتش: ${why}`:n?`المراجعة صلحات ${n} من ${P.chapters.length} أجزاء، والمسودة باقية فالنسخ.`:''} قراها بالصوت قبل ما تصور.`,!!why)})},
+  const t0=Date.now();let seen=false;for(let i=0;i<P.beats.length;i++){const c=P.chapters[i];if(c.lock||c.state==='done')continue;if(!seen){seen=true;$(`#ch${i}`)?.closest('.chap').scrollIntoView({block:'start',behavior:'smooth'})}await one(i,signal,c,true)}
+  P.engine=AI.name();let n=0,why='';try{n=await within(signal,60000,s=>polish(s,true))}catch(e){why=signal.aborted?'':e?.code==='cancelled'?'طولات':AI.error(e)}
+  P.took=Math.round((Date.now()-t0)/1000);say(`كملات الكتابة ف${mins(P.took/60)}. ${why?`المراجعة الثانية ما كملاتش (${why})، ولكن السكريبت كامل.`:n?`المراجعة صلحات ${n} من ${P.chapters.length} أجزاء، والمسودة باقية فالنسخ.`:''} قراها بالصوت قبل ما تصور.`)})},
  polish:()=>need()&&run(async signal=>{const n=await polish(signal,false);say(n?`تصلحو ${n} أجزاء. القديم باقي فالنسخ.`:'ما تبدل والو: الاقتراحات ما كانوش حسن من اللي عندك.')}),
  redo:i=>need()&&run(async signal=>{const c=blank(P.beats[i]);await one(i,signal,c,false);prop={i,c};say('قارن الجديد مع القديم وختار.')}),
  hooks:()=>need()&&run(async signal=>{say('كنكتبو 3 ديال البدايات...');const r=await AI.json(Q.hooks(),{signal});P.hooks=(r.value.hooks||[]).slice(0,3).map(h=>({kind:str(h?.kind,30),text:str(h?.text,900)})).filter(h=>h.text);say('ختار بداية، ولا خلي ديالك.')}),
@@ -247,7 +256,7 @@ const fresh=(t,old)=>{const has=letters2(old);return t.split('\n').map(p=>(p.mat
 // نفس الجملة مرتين فنفس الجزء كتبقى غير الأولى
 const once=t=>{const seen=new Set();return t.split('\n').map(p=>(p.match(/[^.!?؟]+[.!?؟]*\s*/g)||[]).filter(x=>{const k=letters2(x);if(words(x)<5||!k)return true;if(seen.has(k))return false;seen.add(k);return true}).join('').trim()).filter((p,i,a)=>p||a[i-1]).join('\n').replace(/\n{3,}/g,'\n\n').trim()};
 const letters2=t=>String(t).replace(/[^\p{L}\p{N}]/gu,'');
-async function one(i,signal,c,live){const w=share(i),nm=`الجزء ${i+1} من ${P.beats.length}: ${P.beats[i].name}`;c.state='part';let full='';
+async function one(i,signal,c,live){const w=share(i),nm=`الجزء ${i+1} من ${P.beats.length}: ${P.beats[i].name}`;const more=live&&c.state==='part'&&words(c.text)>15;c.state='part';let full=more?c.text:'';
  const show=t=>{const x=chapterOf(t).text;if(live&&x){c.text=(full?full+'\n\n':'')+x;const a=$(`#ch${i}`);if(a){a.value=c.text;grow(a)}}say(`كنكتبو ${nm}. ${words((full||'')+' '+x)} كلمة من ${w}`)};
  try{say(`كنكتبو ${nm}...`);
   for(let k=0;k<3;k++){const r=await AI.text(Q.chapter(i,full),{signal,onText:show}),x=chapterOf(r.text);if(!x.text)throw{code:'net'};x.text=once(x.text);x.check=x.check.filter(n=>!P.chapters.some((o,j)=>j<i&&o.check?.includes(n)));
@@ -262,9 +271,9 @@ const better=(old,now)=>{const a=words(old),b=words(now),ok=digits(old+' '+P.fac
 async function polish(signal,auto){const ids=P.chapters.map((c,i)=>i).filter(i=>{const c=P.chapters[i];return c.text.trim()&&!c.lock&&!(auto&&c.mine)});if(!ids.length)return 0;
  const max=AI.engine()==='local'?1:1100,groups=[];let n=0;for(const i of ids){const w=words(P.chapters[i].text);if(!groups.length||n+w>max){groups.push([]);n=0}groups.at(-1).push(i);n+=w}
  snap('قبل المراجعة');let fixed=0;
- for(const g of groups){say(`كنراجعو ${g.length>1?`الأجزاء ${g[0]+1} حتى ${g.at(-1)+1}`:`الجزء ${g[0]+1}`} من ${P.chapters.length}: التكرار، البداية، والأرقام...`);
-  const parts=strip((await AI.text(Q.edit(g,review()),{signal})).text).split('[[CHAPTER]]').slice(1);
-  for(const x of parts){const i=parseInt(digits(x.trim()))-1,t=once(x.trim().replace(/^[^\n]*\n?/,'').replace(/\[\[[A-Z]+\]\]/g,'').trim());if(g.includes(i)&&t&&t!==P.chapters[i].text&&better(P.chapters[i].text,t)){P.chapters[i].text=t;fixed++}}
+ for(const g of groups){say(`${auto?'السكريبت واجد وتقدر تقراه من دابا. ':''}كنراجعو ${g.length>1?`الأجزاء ${g[0]+1} حتى ${g.at(-1)+1}`:`الجزء ${g[0]+1}`} من ${P.chapters.length}: التكرار، البداية، والأرقام...`);
+  const was=P.chapters.map(c=>c.text),parts=strip((await AI.text(Q.edit(g,review()),{signal})).text).split('[[CHAPTER]]').slice(1);
+  for(const x of parts){const i=parseInt(digits(x.trim()))-1,t=once(x.trim().replace(/^[^\n]*\n?/,'').replace(/\[\[[A-Z]+\]\]/g,'').trim());if(g.includes(i)&&t&&P.chapters[i].text===was[i]&&t!==P.chapters[i].text&&better(P.chapters[i].text,t)){P.chapters[i].text=t;fixed++}}
   await flush()}
  if(!fixed)P.versions.pop();return fixed}
 const total=()=>P.chapters.reduce((n,c)=>n+words(c.text),0);
@@ -280,6 +289,7 @@ function review(){const out=[],t=P.chapters.map(c=>c.text).join('\n'),src=digits
  if(/^\s*(السلام عليكم[^.!؟\n]*[.!؟\n]\s*)?(اليوم|فهاد الفيديو|هاد الفيديو|واش عمرك|مرحبا)/.test(P.chapters[0]?.text||''))out.push('البداية كتعلن على الموضوع. بدا من بلاصة وحاجة كتوقع.');
  const w=t.match(/[\p{L}]+/gu)||[],c={};for(let i=0;i+5<=w.length;i++){const k=w.slice(i,i+5).join(' ');c[k]=(c[k]||0)+1}const rep=Object.entries(c).filter(x=>x[1]>1).map(x=>x[0]);if(rep.length)out.push(`جمل معاودة: "${rep[0]}"`);
  const n=words(t);if(n<target()*.85)out.push(`قصير: ${n} كلمة، والمدة اللي بغيتي خاصها ${target()}`);if(n>target()*1.2)out.push(`طويل: ${n} كلمة، والمدة اللي بغيتي خاصها ${target()}`);
+ const me=told().length?null:t.match(/(?<![\p{L}])(?:[وف]?كنت (?:جالس|واقف|غادي|كنتسنى|كنهضر)|جالس ف|قال ليا|قالي|قالت ليا|سولت|تلاقيت|هضرت مع)[^.؟!\n]{0,50}/u);if(me)out.push(`"${me[0].trim()}...": واش وقعات ليك بصح؟ إلا لا، بدلها ولا حيدها`);
  const op=P.facts.filter(f=>f.open).length;if(op)out.push(`${op} معلومات خاصك تحل الرابط ديالهم وتأكد منهم`);return out}
 const asMd=()=>{const L=[`# ${P.title}`,'',P.question,'',`المدة التقريبية: ${mins(total()/P.wpm)}، ${total()} كلمة. الطريقة: ${METHODS[P.method].n}. الكتابة: ${P.engine||'باليد'}.`,...(done()?[]:['','**هاد السكريبت باقي ناقص.**']),''];
  P.chapters.forEach((c,i)=>{L.push(`## ${i+1}. ${c.name}`,'',c.text||'(باقي ما تكتب)','');if(c.visuals.length)L.push('**على الشاشة**',...c.visuals.map(x=>`- ${x}`),'');if(c.check.length)L.push('**خاص التحقق**',...c.check.map(x=>`- ${x}`),'');if(c.refs.length)L.push(`المعلومات: ${c.refs.join('، ')}`,'')});
@@ -307,7 +317,7 @@ el.innerHTML=`<h1>السكريبت</h1><p class="lead"><a href="#script">كاع 
  <p class="dim">${esc(METHODS[P.method].n)}: كتصلح ل${esc(METHODS[P.method].fit)}.${METHODS[P.method].url?` المرجع: <a href="${METHODS[P.method].url}" target="_blank" rel="noopener">${esc(METHODS[P.method].by)}</a>`:''}</p>
  <details class="man" ${P.showMore?'open':''} id="more"><summary>الصوت ديالك والسرعة</summary><label for="wv">لصق هنا هضرة ديالك من فيديو قديم، مرة وحدة وكتخدم فكاع السكريبتات. كتبقى فالمتصفح وكتمشي غير مع الطلب.<textarea id="wv" data-p="voice" placeholder="السلام عليكم الأصدقاء، اليوم غادي نشارك معكم...">${esc(P.voice)}</textarea></label><div class="opts"><label for="ws">الكلمات فالدقيقة: <bdi>${P.wpm}</bdi><input type="range" id="ws" data-p="wpm" min="90" max="190" step="5" value="${P.wpm}"></label><label for="wc">الحدود<input class="f" id="wc" data-p="limits" maxlength="300" value="${esc(P.limits)}" placeholder="من الدار، بلا ميزانية، بوحدي"></label></div></details>
  ${engineBox()}</section>
-<p id="wst" role="status"></p>${busy?`<button class="btn soft" data-w="stop" style="justify-self:start">وقف</button>`:''}
+<div class="wbar ${busy||msg[1]?'on':''}"><p id="wst" role="status"></p>${busy?`<span class="dim" id="wsec"></span><button class="btn soft" data-w="stop">وقف</button>`:P.beats.length&&P.chapters.some(c=>c.state==='part'||c.state==='fail')?'<button class="btn" data-w="write">كمل الكتابة</button>':''}</div>
 <section class="box"><div class="top" style="margin:0 0 8px"><h2>1. المعلومات</h2><button class="btn ${t?'':'soft'}" data-w="research" ${busy?'disabled':''}>${ic('search')}قلب فالويب</button></div>
  ${t?`<p class="x">البحث باقي ناقص: عندنا ${ready().n} معلومات من ${ready().hosts} مصادر. خاص ${needFacts()} معلومات من جوج مصادر على الأقل لهاد المدة، باش ما يكونش السكريبت حشو ولا مبني على العناوين.</p>`:''}
  <ul class="facts">${P.facts.map(factRow).join('')}</ul>${P.unknown.length?`<h4>باقي ما عارفينش</h4><ul>${P.unknown.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
@@ -319,7 +329,7 @@ el.innerHTML=`<h1>السكريبت</h1><p class="lead"><a href="#script">كاع 
  ${P.angles.length?`<div class="grid">${P.angles.map((a,i)=>`<article class="card ang ${P.angle?.name===a.name?'on':''}"><h3>${esc(a.name)}</h3><p class="dim">${esc(METHODS[a.method].n)}</p><p>${esc(a.angle)}</p><p><b>فالآخر:</b> ${esc(a.payoff)}</p><ol>${a.beats.map(b=>`<li>${esc(b.name)}</li>`).join('')}</ol><button class="btn ${P.angle?.name===a.name?'':'soft'}" data-w="use" data-n="${i}" ${busy?'disabled':''}>خدم بهادي</button></article>`).join('')}</div>`:''}
  ${P.beats.length?`<details class="man" ${P.chapters.some(c=>c.text)?'':'open'}><summary>الأجزاء (${P.beats.length})</summary>${P.beats.map((b,i)=>`<div class="beat"><label for="bn${i}">الجزء ${i+1}<input class="f" id="bn${i}" data-beat="${i}" data-k="name" value="${esc(b.name)}"></label><label for="bp${i}">شنو كيتبدل فيه<input class="f" id="bp${i}" data-beat="${i}" data-k="purpose" value="${esc(b.purpose)}"></label><button class="bm" data-w="rmBeat" data-n="${i}" aria-label="حيد الجزء ${i+1}">${ic('bin')}</button></div>`).join('')}</details>`:''}<button class="btn soft" data-w="addBeat" style="margin-top:12px">${ic('plus')}زيد جزء</button></section>
 <section class="box"><div class="top" style="margin:0 0 8px"><h2>4. الهضرة كاملة</h2><div class="row"><button class="btn" data-w="write" ${busy?'disabled':''}>${ic('pen')}${P.chapters.some(c=>c.text)&&!done()?'كمل الكتابة':'كتب السكريبت كامل'}</button></div></div>
- ${w?`<p><b>${done()?'كامل':'باقي ناقص'}</b>: ${w} كلمة، تقريبا ${mins(w/P.wpm)} من ${mins(P.minutes)}${P.engine?`. تكتب ب${esc(P.engine)}${P.took?` ف${mins(P.took/60)}`:''}`:''}</p>`:'<p class="dim">هنا كتطلع الهضرة اللي غتقول، ماشي غير نقط.</p>'}
+ ${w?`<p><b>${done()?'كامل':'باقي ناقص'}</b>: ${w} كلمة، تقريبا ${mins(w/P.wpm)} من ${mins(P.minutes)}${P.engine?`. تكتب ب${esc(P.engine)}${P.took?` ف${mins(P.took/60)}`:''}`:''}</p>`:'<p class="dim">هنا كتطلع الهضرة اللي غتقول، ماشي غير نقط. تقدر تورك نيشان: إلا ما اختاريتيش طريقة، كنصاوبو الخطة بوحدنا.</p>'}
  <details class="man"><summary>بلا مفتاح: كتبو بChatGPT ولا Gemini الفابور</summary><ol><li><button class="btn soft" data-w="copyAsk">${ic('copy')}نسخ الطلب</button></li><li>لصقو ف<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> ولا <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>. إلا وقف فالنص، كتب ليه "كمل".</li><li><label for="pa">لصق الجواب كامل هنا<textarea id="pa" placeholder="[[CHAPTER]] ..."></textarea></label><label class="tick"><input type="checkbox" id="pm">زيدو على اللي كاين (إلا كان هادا الباقي)</label><button class="btn" data-w="paste">ركب السكريبت</button></li></ol></details></section>
 ${P.hooks.length?`<section class="box"><h2>3 ديال البدايات</h2>${P.hooks.map((h,i)=>`<div class="ti"><div><h3>${esc(h.kind)}</h3><p>${esc(h.text)}</p></div><button class="btn soft" data-w="hook" data-n="${i}">خدم بهادي</button></div>`).join('')}</section>`:''}
 ${P.chapters.map(chapterBox).join('')}
@@ -341,8 +351,10 @@ el.addEventListener('change',async e=>{const a=e.target,d=a.dataset;
  if(a.id==='wi'&&a.files[0]){try{const j=JSON.parse(await a.files[0].text());if(j.kind!=='amadal-script'||!Array.isArray(j.script?.chapters))throw 0;const s=make(null),x=j.script;for(const k of Object.keys(s))if(k!=='id'&&typeof x[k]===typeof s[k]&&Array.isArray(x[k])===Array.isArray(s[k]))s[k]=x[k];s.angle=x.angle||null;s.engine=str(x.engine,60);if(!METHODS[s.method])s.method='free';if(!LANG[s.lang])s.lang='darija';s.facts=s.facts.map(f=>({...f,text:str(f.text,6000),url:safe(f.url)}));s.chapters=s.chapters.map(c=>({...blank({name:str(c.name,90)}),text:String(c.text||''),visuals:[].concat(c.visuals||[]).map(String),refs:[].concat(c.refs||[]).filter(r=>/^F\d+$/.test(r)),check:[].concat(c.check||[]).map(String),lock:!!c.lock,state:['done','part','fail','empty'].includes(c.state)?c.state:'part'}));while(s.beats.length<s.chapters.length)s.beats.push({name:s.chapters[s.beats.length].name,purpose:'',question:'',facts:[],visual:''});s.story=blankStory().map((b,i)=>({k:b.k,q:str(s.story[i]?.q,200)||b.q,a:str(s.story[i]?.a,900)}));P=s;await flush();location.hash='script-'+s.id}catch{say('هاد الملف ماشي سكريبت ديال الموقع.',true)}}});
 
 window.WRITER=el;
+// "كتب السكريبت" من الفكرة كيبدا نيشان. بلا مفتاح كنقولو ليه فين يحطو
+let auto='';const begin=()=>{if(!auto||P?.id!==auto)return;auto='';if(AI.engine()==='gemini')act.write();else if(!AI.engine())say('باش يتكتب السكريبت بوحدو، حط مفتاح Gemini مرة وحدة من "محرك الكتابة"، ولا خدم بChatGPT من "بلا مفتاح" لتحت.',true)};
 window.SCRIPT={METHODS,
- async open(id){if(id&&P?.id===id)return draw();if(busy&&P?.id!==id)busy.abort();await flush();msg=['',false];prop=null;del=false;P=id?upgrade(await tx('readonly',s=>s.get(id)).catch(()=>null)||null):null;draw()},
- async start(idea){if(idea){const old=(await tx('readonly',s=>s.getAll()).catch(()=>[])).find(s=>s.idea===idea.id);if(old){location.hash='script-'+old.id;return}}await flush();P=make(idea);await flush();location.hash='script-'+P.id},
+ async open(id){if(id&&P?.id===id){draw();return begin()}if(busy&&P?.id!==id)busy.abort();await flush();msg=['',false];prop=null;del=false;P=id?upgrade(await tx('readonly',s=>s.get(id)).catch(()=>null)||null):null;draw();begin()},
+ async start(idea,go){if(idea){const old=(await tx('readonly',s=>s.getAll()).catch(()=>[])).find(s=>s.idea===idea.id);if(old){if(go&&!old.beats.length&&!old.chapters.some(c=>c.text))auto=old.id;location.hash='script-'+old.id;return}}await flush();P=make(idea);await flush();if(go)auto=P.id;location.hash='script-'+P.id},
  all:()=>tx('readonly',s=>s.getAll()).catch(()=>[]),put:s=>tx('readwrite',o=>o.put(s))};
 }
