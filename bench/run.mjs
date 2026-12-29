@@ -1,9 +1,11 @@
-const K=process.env.GEMINI_API_KEY,G='https://generativelanguage.googleapis.com/v1beta/',h={'x-goog-api-key':K,'content-type':'application/json'};
-const l=await(await fetch(G+'models?pageSize=1000',{headers:h})).json();
-const v=n=>parseFloat((n.match(/gemini-(\d+(\.\d+)?)/)||[])[1]||0);
-const names=(l.models||[]).filter(m=>m.supportedGenerationMethods?.includes('generateContent')).map(m=>m.name).filter(n=>/^models\/gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n)&&v(n)>=3).sort((a,b)=>v(b)-v(a)||a.length-b.length);
-console.log(names.join(' '));
-const P='كتب بالدارجة المغربية 130 كلمة بداية ديال فيديو على إكودار، المخازن القديمة ديال سوس. غير الهضرة.';
-const go=async(n,lvl)=>{const t=Date.now(),s=()=>((Date.now()-t)/1000).toFixed(1);try{const r=await fetch(`${G}${n}:streamGenerateContent?alt=sse`,{method:'POST',headers:h,signal:AbortSignal.timeout(90000),body:JSON.stringify({contents:[{role:'user',parts:[{text:P}]}],...(lvl?{generationConfig:{thinkingConfig:{thinkingLevel:lvl}}}:{})})});
- if(!r.ok)return console.log(n,lvl,r.status,s(),(await r.text()).replace(/\s+/g,' ').slice(0,260));let first='',txt='';const d=new TextDecoder();for await(const c of r.body){const x=d.decode(c,{stream:true});for(const m of x.matchAll(/"text": ?"((?:[^"\\]|\\.)*)"/g)){first||=s();txt+=m[1]}}console.log(n,lvl||'default','headers+first',first,'end',s(),'words',txt.split(/\s+/).length)}catch(e){console.log(n,lvl,'ERR',e.name,s())}};
-for(const n of names){await go(n,n.includes('lite')?'':'low');if(!n.includes('lite'))await go(n,'minimal')}
+import {chromium} from 'playwright-core';import {spawn} from 'child_process';
+spawn('python3',['-m','http.server','8124'],{stdio:'ignore',detached:true}).unref();await new Promise(r=>setTimeout(r,1500));
+const b=await chromium.launch({channel:'chrome'});const words=t=>(t.match(/[\p{L}\p{N}]+/gu)||[]).length;
+for(const id of['cham','w2026-12-28-malaysia-live']){const c=await b.newContext({viewport:{width:1536,height:695}});const p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERR',e.message));
+ p.on('response',r=>{const m=r.url().match(/models\/([^:?]+):/);if(m)console.log('  ',((Date.now()-t)/1000).toFixed(1),m[1],r.status())});let t=Date.now();
+ await p.addInitScript(k=>localStorage.setItem('amadal-gemini-key',k),process.env.GEMINI_API_KEY);await p.goto('http://127.0.0.1:8124/#idea-'+id);t=Date.now();await p.click('dialog [data-script]');
+ const s=()=>((Date.now()-t)/1000).toFixed(1);let last='';const iv=setInterval(async()=>{const m=await p.textContent('#wst').catch(()=>'');const k=(m||'').replace(/\d+ كلمة/,'');if(k!==last){last=k;console.log(s(),m)}},500);
+ await p.waitForFunction(()=>document.querySelector('#ch0')?.value.length>20,null,{timeout:150000}).then(()=>console.log('FIRST WORDS',s()),()=>console.log('NO WORDS',s()));
+ await p.waitForFunction(()=>!document.querySelector('.wbar [data-w=stop]'),null,{timeout:240000}).catch(()=>console.log('STILL BUSY'));clearInterval(iv);console.log('END',s(),await p.textContent('#wst'));
+ const z=(await p.evaluate(()=>new Promise(r=>setTimeout(()=>r(SCRIPT.all()),700))))[0];console.log('facts',z.facts.length,'chapters',z.chapters.map(c=>c.state+words(c.text)+c.engine).join(' '));for(const c of z.chapters)console.log('## '+c.name+'\n'+c.text);await c.close()}
+await b.close();process.exit(0);

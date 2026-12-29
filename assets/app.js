@@ -249,7 +249,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='think')think();
  if(d.mon){month.setMonth(month.getMonth()+ +d.mon);render();$(`[data-mon="${d.mon}"]`).focus()}
  if(d.del){st.mine=st.mine.filter(x=>x.id!==d.del);st.saved=st.saved.filter(i=>i!==d.del);for(const k of st.entries)if(k.idea===d.del)k.idea='';save();dlg.close();render();toast('تمسحات')}
- if(d.script){const x=find(d.script);if(x){hold(x);save();SCRIPT.start(x)}}
+ if(d.script){const x=find(d.script);if(x){hold(x);save();SCRIPT.start(x,true)}}
  if(d.toplan){const x=find(d.toplan),date=nextDate();hold(x);st.entries.push({id:'e'+Date.now(),date,idea:x.id,status:0,pin:true,note:''});save();openIdea(x);toast(`تزادت فالخطة نهار ${nice(date)}`)}
  if(d.out){const x=find(d.id);st.rejected=[{id:x.id,premise:x.premise,title:x.title,question:x.question||'',why:d.out,at:Date.now()},...st.rejected];hold(x);st.saved=st.saved.filter(i=>i!==x.id);save();dlg.close();render();toast('حيدناها. تلقاها فأفكاري إلا بغيتي ترجعها')}
  if(d.back){st.rejected=st.rejected.filter(r=>r.id!==d.back);save();if(dlg.open)dlg.close();render();toast('رجعات')}

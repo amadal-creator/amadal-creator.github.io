@@ -77,20 +77,12 @@ async function askClaude(note){const sample=await claude.use('sample');if(!sampl
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 const G='https://generativelanguage.googleapis.com/v1beta/';
 const key=()=>{try{return localStorage.getItem('amadal-gemini-key')||''}catch{return''}};
-async function askGemini(note){const hd={'x-goog-api-key':key(),'content-type':'application/json'};
- const l=await fetch(G+'models?pageSize=1000',{headers:hd,signal:ctl.signal});if(!l.ok)throw{code:[400,401,403].includes(l.status)?'key':'net'};
- const n2=n=>+n.includes('lite'),ver=n=>parseFloat((n.match(/gemini-(\d+(\.\d+)?)/)||[])[1]||0);
- const names=((await l.json()).models||[]).filter(m=>m.supportedGenerationMethods?.includes('generateContent')).map(m=>m.name).filter(n=>/^models\/gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n)&&ver(n)>=3).sort((a,b)=>n2(a)-n2(b)||ver(b)-ver(a)||a.length-b.length).slice(0,7);
- if(!names.length)throw{code:'key'};
+async function askGemini(note){
  const parts=[];let heard=false;
  if(video?.file&&!P.script){let a;try{a=P.audio||=await audio(video.file)}catch{a=null}if(a){if(a.size>60e6)throw{code:'big'};parts.push({inlineData:{mimeType:'audio/ogg',data:await b64(a)}});heard=true}else if(!P.about&&!P.frames.length)throw{code:'audio'}}
  for(const s of await sheets())parts.push({inlineData:{mimeType:'image/jpeg',data:await b64(s)}});
  parts.push({text:prompt(heard,note)});say(heard?'Gemini كيسمع الفيديو وكيشوف اللقطات...':'Gemini كيقرا الفيديو...');
- const body=JSON.stringify({contents:[{role:'user',parts}],generationConfig:{responseMimeType:'application/json'}});let last=0;
- for(const n of names){const r=await fetch(`${G}${n}:generateContent`,{method:'POST',headers:hd,body,signal:ctl.signal});
-  if(r.ok){const j=await r.json(),t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');try{return JSON.parse(t.replace(/^\s*```(json)?|```\s*$/g,''))}catch{throw{code:'invalid_json'}}}
-  last=r.status;if(![403,404,429,500,503].includes(last))break}
- throw{code:last===429?'rate_limited':last===413?'big':'net'}}
+ const last=parts.pop().text;return(await AI.json(last,{signal:ctl.signal,parts,step:heard?30000:12000,max:heard?150000:90000})).value}
 async function finish(raw){const res=clean(raw);P.res=res;P.pick=-1;busy=null;say('كنركبو الصور...');for(const c of res.concepts)c.frame=await nearest(c.t);
   keep();draw();say('واجدين الصور والعناوين. ختار وحدة وبدل فيها كيف بغيتي.');if(res.concepts[0])await useConcept(0,false)}
 // بلا مفتاح: المستخدم كينسخ الطلب لـ ChatGPT ولا Gemini وكيلصق الجواب
@@ -107,7 +99,7 @@ async function ask(note=''){if(busy)return;
  if(!inClaude&&!key())return say('حط المفتاح ديال Gemini، ولا خدم بالطريقة اللي بلا مفتاح لتحت.',true);
  busy={};ctl=new AbortController();$$('[data-ask]').forEach(b=>b.disabled=true);$('#stop').hidden=false;say('كنوجدو اللقطات...');
  try{await finish(await(inClaude?askClaude(note):askGemini(note)))
- }catch(e){busy=null;draw();const c=e?.name==='AbortError'?'cancelled':e?.code;say(c==='cancelled'?'وقفنا.':ERR[c]||'وقع مشكل فالاتصال. عاود جرب من بعد شوية.',c!=='cancelled')}}
+ }catch(e){busy=null;draw();const c=e?.name==='AbortError'?'cancelled':e?.code;say(c==='cancelled'?'وقفنا.':ERR[c]||(c==='busy'&&'Gemini الفابور عامر دابا. عاود من بعد دقيقة، ولا خدم بالطريقة اللي بلا مفتاح لتحت.')||'وقع مشكل فالاتصال. عاود جرب من بعد شوية.',c!=='cancelled')}}
 async function nearest(t){if(!P.frames.length)return -1;if(isNaN(t))return 0;
  if(video&&t<P.dur&&!P.frames.some(f=>Math.abs(f.t-t)<.6)){try{await seek(video,t);P.frames.push(await grab(video));P.frames.sort((a,b)=>a.t-b.t);P.res.concepts.forEach(c=>{if(c.frame>=0&&c.ft!=null)c.frame=P.frames.findIndex(f=>f.t===c.ft)})}catch{}}
  let b=0;P.frames.forEach((f,i)=>{if(Math.abs(f.t-t)<Math.abs(P.frames[b].t-t))b=i});const c=P.res.concepts.find(c=>c.t===t&&c.ft==null);if(c)c.ft=P.frames[b].t;return b}
