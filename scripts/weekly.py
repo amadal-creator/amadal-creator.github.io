@@ -37,6 +37,8 @@ METHODS = ("moment", "curiosity", "acts", "turn", "archive", "small", "spoken", 
 VOICE = "Write in simple spoken Moroccan Darija in Arabic script, the way a friend talks. Not formal Arabic."
 WIKIS = ("ar", "fr", "en")
 WIKI_PAUSE = 2
+# The numbers that the prompt gives to the videos mean nothing on the site.
+CODE = re.compile(r"\s*\(V\d+\)")
 # A week with fewer ideas than this is completed by the next run.
 ENOUGH = 2
 # An opening that says "I was there" is a memory that nobody gave to the model.
@@ -173,7 +175,7 @@ def choose_prompt(channel: dict, today: dt.date, headlines: list[str], known: li
 {VOICE}
 {channel_text(channel, today)}
 Propose 6 ideas that a viewer of these videos would click next. Every idea must continue one or more of the videos above: the question they left open, the person or the custom behind them, or the same thing in Morocco and elsewhere. Lean on the ones that did well. Use at least 4 different videos and 3 different subjects from the list. If something is coming up, one idea may be for it.
-Ask about one precise thing, not about a whole subject such as "traditions" or "old kasbahs". No title may state something that the video would first have to prove.
+Ask about one precise thing, not about a whole subject such as "traditions" or "old kasbahs". Nothing may promise a safety that is not proven, such as a house that no earthquake can bring down. No title may state something that the video would first have to prove.
 An idea is one question with a story inside it: a real person, place or custom, something at stake, and an answer we do not know yet. One person must be able to make it from home or in one day nearby, with footage that already exists.
 Headlines of this week, only as a hint that a subject is in the air. Never build an idea on one:
 <headlines>
@@ -245,8 +247,9 @@ def build(signals: dict, data: dict, curated: dict, channel: dict, key: str, now
         except ModelError as exc:
             print(f"skip  idea: {exc}", file=sys.stderr)
             continue
-        text = lambda k, n: clean(made.get(k), n) if isinstance(made.get(k), str) else ""
-        rows = lambda k, n, size: [clean(x, size) for x in made.get(k) or [] if isinstance(x, str) and clean(x)][:n] \
+        plain_ = lambda v, n: clean(CODE.sub("", v), n)
+        text = lambda k, n: plain_(made.get(k), n) if isinstance(made.get(k), str) else ""
+        rows = lambda k, n, size: [plain_(x, size) for x in made.get(k) or [] if isinstance(x, str) and clean(x)][:n] \
             if isinstance(made.get(k), list) else []
         facts = good_facts(made.get("facts"), articles[:5])
         idea = {"id": f"w{start}-g{have + len(ideas) + 1}", "week": start, "origin": "weekly", "scene": scenes[pick["pillar"]],

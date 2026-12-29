@@ -60,6 +60,9 @@ class Weekly(unittest.TestCase):
             self.assertEqual(run(answer(hook=hook))[0][0]["hook"], "")
         self.assertTrue(run(answer())[0][0]["hook"])
 
+    def test_video_codes_of_the_prompt_do_not_reach_the_site(self):
+        self.assertEqual(run(answer(why="كتكمل فيديو إنزكان (V5) مزيان"))[0][0]["why"], "كتكمل فيديو إنزكان مزيان")
+
     def test_two_ideas_never_start_from_the_same_video(self):
         other = {**PICK, "title": "شكون بنى السوق القديم؟", "question": "تاريخ"}
         made = {**answer(), "title": "شكون بنى السوق القديم؟"}
