@@ -76,8 +76,8 @@ async function askClaude(note){const sample=await claude.use('sample');if(!sampl
  return sample.json(prompt(false,note),{signal:ctl.signal,cache:false,...(images.length?{images}:{})})}
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 const G='https://generativelanguage.googleapis.com/v1beta/';
-let key='';try{key=localStorage.getItem('amadal-gemini-key')||''}catch{}
-async function askGemini(note){const hd={'x-goog-api-key':key,'content-type':'application/json'};
+const key=()=>{try{return localStorage.getItem('amadal-gemini-key')||''}catch{return''}};
+async function askGemini(note){const hd={'x-goog-api-key':key(),'content-type':'application/json'};
  const l=await fetch(G+'models?pageSize=1000',{headers:hd,signal:ctl.signal});if(!l.ok)throw{code:[400,401,403].includes(l.status)?'key':'net'};
  const n2=n=>+n.includes('lite'),ver=n=>parseFloat((n.match(/gemini-(\d+(\.\d+)?)/)||[])[1]||0);
  const names=((await l.json()).models||[]).filter(m=>m.supportedGenerationMethods?.includes('generateContent')).map(m=>m.name).filter(n=>/^models\/gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n)&&ver(n)>=3).sort((a,b)=>n2(a)-n2(b)||ver(b)-ver(a)||a.length-b.length).slice(0,7);
@@ -104,7 +104,7 @@ const manual={
  async paste(){if(busy)return;const t=$('#ans').value;if(!t.trim())return say('لصق الجواب هو الأول.',true);busy={};try{await finish(read(t))}catch(e){busy=null;say('هاد الجواب ناقص ولا مخربق. نسخو كامل، من أول { حتى لآخر }.',true)}}};
 async function ask(note=''){if(busy)return;
  if(!inputs())return;
- if(!inClaude&&!key)return say('حط المفتاح ديال Gemini، ولا خدم بالطريقة اللي بلا مفتاح لتحت.',true);
+ if(!inClaude&&!key())return say('حط المفتاح ديال Gemini، ولا خدم بالطريقة اللي بلا مفتاح لتحت.',true);
  busy={};ctl=new AbortController();$$('[data-ask]').forEach(b=>b.disabled=true);$('#stop').hidden=false;say('كنوجدو اللقطات...');
  try{await finish(await(inClaude?askClaude(note):askGemini(note)))
  }catch(e){busy=null;draw();const c=e?.name==='AbortError'?'cancelled':e?.code;say(c==='cancelled'?'وقفنا.':ERR[c]||'وقع مشكل فالاتصال. عاود جرب من بعد شوية.',c!=='cancelled')}}
@@ -150,7 +150,7 @@ el.innerHTML=`<h1>الصورة والعنوان</h1><p class="lead">طلع ال�
  <div class="fields"><label for="scr">${inClaude?'الهضرة ديال الفيديو':'الهضرة ديال الفيديو (اختياري، Gemini كيسمعها بوحدو)'}<textarea id="scr" placeholder="لصق هنا السكريبت، ولا الترجمة ديال CapCut ولا Premiere">${esc(P.script)}</textarea></label>
  <div class="row"><label class="btn soft" for="sf"><svg class="i"><use href="#i-plus"/></svg>ملف SRT ولا TXT<input type="file" id="sf" accept=".srt,.vtt,.txt"></label></div>
  <label for="abt">شنو أهم حاجة فالفيديو؟ (اختياري)<input class="f" id="abt" maxlength="600" value="${esc(P.about)}" placeholder="مثلا: المفاجأة هي أن الثمن طلع قل من اللي توقعت"></label></div>
- ${inClaude?'':`<div class="fields key"><label for="gk">المفتاح ديال Gemini (فابور)<input class="f" id="gk" type="password" autocomplete="off" value="${esc(key)}" placeholder="لصق المفتاح هنا"></label><p class="dim">خودو من <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. كيبقى غير فهاد المتصفح. فالنسخة الفابور، Google تقدر تستعمل داكشي اللي كتصيفط باش تحسن الخدمات ديالها.</p></div>`}
+ ${inClaude?'':`<div class="fields key"><p>${key()?'المفتاح ديال Gemini محفوظ.':'خاص مفتاح Gemini الفابور، كتحطو مرة وحدة وكيخدم فالموقع كامل.'}</p><div class="row"><a class="btn soft" href="#keys">${key()?'المفاتيح':'حط المفتاح مرة وحدة'}</a></div></div>`}
  <div class="row go"><button class="btn" data-ask ${busy?'disabled':''}><svg class="i"><use href="#i-spark"/></svg>اقترح العناوين والصور</button><button class="btn soft" id="stop" hidden>وقف</button>${!d&&P.frames.length?'<button class="btn soft" id="self">صاوبها بيدي</button>':''}</div>
  <p id="sst" role="status"></p>
  <details class="man" ${manOpen?'open':''}><summary>بلا مفتاح: خدم بChatGPT ولا Gemini الفابور</summary><ol>
@@ -182,7 +182,7 @@ el.addEventListener('pointermove',e=>{if(!drag||e.target.id!=='cv')return;const[
 const drop=()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved)hist.pop();if(d.was!==sel)draw();keep()};
 el.addEventListener('pointerup',drop);el.addEventListener('pointercancel',drop);
 el.addEventListener('keydown',e=>{if(e.target.id!=='cv'||sel<0)return;const l=P.design.layers[sel],m={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(m){e.preventDefault();mark();l.x+=m[0];l.y+=m[1];repaint();keep()}else if(e.key==='Delete'){mark();P.design.layers.splice(sel,1);sel=-1;draw();keep()}});
-el.addEventListener('input',e=>{const t=e.target,k=t.dataset;if(t.id==='gk'){key=t.value.trim();try{localStorage.setItem('amadal-gemini-key',key)}catch{}return}
+el.addEventListener('input',e=>{const t=e.target,k=t.dataset;
  if(t.id==='scr'||t.id==='abt'){P[t.id==='scr'?'script':'about']=t.value;keep();return}
  if(k.l||k.d){if(!t.live){mark();t.live=1}const o=k.l?P.design.layers[sel]:P.design,p=k.l||k.d;o[p]=t.type==='range'?+t.value:t.value;repaint();keep()}});
 el.addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];t.live=0;if(!f)return;t.value='';
@@ -203,5 +203,5 @@ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  else if('rm'in k){mark();D.layers.splice(sel,1);sel=-1;draw();keep()}else if(k.f){mark();const s=$('.strip').scrollLeft;D.bg={f:P.frames[k.f].t};draw();$('.strip').scrollLeft=s;keep()}});
 draw();
 store('readonly',s=>s.get('last')).then(o=>{if(o&&!P.name&&!busy&&!P.script){P={...P,...o};draw();if(P.name)say('رجعنا ليك آخر خدمة. باش تزيد لقطات جداد، عاود طلع الفيديو.')}}).catch(()=>{});
-window.STUDIO=el;
+window.STUDIO=el;addEventListener('amadal-key',()=>draw());
 }
