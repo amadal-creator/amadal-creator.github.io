@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "checked_at": "2026-12-30T15:15:58Z",
- "collected_at": "2026-12-30T15:15:58Z",
+ "checked_at": "2026-12-30T22:47:55Z",
+ "collected_at": "2026-12-30T22:47:55Z",
  "since": "2026-12-28T18:14:28Z",
  "window_days": 7,
  "sources": [
@@ -11,7 +11,7 @@
    "region": "maroc",
    "type": "trend",
    "page": "https://trends.google.com/trending?geo=MA",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 10
@@ -22,7 +22,7 @@
    "region": "world",
    "type": "trend",
    "page": "https://trends.google.com/trending?geo=FR",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 10
@@ -33,7 +33,7 @@
    "region": "world",
    "type": "trend",
    "page": "https://trends.google.com/trending?geo=ES",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 10
@@ -44,7 +44,7 @@
    "region": "maroc",
    "type": "news",
    "page": "https://www.hespress.com/",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 12
@@ -55,7 +55,7 @@
    "region": "maroc",
    "type": "news",
    "page": "https://fr.hespress.com/",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 10
@@ -66,10 +66,10 @@
    "region": "maroc",
    "type": "news",
    "page": "https://www.yabiladi.com/",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
-   "fetched": 8
+   "fetched": 17
   },
   {
    "id": "aljazeera-ar",
@@ -77,7 +77,7 @@
    "region": "arab",
    "type": "news",
    "page": "https://www.aljazeera.net/",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 25
@@ -88,7 +88,7 @@
    "region": "arab",
    "type": "news",
    "page": "https://feeds.bbci.co.uk/",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 25
@@ -100,9 +100,9 @@
    "type": "news",
    "page": "https://www.france24.com/",
    "last_ok": "2026-12-30T15:15:58Z",
-   "ok": true,
-   "error": null,
-   "fetched": 24
+   "ok": false,
+   "error": "robots.txt does not allow this feed, or could not be read",
+   "fetched": 0
   },
   {
    "id": "aljazeera-en",
@@ -110,7 +110,7 @@
    "region": "world",
    "type": "news",
    "page": "https://www.aljazeera.com/",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
    "fetched": 25
@@ -121,13 +121,2099 @@
    "region": "world",
    "type": "news",
    "page": "https://feeds.bbci.co.uk/",
-   "last_ok": "2026-12-30T15:15:58Z",
+   "last_ok": "2026-12-30T22:47:55Z",
    "ok": true,
    "error": null,
-   "fetched": 30
+   "fetched": 27
   }
  ],
  "items": [
+  {
+   "id": "70c1e2b9244a",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "premier league",
+   "url": "https://trends.google.com/trends/explore?q=premier+league&geo=MA&date=now+7-d",
+   "published": "2026-12-30T20:00:00Z",
+   "volume": "2000+",
+   "news": [
+    {
+     "title": "Premier League: Liverpool fight back to lead 10-man Villa, Chelsea cruising at Ipswich",
+     "url": "https://www.bbc.co.uk/sport/football/live/c34gn2wljzwdt?page=2",
+     "source": "BBC"
+    },
+    {
+     "title": "Ipswich 0-4 Chelsea, Man Utd 2-0 Sunderland, Fulham 1-2 Arsenal: Premier League – live",
+     "url": "https://www.theguardian.com/football/live/2026/dec/30/manchester-united-v-sunderland-fulham-v-arsenal-and-more-premier-league-live",
+     "source": "The Guardian"
+    },
+    {
+     "title": "Premier League: Man United seek to end dismal 2026 with back-to-back wins, Arsenal look to capitalise on Man City dropping points - and little-known teenager starts up front for Chelsea",
+     "url": "https://b-c-e.us/news/soccer/article.php?id=premier-league-man-united-seek-to-end-dismal-2026-with-back-to-back-wins-arsenal-look-to-capitalise-on-man-city-dropping-points-and-little-known-teenager-starts-up-front-for-chelsea",
+     "source": "b-c-e.us"
+    }
+   ],
+   "first_seen": "2026-12-29T22:44:39Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-29",
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "426dca92ba5a",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "liverpool",
+   "url": "https://trends.google.com/trends/explore?q=liverpool&geo=MA&date=now+7-d",
+   "published": "2026-12-30T22:20:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Premier League: Liverpool fight back to hit five at Villa, Chelsea thrash Ipswich",
+     "url": "https://www.bbc.com/sport/football/live/c34gn2wljzwdt",
+     "source": "BBC"
+    },
+    {
+     "title": "Aston Villa v Liverpool: Premier League – live",
+     "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+     "source": "The Guardian"
+    },
+    {
+     "title": "Live: Wednesday's Premier League updates",
+     "url": "https://www.rte.ie/sport/soccer/2026/1230/1604344-wednesdays-premier-league-updates/",
+     "source": "RTE.ie"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "e8cfcae9d184",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "ذهب",
+   "url": "https://trends.google.com/trends/explore?q=%D8%B0%D9%87%D8%A8&geo=MA&date=now+7-d",
+   "published": "2026-12-30T21:30:00Z",
+   "volume": "500+",
+   "news": [
+    {
+     "title": "الذهب يهدد مدخرات المغاربة.. وتوقعات بنزول سعر الغرام دون ألف درهم",
+     "url": "https://www.hespress.com/%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%8A%D9%87%D8%AF%D8%AF-%D9%85%D8%AF%D8%AE%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%BA%D8%A7%D8%B1%D8%A8%D8%A9-%D9%88%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA-%D8%A8%D9%86-1864303.html",
+     "source": "Hespress"
+    },
+    {
+     "title": "أسعار الذهب اليوم في المغرب.. هذه أثمنة عيار 24 و21 و18 والأونصة عالمياً",
+     "url": "https://inews.ma/news/8898180",
+     "source": "https://inews.ma/"
+    },
+    {
+     "title": "سعر الذهب في المغرب اليوم الأربعاء 30 ديسمبر/ كانون الأول 2026",
+     "url": "https://www.almaghribtoday.net/1398/104028-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-30-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D9%83%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D9%88%D9%84-2026",
+     "source": "المغرب اليوم | Almaghrib Today | Moracco Today"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "681622490d04",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "classement premier league",
+   "url": "https://trends.google.com/trends/explore?q=classement+premier+league&geo=MA&date=now+7-d",
+   "published": "2026-12-30T21:10:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Manchester United enchaîne une deuxième victoire d'affilée pour la première fois de la saison et remonte à la 15e place de la Premier League",
+     "url": "https://www.lequipe.fr/Football/Actualites/Manchester-united-enchaine-une-deuxieme-victoire-d-affilee-pour-la-premiere-fois-de-la-saison-et-remonte-a-la-15e-place-de-la-premier-league/1753936",
+     "source": "L'Équipe"
+    },
+    {
+     "title": "Rashford relance Manchester United contre Sunderland",
+     "url": "https://radiomars.ma/fr/?p=9959",
+     "source": "RADIOMARS"
+    },
+    {
+     "title": "Premier League: deuxième victoire de suite pour Manchester United",
+     "url": "https://sport.le360.ma/football/premier-league/premier-league-deuxieme-victoire-de-suite-pour-manchester-united_WATM3JKY7ZGSZLOFGT4O4N2DJ4/",
+     "source": "Le360 Sport"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "a8c1c3b8f95e",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "إيبسويتش تاون ضد تشيلسي",
+   "url": "https://trends.google.com/trends/explore?q=%D8%A5%D9%8A%D8%A8%D8%B3%D9%88%D9%8A%D8%AA%D8%B4+%D8%AA%D8%A7%D9%88%D9%86+%D8%B6%D8%AF+%D8%AA%D8%B4%D9%8A%D9%84%D8%B3%D9%8A&geo=MA&date=now+7-d",
+   "published": "2026-12-30T21:00:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "بالفيديو: تشيلسي يدهس إبسويتش برباعية نظيفة.. ويعمق جراحه في القاع",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%AA%D8%B4%D9%8A%D9%84%D8%B3%D9%8A-%D9%8A%D8%AF%D9%87%D8%B3-%D8%A7%D9%95%D8%A8%D8%B3%D9%88%D9%8A%D8%AA%D8%B4-%D8%A8%D8%B1%D8%A8%D8%A7%D8%B9%D9%8A%D8%A9-%D9%86%D8%B8%D9%8A%D9%81%D8%A9--%D9%88%D9%8A%D8%B9%D9%85%D9%82-%D8%AC%D8%B1%D8%A7%D8%AD%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%B9/blt267528b78045c5d2",
+     "source": "Kooora"
+    },
+    {
+     "title": "ألونسو يكشف موعد غياب باليسترا وموقف جيمس وهاتو قبل مباراة إيبسويتش",
+     "url": "https://www.akhbrna.ae/sports/alwnsw-ykshf-mwad-ghyab-balystra/",
+     "source": "صحيفة اخبارنا"
+    },
+    {
+     "title": "الدوري الإنجليزي - كايسيدو يقود تشيلسي لاكتساح إيبسويتش وكسر عقدة تاريخية",
+     "url": "https://www.almashhad.com/article/218257510540304-sports/616025804165274-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D9%83%D8%A7%D9%8A%D8%B3%D9%8A%D8%AF%D9%88-%D9%8A%D9%82%D9%88%D8%AF-%D8%AA%D8%B4%D9%8A%D9%84%D8%B3%D9%8A-%D9%84%D8%A7%D9%83%D8%AA%D8%B3%D8%A7%D8%AD-%D8%A5%D9%8A%D8%A8%D8%B3%D9%88%D9%8A%D8%AA%D8%B4-%D9%88%D9%83%D8%B3%D8%B1-%D8%B9%D9%82%D8%AF%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9/",
+     "source": "قناة ومنصة المشهد - أخبار العالم اليوم"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "d97ddedc7c4f",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "ترتيب الدوري الانجليزي",
+   "url": "https://trends.google.com/trends/explore?q=%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8+%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A+%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A&geo=MA&date=now+7-d",
+   "published": "2026-12-30T20:40:00Z",
+   "volume": "500+",
+   "news": [
+    {
+     "title": "بديل دوناروما المكسب الوحيد.. مانشستر سيتي يختفي وينجو بنقطة أمام إيفرتون",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%AF%D9%8A%D9%84-%D8%AF%D9%88%D9%86%D8%A7%D8%B1%D9%88%D9%85%D8%A7-%D8%A7%D9%84%D9%85%D9%83%D8%B3%D8%A8-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF--%D9%85%D8%A7%D9%86%D8%B4%D8%B3%D8%AA%D8%B1-%D8%B3%D9%8A%D8%AA%D9%8A-%D9%8A%D8%AE%D8%AA%D9%81%D9%8A-%D9%88%D9%8A%D9%86%D8%AC%D9%88-%D8%A8%D9%86%D9%82%D8%B7%D8%A9-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D8%A7%D9%95%D9%8A%D9%81%D8%B1%D8%AA%D9%88%D9%86/blt27cfc063013f83d",
+     "source": "Kooora"
+    },
+    {
+     "title": "بطولة إنكلترا: سيتي يتعثر أمام إيفرتون ومرموش يسجل",
+     "url": "https://www.mc-doualiya.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%85%D8%B1%D8%A9/20261229-%D8%A8%D8%B7%D9%88%D9%84%D8%A9-%D8%A5%D9%86%D9%83%D9%84%D8%AA%D8%B1%D8%A7-%D8%B3%D9%8A%D8%AA%D9%8A-%D9%8A%D8%AA%D8%B9%D8%AB%D8%B1-%D8%A3%D9%85%D8%A7%D9%85-%D8%A5%D9%8A%D9%81%D8%B1%D8%AA%D9%88%D9%86-%D9%88%D9%85%D8%B1%D9%85%D9%88%D8%B4-%D9%8A%D8%B3%D8%AC%D9%84",
+     "source": "مونت كارلو الدولية"
+    },
+    {
+     "title": "سيتي يهدر فرصة الاقتراب من أرسنال بالتعادل مع إيفرتون",
+     "url": "https://www.skynewsarabia.com/sport/1914476-%D8%B3%D9%8A%D8%AA%D9%8A-%D9%8A%D9%87%D8%AF%D8%B1-%D9%81%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%A8-%D8%A3%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D8%A8%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D8%AF%D9%84-%D8%A5%D9%8A%D9%81%D8%B1%D8%AA%D9%88%D9%86",
+     "source": "سكاي نيوز عربية"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "a53049146927",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "أستون فيلا ضد ليفربول",
+   "url": "https://trends.google.com/trends/explore?q=%D8%A3%D8%B3%D8%AA%D9%88%D9%86+%D9%81%D9%8A%D9%84%D8%A7+%D8%B6%D8%AF+%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84&geo=MA&date=now+7-d",
+   "published": "2026-12-30T20:20:00Z",
+   "volume": "500+",
+   "news": [
+    {
+     "title": "بالفيديو: هذا ما جناه مينجز.. ليفربول ينتفض ليسحق أستون فيلا بخماسية",
+     "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%87%D8%B0%D8%A7-%D9%85%D8%A7-%D8%AC%D9%86%D8%A7%D9%87-%D9%85%D9%8A%D9%86%D8%AC%D8%B2--%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84-%D9%8A%D9%86%D8%AA%D9%81%D8%B6-%D9%84%D9%8A%D8%B3%D8%AD%D9%82-%D8%A7%D9%94%D8%B3%D8%AA%D9%88%D9%86-%D9%81%D9%8A%D9%84%D8%A7-%D8%A8%D8%AE%D9%85%D8%A7%D8%B3%D9%8A%D8%A9/bltf703ea01c2e4e70a",
+     "source": "Kooora"
+    },
+    {
+     "title": "بث مباشر لمباراة ليفربول ضد أستون فيلا في الدوري الإنجليزي",
+     "url": "https://www.annahar.com/sports/football/379760/%D8%A8%D8%AB-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84-%D8%B6%D8%AF-%D8%A3%D8%B3%D8%AA%D9%88%D9%86-%D9%81%D9%8A%D9%84%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A",
+     "source": "annahar.com"
+    },
+    {
+     "title": "أستون فيلا يهدد طموحات ليفربول.. مواجهة قوية في سباق المربع الذهبي",
+     "url": "https://www.arrajol.com/content/411982/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D8%A3%D8%B3%D8%AA%D9%88%D9%86-%D9%81%D9%8A%D9%84%D8%A7-%D9%8A%D9%87%D8%AF%D8%AF-%D8%B7%D9%85%D9%88%D8%AD%D8%A7%D8%AA-%D9%84%D9%8A%D9%81%D8%B1%D8%A8%D9%88%D9%84-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%82%D9%88%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B3%D8%A8%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A",
+     "source": "مجلة الرجل"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "8e33a50bb0f2",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "الطقس غدًا",
+   "url": "https://trends.google.com/trends/explore?q=%D8%A7%D9%84%D8%B7%D9%82%D8%B3+%D8%BA%D8%AF%D9%8B%D8%A7&geo=MA&date=now+7-d",
+   "published": "2026-12-30T20:10:00Z",
+   "volume": "10000+",
+   "news": [
+    {
+     "title": "حالة الطقس غدًا الخميس.. تحذير عاجل من الأرصاد والحرارة تصل لـ 6 درجات",
+     "url": "https://www.almasryalyoum.com/news/details/4452939",
+     "source": "المصري اليوم"
+    },
+    {
+     "title": "درجات الحرارة اليوم الأربعاء 30 ديسمبر 2026.. الصغرى بالقاهرة 12 درجة",
+     "url": "https://www.youm7.com/story/2026/12/30/%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-30-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D9%84%D8%B5%D8%BA%D8%B1%D9%89-%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-12/7672982",
+     "source": "اليوم السابع"
+    },
+    {
+     "title": "طقس رأس السنة.. تحذير من الشبورة الكثيفة حتى 5 يناير",
+     "url": "https://daralmaref.com/News/2625173.aspx",
+     "source": "بوابة دار المعارف"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "d22426e9ec3e",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "météo demain",
+   "url": "https://trends.google.com/trends/explore?q=m%C3%A9t%C3%A9o+demain&geo=MA&date=now+7-d",
+   "published": "2026-12-30T20:00:00Z",
+   "volume": "100000+",
+   "news": [
+    {
+     "title": "La tempête Eric, avec des vents de 110 km/h, va perturber la fin de l’année 2026 dans une grande partie de la France",
+     "url": "https://www.lemonde.fr/planete/article/2026/12/30/tempete-eric-une-fin-d-annee-et-un-nouvel-an-perturbes-en-france-des-trains-risquent-d-etre-supprimes-dans-plusieurs-regions_6826617_3244.html",
+     "source": "Le Monde.fr"
+    },
+    {
+     "title": "Tempête Eric pour le Nouvel An 2027 : jusqu'à 130 km/h attendus",
+     "url": "https://actualite.lachainemeteo.com/actualite-meteo/2026-12-28/risque-de-tempete-pour-nouvel-an-un-debut-d-annee-2027-sous-surveillance-95555",
+     "source": "La Chaîne Météo"
+    },
+    {
+     "title": "Météo : la tempête Éric va frapper la France ce vendredi ! 26 départements placés en vigilance jaune dès demain",
+     "url": "https://www.tameteo.com/actualites/previsions/meteo-la-tempete-eric-va-frapper-la-france-ce-vendredi-26-departements-places-en-vigilance-jaune-des-demain.html",
+     "source": "Tameteo.com"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "19d41511b514",
+   "type": "trend",
+   "source": "trends-ma",
+   "region": "maroc",
+   "title": "meteo di domani",
+   "url": "https://trends.google.com/trends/explore?q=meteo+di+domani&geo=MA&date=now+7-d",
+   "published": "2026-12-30T20:00:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Meteo MOLISE Video: previsioni aggiornate",
+     "url": "https://www.3bmeteo.com/giornale-meteo/meteo-molise-video-previsioni-aggiornate-1000162445",
+     "source": "3BMeteo"
+    },
+    {
+     "title": "Capracotta si risveglia sotto la neve a Santo Stefano, il video di Oreste appena uscito di casa",
+     "url": "https://www.neveappennino.it/news/neve-capracotta-santo-stefano-risveglio-meteo-capodanno/",
+     "source": "Neve Appennino"
+    },
+    {
+     "title": "Termoli, spettacolare tromba d’aria al largo",
+     "url": "https://www.quotidianomolise.com/articolo/termoli-spettacolare-tromba-daria-al-largo",
+     "source": "Quotidiano del Molise"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "4fac45daaa32",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "chiesa",
+   "url": "https://trends.google.com/trends/explore?q=chiesa&geo=FR&date=now+7-d",
+   "published": "2026-12-30T22:30:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Chiesa, fine anno da favola: entra, segna e fa vincere il Liverpool! Arsenal ok in rimonta, City a -6",
+     "url": "https://www.gazzetta.it/Calcio/Premier-League/30-12-2026/chiesa-segna-e-fa-vincere-il-liverpool-arsenal-ok-in-rimonta.shtml",
+     "source": "La Gazzetta dello Sport"
+    },
+    {
+     "title": "Premier League: Unai Emery resta imbattuto in otto sfide da allenatore contro Andoni Iraola",
+     "url": "https://m.dongqiudi.com/it/article/100111063",
+     "source": "懂球帝"
+    },
+    {
+     "title": "Brighton e Brentford tentano il blitz, l'Aston Villa sfida il Liverpool: quota 10,16",
+     "url": "https://www.tuttosport.com/news/scommesse/2026/12/29-153568424/brighton_e_brentford_tentano_il_blitz_l_aston_villa_sfida_il_liverpool_quota_10_16",
+     "source": "Tuttosport"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "eab4f0dd90ab",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "federico chiesa",
+   "url": "https://trends.google.com/trends/explore?q=federico+chiesa&geo=FR&date=now+7-d",
+   "published": "2026-12-30T22:20:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Chiesa ha scelto la Roma e Gasperini: dal nodo stipendio, all'aiuto del Liverpool fino alle condizioni di salute",
+     "url": "https://www.corrieredellosport.it/news/calcio/calcio-mercato/roma/2026/12/30-153579720/chiesa_ha_scelto_la_roma_e_gasperini_dal_nodo_stipendio_all_aiuto_del_liverpool_fino_alle_condizioni_di_salute",
+     "source": "Corriere dello Sport"
+    },
+    {
+     "title": "Calciomercato Fiorentina News | Vanoli vuole un difensore, Chiesa al posto di Mastantuono (29 dicembre 2026)",
+     "url": "https://www.ilsussidiario.net/news/calciomercato-fiorentina-news-vanoli-vuole-un-difensore-chiesa-al-posto-di-mastantuono-29-dicembre-2026/3035574/",
+     "source": "IlSussidiario.net"
+    },
+    {
+     "title": "Chiesa sogna di tornare in Italia: dal flop del Liverpool all’idea della Roma",
+     "url": "https://www.panorama.it/attualita/sport/chiesa-sogna-di-tornare-in-italia-dal-flop-del-liverpool-idea-della-roma",
+     "source": "Panorama"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "cc9aede0aedb",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "lucie flory",
+   "url": "https://trends.google.com/trends/explore?q=lucie+flory&geo=FR&date=now+7-d",
+   "published": "2026-12-30T22:00:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Ici tout commence : Lucie Flory confirme le départ de Joséphine, ses partenaires tristes",
+     "url": "https://www.programme-tv.net/news/series-tv/413093-ici-tout-commence-lucie-flory-confirme-le-depart-de-josephine-ses-partenaires-tristes/",
+     "source": "Télé-Loisirs"
+    },
+    {
+     "title": "\"Fin des aventures\" : une actrice très connue de la série Ici tout commence annonce son départ et dévoile des images inédites des tournages",
+     "url": "https://www.voici.fr/television/fin-des-aventures-une-actrice-tres-connue-d-ici-tout-commence-annonce-son-depart-et-devoile-des-images-inedites-des-tournages-833281",
+     "source": "Voici"
+    },
+    {
+     "title": "Ici tout commence: Lucie Flory confirme son départ",
+     "url": "https://karlobag.eu/fr/divertissement/ici-tout-commence-lucie-flory-annonce-son-depart-josephine-garnier-quitte-l-inst-zsja6/",
+     "source": "KarloBag.eu"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "2cd3f02f97c2",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "euroleague",
+   "url": "https://trends.google.com/trends/explore?q=euroleague&geo=FR&date=now+7-d",
+   "published": "2026-12-30T22:00:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "LDLC ASVEL Villeurbanne-Olympiacos Piraeus | Round 20 Highlights | 2026-27 EuroLeague",
+     "url": "https://www.euroleaguebasketball.com/en/video/ldlc-asvel-villeurbanne-olympiacos-piraeus-round-20-highlights-2026-27-euroleague",
+     "source": "EuroLeague Basketball"
+    },
+    {
+     "title": "Olympiacos defeat ASVEL 109-83 in EuroLeague Round 20",
+     "url": "https://karlobag.eu/en/sports/olympiacos-dominate-asvel-in-lyon-as-ward-and-vezenkov-lead-fourth-straight-euro-ax0d2/",
+     "source": "KarloBag.eu"
+    },
+    {
+     "title": "$LDLC ASVEL Lyon Villeurbanne vs Olympiacos Piraeus live updates, how to watch EuroLeague Basketball",
+     "url": "https://buttondown.com/efltoday/archive/ldlc-asvel-lyon-villeurbanne-vs-olympiacos-piraeus/",
+     "source": "Buttondown"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "a2d1167c4092",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "cher",
+   "url": "https://trends.google.com/trends/explore?q=cher&geo=FR&date=now+7-d",
+   "published": "2026-12-30T21:50:00Z",
+   "volume": "1000+",
+   "news": [
+    {
+     "title": "Un remplaçant vendu plus cher que prévu, Rennes frappe fort",
+     "url": "https://www.foot01.com/rennes/un-remplacant-vendu-plus-cher-que-prevu-rennes-frappe-fort",
+     "source": "Foot01"
+    },
+    {
+     "title": "Mercato Rennes : Al-Tamari fixé à 12 M€, un club de Liga s'est renseigné",
+     "url": "https://www.dailymercato.com/news/mercato-rennes-al-tamari-12-millions-liga",
+     "source": "DailyMercato"
+    },
+    {
+     "title": "Stade Rennais Mercato : un transfert à 10 M€ dans les tuyaux cet hiver ?",
+     "url": "https://www.butfootballclub.fr/1725073-stade-rennais-mercato-un-transfert-a-10-me-dans-les-tuyaux-cet-hiver/",
+     "source": "But! Football Club"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "82048c032064",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "grève sncf",
+   "url": "https://trends.google.com/trends/explore?q=gr%C3%A8ve+sncf&geo=FR&date=now+7-d",
+   "published": "2026-12-30T21:50:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Grève à la SNCF : pourquoi la circulation des TGV risque d'être perturbée pour le dernier week-end des vacances de Noël",
+     "url": "https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/greve-a-la-sncf-pourquoi-la-circulation-des-tgv-risque-d-etre-perturbee-pour-le-dernier-week-end-des-vacances-de-noel-3473360.html",
+     "source": "France 3 Régions"
+    },
+    {
+     "title": "Avec l’appel à la grève sur les TGV de l’axe Nord, des perturbations les 2 et 3 janvier ?",
+     "url": "https://www.lavoixdunord.fr/1767489/article/2026-12-29/avec-l-appel-la-greve-sur-les-tgv-de-l-axe-nord-des-perturbations-les-2-et-3",
+     "source": "La Voix du Nord"
+    },
+    {
+     "title": "\"Il faudrait 20 chefs de bord en plus\" : Les syndicats Sud-Rail et FO Lille appellent à la grève les 2 et 3 janvier",
+     "url": "https://www.ici.fr/hauts-de-france/nord-59/il-faudrait-20-chefs-de-bord-en-plus-les-syndicats-sud-rail-et-fo-lille-appellent-a-la-greve-les-2-et-3-janvier-9510114",
+     "source": "ici.fr"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "8dc89006b3f0",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "asvel – olympiakós",
+   "url": "https://trends.google.com/trends/explore?q=asvel+%E2%80%93+olympiak%C3%B3s&geo=FR&date=now+7-d",
+   "published": "2026-12-30T21:50:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Onzième défaite de rang en Euroligue pour l'Asvel, qui s'effondre à domicile contre l'Olympiakos",
+     "url": "https://www.lequipe.fr/Basket/Actualites/Onzieme-defaite-de-rang-en-euroligue-pour-l-asvel-qui-s-effondre-a-domicile-contre-l-olympiakos/1753927",
+     "source": "L'Équipe"
+    },
+    {
+     "title": "L'Asvel n'en finit plus de sombrer",
+     "url": "https://www.eurosport.fr/basketball/euroleague/2026-2027/euroligue-i-onzieme-defaite-de-suite-pour-lasvel-de-tony-parker-balayee-par-lolympiakos_sto23368607/story.shtml",
+     "source": "Eurosport"
+    },
+    {
+     "title": "Basket. En pleine crise de résultats, l’Asvel va tenter de limiter la casse face à l’Olympiacos en Euroleague",
+     "url": "https://www.leprogres.fr/sport/2026/12/30/en-pleine-crise-de-resultats-l-asvel-va-tenter-de-limiter-la-casse-face-a-l-olimpiacos",
+     "source": "Le Progrès"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "14ef5dd51143",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "loto fdj",
+   "url": "https://trends.google.com/trends/explore?q=loto+fdj&geo=FR&date=now+7-d",
+   "published": "2026-12-30T21:40:00Z",
+   "volume": "2000+",
+   "news": [
+    {
+     "title": "Résultat LOTO® : Tirage du samedi 26 décembre 2026",
+     "url": "https://www.fdj.fr/jeux-de-tirage/loto/resultats/samedi-26-decembre-2026",
+     "source": "FDJ"
+    },
+    {
+     "title": "Résultats Loto FDJ: le tirage du mercredi 30 décembre 2026",
+     "url": "https://www.bfmtv.com/loto/resultats-loto-fdj-le-tirage-du-mercredi-30-decembre-2026_AN-202612300007.html",
+     "source": "BFM"
+    },
+    {
+     "title": "Loto - 2026 - Episode 156 - Loto",
+     "url": "https://www.tf1.fr/tf1/loto/videos/resultat-loto-tirage-du-30-decembre-2026_rp-20261211-8435.html",
+     "source": "TF1+"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "688a31bc3472",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "nicolas puech",
+   "url": "https://trends.google.com/trends/explore?q=nicolas+puech&geo=FR&date=now+7-d",
+   "published": "2026-12-30T21:40:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Affaire des actions Hermès disparues : LVMH et l’héritier Nicolas Puech annoncent la fin des procédures judiciaires",
+     "url": "https://www.lemonde.fr/societe/article/2026/12/30/affaire-des-actions-hermes-disparues-lvmh-et-l-heritier-nicolas-puech-annoncent-la-fin-des-procedures-judiciaires_6826638_3224.html",
+     "source": "Le Monde.fr"
+    },
+    {
+     "title": "L'héritier d'Hermès s'estimait dépossédé de 14 milliards d'euros d'actions: LVMH et Nicolas Puech ont conclu un accord mettant fin à leur litige",
+     "url": "https://www.bfmtv.com/economie/entreprises/l-heritier-d-hermes-s-estimait-depossede-de-14-milliards-d-euros-d-actions-lvmh-et-nicolas-puech-ont-conclu-un-accord-mettant-fin-a-leur-litige_AD-202612300504.html",
+     "source": "BFM"
+    },
+    {
+     "title": "Affaire des actions Hermès : LVMH annonce la fin des procédures judiciaires avec l'héritier Nicolas Puech",
+     "url": "https://www.franceinfo.fr/economie/entreprises/affaire-des-actions-hermes-lvmh-annonce-la-fin-des-procedures-judiciaires-avec-l-heritier-nicolas-puech_8350427.html",
+     "source": "franceinfo"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "822cc5a96238",
+   "type": "trend",
+   "source": "trends-fr",
+   "region": "world",
+   "title": "cyberattaque caisse d épargne",
+   "url": "https://trends.google.com/trends/explore?q=cyberattaque+caisse+d+%C3%A9pargne&geo=FR&date=now+7-d",
+   "published": "2026-12-30T21:20:00Z",
+   "volume": "2000+",
+   "news": [
+    {
+     "title": "La Caisse d’Épargne alerte après une cyberattaque",
+     "url": "https://www.cyberattaque.org/caisse-depargne-les-iban-de-clients-professionnels-menaces-apres-une-cyberattaque/",
+     "source": "Cyberattaque.org"
+    },
+    {
+     "title": "Caisse d’Épargne : des IBAN potentiellement exposés chez iPaidThat",
+     "url": "https://frenchbreaches.com/alertes/caisse-epargne-cyberattaque-ipaidthat-iban-facturation-electronique-myacfiu9wv1wjznh51m",
+     "source": "FrenchBreaches"
+    },
+    {
+     "title": "Client pro de la Caisse d’Épargne, que faire si mon IBAN a été exposé ?",
+     "url": "https://www.mediaterranee.com/3032026-client-pro-de-la-caisse-depargne-que-faire-si-mon-iban-ete-expose.html",
+     "source": "Mediaterranee"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "2241f22441ba",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "newcastle contra nottingham forest",
+   "url": "https://trends.google.com/trends/explore?q=newcastle+contra+nottingham+forest&geo=ES&date=now+7-d",
+   "published": "2026-12-30T22:30:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Newcastle - Nottingham en directo - Premier League: Resultados y resúmenes de Fútbol - 30/12/2026",
+     "url": "https://www.eurosport.es/futbol/premier-league/2026-2027/newcastle-nottingham_mtc21883303/live.shtml",
+     "source": "Eurosport"
+    },
+    {
+     "title": "Newcastle vs Nottingham Forest: Pronóstico, Cuotas y Apuestas - Premier League",
+     "url": "https://www.casasdeapuestas.com/pronosticos/newcastle-nottingham-forest-20261230/",
+     "source": "Casasdeapuestas.com"
+    },
+    {
+     "title": "Newcastle United vs Nottingham Forest en directo hoy: dónde ver el partido por TV y streaming",
+     "url": "https://www.goal.com/es/noticias/newcastle-united-vs-nottingham-forest-en-directo-hoy-donde-ver-el-partido-por-tv-y-streaming/blt5ae22cc616fe269f",
+     "source": "Goal.com"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "6fc4899f8492",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "toni acosta",
+   "url": "https://trends.google.com/trends/explore?q=toni+acosta&geo=ES&date=now+7-d",
+   "published": "2026-12-30T22:20:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Toni Acosta, 54 años: «Si no he ido al gimnasio y me voy a dormir, me salgo de la cama y hago 50 sentadillas y 20 flexiones. El crossfit ha sido mi gran descubrimiento, me centra»",
+     "url": "https://www.abc.es/gente/toni-acosta-anos-ido-gimnasio-dormir-salgo-20261228104004-nt.html",
+     "source": "ABC"
+    },
+    {
+     "title": "Los rituales de Toni Acosta y Kira Miró para hacer en Nochevieja y atraer la buena suerte el nuevo año",
+     "url": "https://www.vanitatis.elconfidencial.com/famosos/2026-12-29/kira-miro-toni-acosta-ritual-nochevieja-buena-suerte-campanadas_4495532/",
+     "source": "Vanitatis"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "67041e59d0fb",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "netanyahu",
+   "url": "https://trends.google.com/trends/explore?q=netanyahu&geo=ES&date=now+7-d",
+   "published": "2026-12-30T22:20:00Z",
+   "volume": "100+",
+   "news": [
+    {
+     "title": "Israel’s new PM is living in a hotel because Netanyahu won’t leave the apartment serving as the premier’s residence: sources",
+     "url": "https://www.cnn.com/2026/12/30/middleeast/netanyahu-israel-prime-minister-residence-intl",
+     "source": "CNN"
+    },
+    {
+     "title": "Netanyahu refuses to leave residence designated for Prime Minister Eisenkot",
+     "url": "https://english.elpais.com/international/2026-12-30/netanyahu-refuses-to-leave-residence-designated-for-prime-minister-eisenkot.html",
+     "source": "EL PAÍS English"
+    },
+    {
+     "title": "Netanyahu refusing to leave Israeli prime minister's residence, citing security at private home",
+     "url": "https://www.cbsnews.com/news/netanyahu-israel-prime-minister-residence-eisenkot/",
+     "source": "CBS News"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "b803d5d6e3bd",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "new rules",
+   "url": "https://trends.google.com/trends/explore?q=new+rules&geo=ES&date=now+7-d",
+   "published": "2026-12-30T21:50:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Canary Islands pass 2027 budget and new hiring rules",
+     "url": "https://www.teneriffa-news.com/en/news-en/canary-islands-news/canary-islands-pass-2027-budget-and-new-hiring-rules_1512464.html",
+     "source": "Teneriffa News"
+    },
+    {
+     "title": "Canarias publishes its 2027 Budgets with transitional rules for public employment and university salaries",
+     "url": "https://www.democrata.es/en/laws/official-publication/canarias-publishes-its-2027-budgets-with-transitional-rules-for-public-employment-and-university-salaries/",
+     "source": "Demócrata"
+    },
+    {
+     "title": "Treasury sets GENIUS Act rules for state stablecoin issuers",
+     "url": "https://crypto.news/treasury-genius-act-state-stablecoin-rules/",
+     "source": "Crypto News"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "020c70c25ee8",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "pedrerol",
+   "url": "https://trends.google.com/trends/explore?q=pedrerol&geo=ES&date=now+7-d",
+   "published": "2026-12-30T21:40:00Z",
+   "volume": "1000+",
+   "news": [
+    {
+     "title": "Josep Pedrerol busca alternativas al 'Solo para culés' tras su ruptura sonada con Jota Jordi",
+     "url": "https://cronicaglobal.elespanol.com/culemania/culemaniacos/20261228/josep-pedrerol-alternativas-solo-ruptura-jota-jordi/1003742823921_0.html",
+     "source": "Crónica Global"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "4f08b3eba61a",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "dani martinez",
+   "url": "https://trends.google.com/trends/explore?q=dani+martinez&geo=ES&date=now+7-d",
+   "published": "2026-12-30T21:40:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Tres millones máximo para fichar a Germán Valera",
+     "url": "https://www.marca.com/futbol/atletico/2026/12/29/tres-millones-maximo-fichar-german-valera.html",
+     "source": "MARCA"
+    },
+    {
+     "title": "El movimiento del Atlético de Madrid que podría sellar el destino de Diego Bri fuera del Córdoba CF",
+     "url": "https://www.diariocordoba.com/area-blanquiverde/2026/12/29/movimiento-atletico-madrid-sellar-destino-137886030.html",
+     "source": "Diario Córdoba"
+    },
+    {
+     "title": "El Atlético de Madrid ofrece al Elche CF tres millones y al lateral Dani Martínez por Germán Valera",
+     "url": "https://alicanteplaza.es/alicanteplaza/deportesalicante/el-atletico-de-madrid-ofrece-al-elche-cf-tres-millones-de-euros-y-el-lateral-dani-martinez-por-german-valera",
+     "source": "Alicante Plaza"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "4ba46ae82f5a",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "premier league standings",
+   "url": "https://trends.google.com/trends/explore?q=premier+league+standings&geo=ES&date=now+7-d",
+   "published": "2026-12-30T21:40:00Z",
+   "volume": "100+",
+   "news": [
+    {
+     "title": "Arsenal must use 'special talent' Dowman - Arteta",
+     "url": "https://www.bbc.com/sport/football/articles/cm3vvwn7z75wo",
+     "source": "BBC"
+    },
+    {
+     "title": "Mikel on Fulham and Dowman’s importance",
+     "url": "https://www.arsenal.com/news/mikel-on-fulham-and-dowmans-importance-awtEL3m2GcBF",
+     "source": "Arsenal.com"
+    },
+    {
+     "title": "Premier League news: Arteta hints at playing Dowman more, Pochettino avoids the table",
+     "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+     "source": "The Guardian"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "ce6252c013d4",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "parlamento de andalucía",
+   "url": "https://trends.google.com/trends/explore?q=parlamento+de+andaluc%C3%ADa&geo=ES&date=now+7-d",
+   "published": "2026-12-30T21:20:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "La salida en diferido de Montero tensiona al PSOE andaluz y amenaza con quebrar, otra vez, la unidad interna",
+     "url": "https://www.elmundo.es/andalucia/2026/12/29/6b323c4021efa0d12d8b456f.html",
+     "source": "El Mundo"
+    },
+    {
+     "title": "Gómez de Celis descarta relevar a María Jesús Montero al frente del PSOE-A, pero avisa: «Hace falta que esté en Andalucía»",
+     "url": "https://www.abc.es/espana/andalucia/gomez-celis-descarta-relevar-maria-jesus-montero-20261229125233-nts.html",
+     "source": "ABC"
+    },
+    {
+     "title": "Montero acalla rumores y garantiza que no dejará el Parlamento andaluz pese a ser vicepresidenta del Senado",
+     "url": "https://www.eldiario.es/andalucia/montero-acalla-rumores-garantiza-no-dejara-parlamento-andaluz-pese-vicepresidenta-senado_1_13764130.html",
+     "source": "elDiario.es"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "a307cbb75b15",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "premier league table",
+   "url": "https://trends.google.com/trends/explore?q=premier+league+table&geo=ES&date=now+7-d",
+   "published": "2026-12-30T21:20:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Premier League annual table for 2026: Standings for calendar year as Arsenal, Man City go 1-2",
+     "url": "https://www.nbcsports.com/soccer/news/premier-league-annual-year-table-for-2026-standings-for-calendar-year",
+     "source": "NBC Sports"
+    },
+    {
+     "title": "Premier League table: Arsenal lead with 38 points, Man City up to second on 35",
+     "url": "https://m.dongqiudi.com/en/article/100111217",
+     "source": "懂球帝"
+    },
+    {
+     "title": "Arsenal must use 'special talent' Dowman - Arteta",
+     "url": "https://www.bbc.com/sport/football/articles/cm3vvwn7z75wo",
+     "source": "BBC"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "ea8a62cc6b13",
+   "type": "trend",
+   "source": "trends-es",
+   "region": "world",
+   "title": "posiciones de premier league",
+   "url": "https://trends.google.com/trends/explore?q=posiciones+de+premier+league&geo=ES&date=now+7-d",
+   "published": "2026-12-30T21:20:00Z",
+   "volume": "200+",
+   "news": [
+    {
+     "title": "Así queda la clasificación de la Premier tras el Boxing Day",
+     "url": "https://www.mundodeportivo.com/futbol/premier-league/20261227/1004267311/asi-queda-clasificacion-premier-boxing-day.html",
+     "source": "Mundo Deportivo"
+    },
+    {
+     "title": "Manchester City cede terreno en disputa del título en fútbol inglés",
+     "url": "https://www.prensa-latina.cu/2026/12/29/manchester-city-cede-terreno-en-disputa-del-titulo-en-futbol-ingles/",
+     "source": "Prensa Latina"
+    },
+    {
+     "title": "Premier League 2026-2027: pichichi y máximo asistente tras la jornada 17",
+     "url": "https://www.lavanguardia.com/deportes/futbol/20261227/0/premier-league-2026-2027-pichichi-maximo-asistente-ca-jornada-17-ctx.html",
+     "source": "La Vanguardia"
+    }
+   ],
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z",
+   "days": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "ac1babe1676c",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "تعادل المغرب الفاسي والدفاع الحسني",
+   "url": "https://www.hespress.com/%d8%aa%d8%b9%d8%a7%d8%af%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%a7%d9%84%d9%81%d8%a7%d8%b3%d9%8a-%d9%88%d8%a7%d9%84%d8%af%d9%81%d8%a7%d8%b9-%d8%a7%d9%84%d8%ad%d8%b3%d9%86%d9%8a-1864453.html",
+   "published": "2026-12-30T22:36:47Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "e6c782aa1735",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "\"ولد الفشوش\" أمام استئنافية البيضاء .. ودفاع أسرة الضحية يتمسك بالإعدام",
+   "url": "https://www.hespress.com/%d9%88%d9%84%d8%af-%d8%a7%d9%84%d9%81%d8%b4%d9%88%d8%b4-%d8%a3%d9%85%d8%a7%d9%85-%d8%a7%d8%b3%d8%aa%d8%a6%d9%86%d8%a7%d9%81%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d9%8a%d8%b6%d8%a7%d8%a1-%d8%af%d9%81-1864449.html",
+   "published": "2026-12-30T22:34:33Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "8ca72ba001d9",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "النهضة البركانية تهزم الفتح الرباطي",
+   "url": "https://www.hespress.com/%d8%a7%d9%84%d9%86%d9%87%d8%b6%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%83%d8%a7%d9%86%d9%8a%d8%a9-%d8%aa%d9%87%d8%b2%d9%85-%d8%a7%d9%84%d9%81%d8%aa%d8%ad-%d8%a7%d9%84%d8%b1%d8%a8%d8%a7%d8%b7%d9%8a-1864435.html",
+   "published": "2026-12-30T22:21:30Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "54cc27b39ab8",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "« S’il vous plaît, ne venez pas ! »",
+   "url": "https://fr.hespress.com/502387-sil-vous-plait-ne-venez-pas.html",
+   "published": "2026-12-30T22:10:56Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "b1863a32d8d5",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "رصيف الصحافة: الكويت تسلم السلطات المغربية متهمة بـ\"استغلال قاصرين\"",
+   "url": "https://www.hespress.com/%d8%b1%d8%b5%d9%8a%d9%81-%d8%a7%d9%84%d8%b5%d8%ad%d8%a7%d9%81%d8%a9-%d8%a7%d9%84%d9%83%d9%88%d9%8a%d8%aa-%d8%aa%d8%b3%d9%84%d9%85-%d8%a7%d9%84%d8%b3%d9%84%d8%b7%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%ba-1864429.html",
+   "published": "2026-12-30T22:00:10Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "05873980c2ba",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "هدنة من يومين بين روسيا وأوكرانيا",
+   "url": "https://www.hespress.com/%d9%87%d8%af%d9%86%d8%a9-%d9%85%d9%86-%d9%8a%d9%88%d9%85%d9%8a%d9%86-%d8%a8%d9%8a%d9%86-%d8%b1%d9%88%d8%b3%d9%8a%d8%a7-%d9%88%d8%a3%d9%88%d9%83%d8%b1%d8%a7%d9%86%d9%8a%d8%a7-1864423.html",
+   "published": "2026-12-30T21:51:35Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "28146cd8b5bf",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "تسوية تلزم \"سناب شات\" بدفع 500 مليون دولار",
+   "url": "https://www.hespress.com/%d8%aa%d8%b3%d9%88%d9%8a%d8%a9-%d8%aa%d9%84%d8%b2%d9%85-%d8%b3%d9%86%d8%a7%d8%a8-%d8%b4%d8%a7%d8%aa-%d8%a8%d8%af%d9%81%d8%b9-500-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d8%af%d9%88%d9%84%d8%a7%d8%b1-1864384.html",
+   "published": "2026-12-30T21:49:30Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "360ebf5b1943",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Sudan presents UN with evidence of drone attacks from Ethiopia",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks",
+   "published": "2026-12-30T21:48:32Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "9f9a1e54d15c",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "رؤساء جماعات يتأخرون في الصرف",
+   "url": "https://www.hespress.com/%d8%b1%d8%a4%d8%b3%d8%a7%d8%a1-%d8%ac%d9%85%d8%a7%d8%b9%d8%a7%d8%aa-%d9%8a%d8%aa%d8%a3%d8%ae%d8%b1%d9%88%d9%86-%d9%81%d9%8a-%d8%a7%d9%84%d8%b5%d8%b1%d9%81-1864255.html",
+   "published": "2026-12-30T21:42:04Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "7475367a15ef",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "أكاديمية المملكة تفتح ملف \"صورة المغرب\" في سرديات الرحالة الأجانب",
+   "url": "https://www.hespress.com/%d8%a3%d9%83%d8%a7%d8%af%d9%8a%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d9%85%d9%84%d9%83%d8%a9-%d8%aa%d9%81%d8%aa%d8%ad-%d9%85%d9%84%d9%81-%d8%b5%d9%88%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-1864397.html",
+   "published": "2026-12-30T21:30:40Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "540a54c17ca6",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "بلاغ كاذب يستهدف \"مصر للطيران\"",
+   "url": "https://www.hespress.com/%d8%a8%d9%84%d8%a7%d8%ba-%d9%83%d8%a7%d8%b0%d8%a8-%d9%8a%d8%b3%d8%aa%d9%87%d8%af%d9%81-%d9%85%d8%b5%d8%b1-%d9%84%d9%84%d8%b7%d9%8a%d8%b1%d8%a7%d9%86-1864413.html",
+   "published": "2026-12-30T21:28:34Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "8d4cb6eb53c9",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+   "published": "2026-12-30T21:03:27Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "022d820b03ea",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "‘A sad, sick joke’: Schumer picks pro-Israel Fetterman for top Senate panel",
+   "url": "https://www.aljazeera.com/news/2026/12/30/a-sad-sick-joke-schumer-picks-pro-israel-fetterman-for-top-senate-panel",
+   "published": "2026-12-30T21:02:50Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "ca3551df94c1",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "جلسة عمل | محمد شهبي",
+   "url": "https://www.hespress.com/%d8%ac%d9%84%d8%b3%d8%a9-%d8%b9%d9%85%d9%84-%d9%85%d8%ad%d9%85%d8%af-%d8%b4%d9%87%d8%a8%d9%8a-1864319.html",
+   "published": "2026-12-30T21:00:27Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "8d236211c1b8",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "محمد شهبي في \"جلسة عمل\": المغاربة يحتاجون الآن إلى 152 ألف طبيب",
+   "url": "https://www.hespress.com/%d9%85%d8%ad%d9%85%d8%af-%d8%b4%d9%87%d8%a8%d9%8a-%d9%81%d9%8a-%d8%ac%d9%84%d8%b3%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d9%85%d8%ba%d8%a7%d8%b1%d8%a8%d8%a9-%d9%8a%d8%ad%d8%aa%d8%a7%d8%ac%d9%88-1863735.html",
+   "published": "2026-12-30T21:00:11Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "ca87a8f8e92c",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Will the US strike on Cuba bolster China’s claim on Taiwan?",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/30/will-the-us-strike-on-cuba-bolster-chinas-claim-on-taiwan",
+   "published": "2026-12-30T21:00:10Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "59bff15fe7e4",
+   "type": "news",
+   "source": "hespress",
+   "region": "maroc",
+   "lang": "ar",
+   "title": "وقفة تضامن مع كوبا بالرباط",
+   "url": "https://www.hespress.com/%d9%88%d9%82%d9%81%d8%a9-%d8%aa%d8%b6%d8%a7%d9%85%d9%86-%d9%85%d8%b9-%d9%83%d9%88%d8%a8%d8%a7-%d8%a8%d8%a7%d9%84%d8%b1%d8%a8%d8%a7%d8%b7-1864398.html",
+   "published": "2026-12-30T20:57:12Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "1a20cbcc0e44",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Lawmakers call on Israel to release Palestinian US citizen Hatem Mohtaseb",
+   "url": "https://www.aljazeera.com/news/2026/12/30/lawmakers-call-on-israel-to-release-palestinian-us-citizen-hatem-mohtaseb",
+   "published": "2026-12-30T20:55:39Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "9f06e8fdc4a2",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Botola : le Wydad Casablanca remporte le Classico face à l’AS FAR",
+   "url": "https://fr.hespress.com/502382-botola-le-wydad-casablanca-remporte-le-classico-face-a-las-far.html",
+   "published": "2026-12-30T20:49:08Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "9f2770600e3b",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Three Colombian soldiers killed in drone attacks blamed on rebel group",
+   "url": "https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group",
+   "published": "2026-12-30T20:41:40Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "a10adae55374",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
+   "url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june",
+   "published": "2026-12-30T20:40:36Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "1a79aca653c5",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Greece to enforce social media ban for under-15s from January 1",
+   "url": "https://www.aljazeera.com/news/2026/12/30/greece-to-enforce-social-media-ban-for-under-15s-from-january-1",
+   "published": "2026-12-30T20:35:04Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "2e2a8cab56f3",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "New Ukraine peace talks possible in January, Kremlin says",
+   "url": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says",
+   "published": "2026-12-30T20:26:15Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "84b10d23cc26",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Terres agricoles : à 43 % de pluie, la saison sous haute tension",
+   "url": "https://fr.hespress.com/502367-terres-agricoles-a-43-de-pluie-la-saison-sous-haute-tension.html",
+   "published": "2026-12-30T20:02:23Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "083a7aebe1be",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Ahmed Al Mansour, le Saadien ayant régné depuis une tente avant de mourir de la peste",
+   "url": "https://www.yabiladi.com/articles/details/93184/ahmed-mansour-saadien-ayant-regne.html",
+   "published": "2026-12-30T20:00:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "887826ff6fc5",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "In Lebanon’s capital, one crisis bleeds into the next",
+   "url": "https://www.aljazeera.com/news/2026/12/30/in-lebanons-capital-one-crisis-bleeds-into-the-next",
+   "published": "2026-12-30T19:59:29Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "da35916500da",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Watch: On the ground in Cuba after US strikes",
+   "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro",
+   "published": "2026-12-30T19:59:03Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "4487369df1dd",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "ONP : hausse de 100% des débarquements de pêche au port de Tanger",
+   "url": "https://fr.hespress.com/502120-onp-hausse-de-100-des-debarquements-de-peche-au-port-de-tanger.html",
+   "published": "2026-12-30T19:32:43Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "75088a14058c",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Jerusalem Daily: Israel joins UNICEF after killing children in Gaza",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_music-dnrbltn-261230-takieddiner-jerusalem_daily-301226",
+   "published": "2026-12-30T19:32:35Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "a1651d38832b",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Trump’s proposed Somalia remittance ban threatens a vital lifeline",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/trump-us-remittance-ban-somalia",
+   "published": "2026-12-30T19:21:54Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "29d21cd3958b",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Snap agrees to pay up to $500m over teen safety and usage limits",
+   "url": "https://www.aljazeera.com/economy/2026/12/30/snap-agrees-to-pay-up-to-500m-over-teen-safety-and-usage-limits",
+   "published": "2026-12-30T19:21:53Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "0ecd6f2c026c",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+   "url": "https://www.bbc.co.uk/news/articles/cmwy07x8xn96o",
+   "published": "2026-12-30T19:17:46Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "af8c301d002c",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba",
+   "published": "2026-12-30T19:08:05Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "52582d66116d",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "بدء سريان هدنة رأس السنة بين أوكرانيا وروسيا",
+   "url": "https://www.aljazeera.net/news/2026/12/31/%d8%a8%d8%af%d8%a1-%d8%b3%d8%b1%d9%8a%d8%a7%d9%86-%d9%87%d8%af%d9%86%d8%a9-%d8%b1%d8%a3%d8%b3-%d8%a7%d9%84%d8%b3%d9%86%d8%a9-%d8%a8%d9%8a%d9%86-%d8%a3%d9%88%d9%83%d8%b1%d8%a7%d9%86%d9%8a%d8%a7",
+   "published": "2026-12-30T19:01:03Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "0e4b0567bfa6",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "النصر يستقبل الهلال.. صراع الصدارة وعقدة تقترب من 6 سنوات",
+   "url": "https://www.aljazeera.net/sport/2026/12/31/%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d9%8a%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%b5%d8%b1%d8%a7%d8%b9-%d8%a7%d9%84%d8%b5%d8%af%d8%a7%d8%b1%d8%a9",
+   "published": "2026-12-30T19:00:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "44499534acbb",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "المغرب في 2026.. انتهاء مهمة المينورسو يفتح فصلا جديدا في نزاع الصحراء",
+   "url": "https://www.aljazeera.net/politics/2026/12/31/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d9%81%d9%8a-2026-%d8%a7%d9%86%d8%aa%d9%87%d8%a7%d8%a1-%d9%85%d9%87%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%8a%d9%86%d9%88%d8%b1%d8%b3%d9%88-%d9%8a%d9%81%d8%aa%d8%ad",
+   "published": "2026-12-30T18:58:25Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "fca72ad41c3b",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Trump says the US made billions in Venezuela. Is Cuba next?",
+   "url": "https://www.aljazeera.com/news/2026/12/30/trump-says-the-us-made-billions-in-venezuela-is-cuba-next",
+   "published": "2026-12-30T18:56:01Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "6c02194c63e4",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "أرسنال يستغل تعثر السيتي.. ونهاية عام سعيدة لمانشستر يونايتد في الدوري الإنجليزي (فيديو)",
+   "url": "https://www.aljazeera.net/sport/2026/12/31/%d8%a3%d8%b1%d8%b3%d9%86%d8%a7%d9%84-%d9%8a%d8%b3%d8%aa%d8%ba%d9%84-%d8%aa%d8%b9%d8%ab%d8%b1-%d8%a7%d9%84%d8%b3%d9%8a%d8%aa%d9%8a-%d9%88%d9%86%d9%87%d8%a7%d9%8a%d8%a9-%d8%b9%d8%a7%d9%85",
+   "published": "2026-12-30T18:54:10Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "bb21cba0aeb0",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+   "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no",
+   "published": "2026-12-30T18:49:24Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "091ad49d995b",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "بين الركام وأَسرّة المستشفى.. قصف حي أم القرى يضاعف معاناة سكان تعز",
+   "url": "https://www.aljazeera.net/news/2026/12/31/%d8%a8%d9%8a%d9%86-%d8%a7%d9%84%d8%b1%d9%83%d8%a7%d9%85-%d9%88%d8%a3%d8%b3%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d8%b4%d9%81%d9%89-%d9%82%d8%b5%d9%81-%d8%ad%d9%8a-%d8%a3%d9%85",
+   "published": "2026-12-30T18:48:02Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "eb22df4fd99a",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "الأجنحة أولا.. أياكس يغلق باب ضم حمزة عبد الكريم",
+   "url": "https://www.aljazeera.net/sport/2026/12/31/%d8%ad%d9%85%d8%b2%d8%a9-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d9%83%d8%b1%d9%8a%d9%85-%d8%a3%d9%8a%d8%a7%d9%83%d8%b3-%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9",
+   "published": "2026-12-30T18:39:51Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "52a34671d7e3",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "باعوا زملاءهم وكشفوا أسرار مدربيهم.. كيف تحولت \"الفانتازي\" إلى جاسوس في غرف الملابس؟",
+   "url": "https://www.aljazeera.net/sport/2026/12/31/%d8%a8%d8%a7%d8%b9%d9%88%d8%a7-%d8%b2%d9%85%d9%84%d8%a7%d8%a1%d9%87%d9%85-%d9%88%d9%83%d8%b4%d9%81%d9%88%d8%a7-%d8%a3%d8%b3%d8%b1%d8%a7%d8%b1-%d9%85%d8%af%d8%b1%d8%a8%d9%8a%d9%87%d9%85",
+   "published": "2026-12-30T18:33:18Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "054f2ff112b5",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "جائزة الشيخ حمد للترجمة تفتح الترشح لدورتها الـ13",
+   "url": "https://www.aljazeera.net/culture/2026/12/31/%d8%ac%d8%a7%d8%a6%d8%b2%d8%a9-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae-%d8%ad%d9%85%d8%af-%d9%84%d9%84%d8%aa%d8%b1%d8%ac%d9%85%d8%a9-%d8%aa%d9%81%d8%aa%d8%ad-%d8%a7%d9%84%d8%aa%d8%b1%d8%b4%d8%ad",
+   "published": "2026-12-30T18:29:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "c707424db891",
+   "type": "news",
+   "source": "bbc-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "حزب الله ينفي وجود أسلحة في حافلة استهدفتها إسرائيل شمال لبنان والجيش اللبناني يعلن نتائج الكشف الأولي",
+   "url": "https://www.bbc.com/arabic/articles/cvx220g5zzkeo",
+   "published": "2026-12-30T18:24:45Z",
+   "first_seen": "2026-12-30T15:15:58Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "16915bcb6659",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "وزير خارجية السودان للجزيرة: نملك أدلة على العدوان عبر إثيوبيا وكل الخيارات مفتوحة",
+   "url": "https://www.aljazeera.net/politics/2026/12/31/%d9%88%d8%b2%d9%8a%d8%b1-%d8%ae%d8%a7%d8%b1%d8%ac%d9%8a%d8%a9-%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86-%d9%84%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-%d9%86%d9%85%d9%84%d9%83-%d8%a3%d8%af%d9%84%d8%a9",
+   "published": "2026-12-30T18:20:35Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "1d36f9f69502",
+   "type": "news",
+   "source": "bbc-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "التحالف يعلن سقوط مقذوف في جازان، والحوثيون يعلنون مقتل 12 في الضالع",
+   "url": "https://www.bbc.com/arabic/articles/cr4ggplw8pg9o",
+   "published": "2026-12-30T18:18:08Z",
+   "first_seen": "2026-12-30T15:15:58Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "4f97e4d02c3e",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Botola : le Wydad Témara et le Raja Casablanca se neutralisent",
+   "url": "https://fr.hespress.com/502379-botola-le-wydad-temara-et-le-raja-casablanca-se-neutralisent.html",
+   "published": "2026-12-30T18:16:45Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "9a696611fd84",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Ouahbi : «La maturité physique ne signifie pas qu’une mineure soit prête à se marier !»",
+   "url": "https://www.yabiladi.com/articles/details/211922/ouahbi-maturite-physique-signifie-qu-une.html",
+   "published": "2026-12-30T18:11:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "d968e04ae541",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "اليمن مباشر.. قتيل و52 جريحا بقصف حي سكني في تعز وتعطل أكثر من 200 منشأة صحية بها",
+   "url": "https://www.aljazeera.net/news/liveblog/2026/12/31/%d8%a7%d9%84%d9%8a%d9%85%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d9%82%d8%aa%d9%8a%d9%84-%d9%8852-%d8%ac%d8%b1%d9%8a%d8%ad%d8%a7-%d8%ad%d8%b5%d9%8a%d9%84%d8%a9",
+   "published": "2026-12-30T18:10:16Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "2683f407a239",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "California reels from another winter storm as New Year's parade faces uncertainty",
+   "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
+   "published": "2026-12-30T18:09:22Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "4c684f0b2eda",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "الناتو: روسيا بصدد نشر آلاف إضافية من الجنود في كالينينغراد",
+   "url": "https://www.aljazeera.net/news/2026/12/31/%d8%a7%d9%84%d9%86%d8%a7%d8%aa%d9%88-%d8%b1%d9%88%d8%b3%d9%8a%d8%a7-%d8%a8%d8%b5%d8%af%d8%af-%d9%86%d8%b4%d8%b1-%d8%a2%d9%84%d8%a7%d9%81-%d8%a5%d8%b6%d8%a7%d9%81%d9%8a%d8%a9-%d9%85%d9%86",
+   "published": "2026-12-30T18:07:52Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "de0b0705c85e",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "\"أولويات\" يناقش إشكالية الهوية الوطنية السورية الجامعة",
+   "url": "https://www.aljazeera.net/news/2026/12/31/%d8%a3%d9%88%d9%84%d9%88%d9%8a%d8%a7%d8%aa-%d9%8a%d9%86%d8%a7%d9%82%d8%b4-%d8%a5%d8%b4%d9%83%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d9%87%d9%88%d9%8a%d8%a9-%d8%a7%d9%84%d9%88%d8%b7%d9%86%d9%8a%d8%a9",
+   "published": "2026-12-30T18:07:33Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "f63fac88b81b",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Zagora : à quelles conditions cultiver la pastèque ?",
+   "url": "https://fr.hespress.com/502373-zagora-a-quelles-conditions-cultiver-la-pasteque.html",
+   "published": "2026-12-30T18:07:05Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "b2626934699a",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Le consulat du Maroc à Rome assurera une permanence itinérante à Malte les 23 et 24 janvier",
+   "url": "https://www.yabiladi.com/articles/details/211923/consulat-maroc-rome-assurera-permanence.html",
+   "published": "2026-12-30T18:07:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "49bb59f7b244",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "10 influenceurs marocains à l’étranger pour égayer votre fil d’actualité en 2027",
+   "url": "https://www.yabiladi.com/articles/details/211897/influenceurs-marocains-l-etranger-pour-egayer.html",
+   "published": "2026-12-30T18:05:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "afd80f4a418d",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "كوبا مباشر.. هافانا تنفي إجراء محادثات مع واشنطن وكانيل يتعهد بعدم الاستسلام",
+   "url": "https://www.aljazeera.net/news/liveblog/2026/12/31/%d9%83%d9%88%d8%a8%d8%a7-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d9%87%d8%a7%d9%81%d8%a7%d9%86%d8%a7-%d8%aa%d9%86%d9%81%d9%8a-%d8%a5%d8%ac%d8%b1%d8%a7%d8%a1-%d9%85%d8%ad%d8%a7%d8%af%d8%ab%d8%a7%d8%aa",
+   "published": "2026-12-30T18:03:06Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "fd4cbb07c8b8",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+   "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+   "published": "2026-12-30T18:02:06Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "af1761f5129b",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "إيران مباشر.. احتراق 6 ناقلات في هرمز وإسرائيل تتأهب لاحتمال هجوم استباقي",
+   "url": "https://www.aljazeera.net/news/liveblog/2026/12/31/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%b7%d9%87%d8%b1%d8%a7%d9%86-%d8%aa%d8%b9%d9%84%d9%86-%d8%a7%d8%ba%d8%aa%d9%8a%d8%a7%d9%84-%d8%b9%d8%a7%d9%84%d9%85%d9%8a%d9%86",
+   "published": "2026-12-30T18:01:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "9df48652acd1",
+   "type": "news",
+   "source": "bbc-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "من رئاسة فنزويلا إلى السجن: كيف تبدو حياة نيكولاس مادورو خلف القضبان، بعد عام من اعتقاله؟",
+   "url": "https://www.bbc.com/arabic/articles/c94ggegelx1zo",
+   "published": "2026-12-30T17:58:47Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "7777470dea39",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "لماذا تحتفل مدينة فرنسية برأس العام الميلادي قبل 24 ساعة من موعده؟",
+   "url": "https://www.aljazeera.net/misc/2026/12/30/%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d8%aa%d8%ad%d8%aa%d9%81%d9%84-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-%d8%a8%d8%b1%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%85",
+   "published": "2026-12-30T17:55:25Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "947e0ad768b5",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+   "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o",
+   "published": "2026-12-30T17:50:01Z",
+   "first_seen": "2026-12-30T15:15:58Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "e0d68dd6fbcb",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "من كوبا إلى إيران و\"كونترا\".. كيف تجرّ الاستخبارات الإسرائيلية واشنطن إلى مآزق؟",
+   "url": "https://www.aljazeera.net/news/2026/12/30/%d9%85%d9%86-%d9%83%d9%88%d8%a8%d8%a7-%d8%a5%d9%84%d9%89-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%88%d9%83%d9%88%d9%86%d8%aa%d8%b1%d8%a7-%d9%83%d9%8a%d9%81-%d8%aa%d8%ac%d8%b1",
+   "published": "2026-12-30T17:47:35Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "e45603e71e6c",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "لاجئو السودان في \"أدري\" التشادية.. نزوح متواصل وبطاقات إغاثة متوقفة",
+   "url": "https://www.aljazeera.net/politics/2026/12/30/%d9%84%d8%a7%d8%ac%d8%a6%d9%88-%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86-%d9%81%d9%8a-%d8%a3%d8%af%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d8%b4%d8%a7%d8%af%d9%8a%d8%a9-%d9%86%d8%b2%d9%88%d8%ad",
+   "published": "2026-12-30T17:45:42Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "980fa587bd4e",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Spain’s king nominates right-wing leader to face parliamentary PM vote",
+   "url": "https://www.aljazeera.com/news/2026/12/30/spains-king-nominates-right-wing-leader-to-face-parliamentary-pm-vote",
+   "published": "2026-12-30T17:42:11Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "1ef423ef77da",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "ناشده العودة مساء ونعاه صباحا.. نيمار ونجوم الكرة يودعون حارس سانتوس",
+   "url": "https://www.aljazeera.net/sport/2026/12/30/%d9%86%d8%a7%d8%b4%d8%af%d9%87-%d8%a7%d9%84%d8%b9%d9%88%d8%af%d8%a9-%d9%85%d8%b3%d8%a7%d8%a1-%d9%88%d9%86%d8%b9%d8%a7%d9%87-%d8%b5%d8%a8%d8%a7%d8%ad%d8%a7-%d9%86%d9%8a%d9%85%d8%a7%d8%b1",
+   "published": "2026-12-30T17:30:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "4584be23c114",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "الوداد يحسم الكلاسيكو أمام الجيش الملكي والرجاء ينجو من فخ وداد تمارة (فيديو)",
+   "url": "https://www.aljazeera.net/sport/2026/12/30/%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d8%a1-%d9%88%d8%af%d8%a7%d8%af-%d8%aa%d9%85%d8%a7%d8%b1%d8%a9-%d8%aa%d8%b9%d8%a7%d8%af%d9%84-%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8",
+   "published": "2026-12-30T17:29:20Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "64f9670288fc",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "طبيب أسنان يقبل بطاقات بوكيمون مقابل علاج مرضاه",
+   "url": "https://www.aljazeera.net/misc/2026/12/30/%d8%b7%d8%a8%d9%8a%d8%a8-%d8%a3%d8%b3%d9%86%d8%a7%d9%86-%d9%8a%d9%82%d8%a8%d9%84-%d8%a8%d8%b7%d8%a7%d9%82%d8%a7%d8%aa-%d8%a8%d9%88%d9%83%d9%8a%d9%85%d9%88%d9%86-%d9%85%d9%82%d8%a7%d8%a8%d9%84",
+   "published": "2026-12-30T17:28:06Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "109cee078308",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "حصاد 2026.. كيف بددت حرب إيران آمال خفض الفائدة عالميا؟",
+   "url": "https://www.aljazeera.net/ebusiness/2026/12/30/%d8%ad%d8%b5%d8%a7%d8%af-2026-%d9%83%d9%8a%d9%81-%d8%a8%d8%af%d8%af%d8%aa-%d8%ad%d8%b1%d8%a8-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d8%a2%d9%85%d8%a7%d9%84-%d8%ae%d9%81%d8%b6",
+   "published": "2026-12-30T17:27:38Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "8d5bd7c5ec96",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "رسالة تصل إلى عنوانها بعد 59 عاما من إرسالها",
+   "url": "https://www.aljazeera.net/misc/2026/12/30/%d8%b1%d8%b3%d8%a7%d9%84%d8%a9-%d8%aa%d8%b5%d9%84-%d8%a5%d9%84%d9%89-%d8%b9%d9%86%d9%88%d8%a7%d9%86%d9%87%d8%a7-%d8%a8%d8%b9%d8%af-59-%d8%b9%d8%a7%d9%85%d8%a7-%d9%85%d9%86",
+   "published": "2026-12-30T17:25:41Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "037466dde374",
+   "type": "news",
+   "source": "bbc-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "مع ارتفاع نشاط الإنفلونزا وكورونا، هل تبدو أعراض الأمراض التنفسية أشدّ هذا الشتاء؟",
+   "url": "https://www.bbc.com/arabic/articles/cmn44j9xjzk1o",
+   "published": "2026-12-30T17:24:05Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "d6e32c6320ae",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "5 نجوم لبركة مياه.. كيف خدعت تقييمات على غوغل سياحا ببريطانيا؟",
+   "url": "https://www.aljazeera.net/misc/2026/12/30/5-%d9%86%d8%ac%d9%88%d9%85-%d9%84%d8%a8%d8%b1%d9%83%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d9%83%d9%8a%d9%81-%d8%ae%d8%af%d8%b9%d8%aa-%d8%aa%d9%82%d9%8a%d9%8a%d9%85%d8%a7%d8%aa-%d8%b9%d9%84%d9%89",
+   "published": "2026-12-30T17:23:42Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "9ae064930186",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Car leaves path of destruction in Colorado craft store crash",
+   "url": "https://www.bbc.co.uk/news/videos/c8vggpkve47yo",
+   "published": "2026-12-30T17:22:24Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "affceac20116",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "حكومة اليونان تمنع وزراء من الشهادة في محاكمة \"برنامج تجسس إسرائيلي\"",
+   "url": "https://www.aljazeera.net/news/2026/12/30/%d8%ad%d9%83%d9%88%d9%85%d8%a9-%d8%a7%d9%84%d9%8a%d9%88%d9%86%d8%a7%d9%86-%d8%aa%d9%85%d9%86%d8%b9-%d9%88%d8%b2%d8%b1%d8%a7%d8%a1-%d9%85%d9%86-%d8%a7%d9%84%d8%b4%d9%87%d8%a7%d8%af%d8%a9-%d9%81%d9%8a",
+   "published": "2026-12-30T17:21:26Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "1aa38f94e35e",
+   "type": "news",
+   "source": "aljazeera-ar",
+   "region": "arab",
+   "lang": "ar",
+   "title": "البحر الأسود في 2026.. شريان الحبوب الذي تحول إلى مقبرة للسفن وساحة للصراع",
+   "url": "https://www.aljazeera.net/news/2026/12/30/%d8%a7%d9%84%d8%a8%d8%ad%d8%b1-%d8%a7%d9%84%d8%a3%d8%b3%d9%88%d8%af-%d9%81%d9%8a-2026-%d9%85%d9%85%d8%b1-%d9%84%d9%84%d8%ad%d8%a8%d9%88%d8%a8-%d8%aa%d8%ad%d9%88%d9%84-%d8%a5%d9%84%d9%89",
+   "published": "2026-12-30T17:21:09Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "a45322bbcd62",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Aston Villa 2-5 Liverpool LIVE: Premier League",
+   "url": "https://www.aljazeera.com/sports/liveblog/2026/12/30/aston-villa-vs-liverpool-live-premier-league",
+   "published": "2026-12-30T17:15:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "9d21983588d0",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Agadir : une première opération de neurochirurgie éveillée réussie au CHU MVI",
+   "url": "https://fr.hespress.com/502273-agadir-une-premiere-operation-de-neurochirurgie-eveillee-reussie-au-chu-mvi.html",
+   "published": "2026-12-30T17:13:34Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "36fea38e6762",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Maroc : 371 Gambiens en situation irrégulière rapatriés",
+   "url": "https://www.yabiladi.com/articles/details/211912/maroc-gambiens-situation-irreguliere-rapatries.html",
+   "published": "2026-12-30T17:01:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "3e27a78a927b",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Record crises, eroding rules: Is the world becoming more unstable?",
+   "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/30/record-crises-eroding-rules-is-the-world-becoming-more-unstable",
+   "published": "2026-12-30T17:00:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "62321084a553",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Cartes W18 : les demandes et renouvellements dématérialisés dès janvier 2027",
+   "url": "https://www.yabiladi.com/articles/details/211903/cartes-demandes-renouvellements-dematerialises-janvier.html",
+   "published": "2026-12-30T16:59:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "c0e6077ee2f5",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Cuban president says US claims of drone threat ‘completely ridiculous’",
+   "url": "https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous",
+   "published": "2026-12-30T16:57:55Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "859f643b8229",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Algérie : Ahmed Attaf reçoit un responsable du Polisario avant son 17e congrès",
+   "url": "https://www.yabiladi.com/articles/details/211910/algerie-ahmed-attaf-recoit-responsable.html",
+   "published": "2026-12-30T16:52:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "fca5562f749b",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Switzerland offers to negotiate US-Cuba crisis as European criticism grows",
+   "url": "https://www.aljazeera.com/news/2026/12/30/switzerland-offers-to-negotiate-us-cuba-crisis-as-european-criticism-grows",
+   "published": "2026-12-30T16:51:37Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "0e090af50ffd",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+   "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
+   "published": "2026-12-30T16:27:31Z",
+   "first_seen": "2026-12-30T15:15:58Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "4fd9bc3eb3ef",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "South Korean regulator blocks Naver’s $11b purchase of crypto exchange",
+   "url": "https://www.aljazeera.com/news/2026/12/30/south-korean-regulator-blocks-navers-11b-purchase-of-crypto-exchange",
+   "published": "2026-12-30T16:23:27Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "84a188f0241a",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Bourse de Casablanca : clôture en territoire positif",
+   "url": "https://fr.hespress.com/502371-bourse-de-casablanca-cloture-en-territoire-positif-50.html",
+   "published": "2026-12-30T16:22:31Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "81914860cb44",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Maroc : tournant politique, performances sportives et défis sociaux... les événements qui ont marqué 2026",
+   "url": "https://fr.hespress.com/502344-maroc-tournant-politique-performances-sportives-et-defis-sociaux-les-evenements-qui-ont-marque-2026.html",
+   "published": "2026-12-30T16:20:33Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "ed68d4c26705",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+   "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
+   "published": "2026-12-30T16:12:12Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "b27a6eb051f2",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?",
+   "url": "https://www.aljazeera.com/news/2026/12/30/how-close-iraq-getting-control-over-iran-aligned-kataib-hezbollah",
+   "published": "2026-12-30T15:56:32Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "62af7c25efa9",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+   "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o",
+   "published": "2026-12-30T15:35:16Z",
+   "first_seen": "2026-12-30T15:15:58Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "c652d4e0804f",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "La FRMF accueillera à Rabat un atelier sur la formation des entraîneurs",
+   "url": "https://www.yabiladi.com/articles/details/211902/frmf-accueillera-rabat-atelier-formation.html",
+   "published": "2026-12-30T15:33:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "ef8a9aa3bfc1",
+   "type": "news",
+   "source": "bbc-world",
+   "region": "world",
+   "lang": "en",
+   "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+   "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
+   "published": "2026-12-30T15:32:19Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "2610ba219586",
+   "type": "news",
+   "source": "yabiladi",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Inflation de césariennes au Maroc : 72 % dans le privé contre 16 % dans le public",
+   "url": "https://www.yabiladi.com/articles/details/211901/inflation-cesariennes-maroc-dans-prive.html",
+   "published": "2026-12-30T15:32:00Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "7c670f77f96d",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire",
+   "published": "2026-12-30T15:31:35Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "b87d2e5e5480",
+   "type": "news",
+   "source": "aljazeera-en",
+   "region": "world",
+   "lang": "en",
+   "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
+   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups",
+   "published": "2026-12-30T15:25:56Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
+  {
+   "id": "4b6f3e9f8b29",
+   "type": "news",
+   "source": "hespress-fr",
+   "region": "maroc",
+   "lang": "fr",
+   "title": "Contrefaçon : la camelote venue d’Algérie stoppée à Marseille",
+   "url": "https://fr.hespress.com/502357-contrefacon-la-camelote-venue-dalgerie-stoppee-a-marseille.html",
+   "published": "2026-12-30T15:20:45Z",
+   "first_seen": "2026-12-30T22:47:55Z",
+   "last_seen": "2026-12-30T22:47:55Z"
+  },
   {
    "id": "533e4197ca82",
    "type": "trend",
@@ -1073,30 +3159,6 @@
    ]
   },
   {
-   "id": "0e090af50ffd",
-   "type": "news",
-   "source": "bbc-world",
-   "region": "world",
-   "lang": "en",
-   "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
-   "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo",
-   "published": "2026-12-30T15:10:12Z",
-   "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
-  },
-  {
-   "id": "c707424db891",
-   "type": "news",
-   "source": "bbc-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "الجيش الإسرائيلي يعلن استهداف حافلة يقول إنها شحنة أسلحة لحزب الله في طرابلس شمال لبنان",
-   "url": "https://www.bbc.com/arabic/articles/cvx220g5zzkeo",
-   "published": "2026-12-30T15:09:44Z",
-   "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
-  },
-  {
    "id": "34e46dff65d2",
    "type": "news",
    "source": "hespress",
@@ -1118,7 +3180,7 @@
    "url": "https://www.aljazeera.com/news/2026/12/30/indian-airline-spicejet-extends-flight-suspensions-as-financial-woes-deepen",
    "published": "2026-12-30T15:08:04Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "8e4094ada1e0",
@@ -1130,19 +3192,7 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba",
    "published": "2026-12-30T15:02:12Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
-  },
-  {
-   "id": "62af7c25efa9",
-   "type": "news",
-   "source": "bbc-world",
-   "region": "world",
-   "lang": "en",
-   "title": "Bishop says more than 30 Christians beheaded in Mozambique",
-   "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o",
-   "published": "2026-12-30T15:01:36Z",
-   "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "ac212cde52f3",
@@ -1361,18 +3411,6 @@
    "last_seen": "2026-12-30T15:15:58Z"
   },
   {
-   "id": "1d36f9f69502",
-   "type": "news",
-   "source": "bbc-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "التحالف يعلن اعتراض صاروخين ومسيرتين، والحوثيون يقولون إن 12 شخصاً قُتلوا في غارة على محافظة الضالع",
-   "url": "https://www.bbc.com/arabic/articles/cr4ggplw8pg9o",
-   "published": "2026-12-30T13:30:44Z",
-   "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
-  },
-  {
    "id": "d3f3f30a73af",
    "type": "news",
    "source": "f24-ar",
@@ -1394,7 +3432,7 @@
    "url": "https://www.yabiladi.com/articles/details/211893/rabat-cardinal-cristobal-lopez-romero.html",
    "published": "2026-12-30T13:18:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "1c718ebf0922",
@@ -1406,7 +3444,7 @@
    "url": "https://www.yabiladi.com/articles/details/211890/reporte-congres-decembre-2027-fond.html",
    "published": "2026-12-30T13:17:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "49cb353b9f75",
@@ -1493,18 +3531,6 @@
    "last_seen": "2026-12-30T15:15:58Z"
   },
   {
-   "id": "947e0ad768b5",
-   "type": "news",
-   "source": "bbc-world",
-   "region": "world",
-   "lang": "en",
-   "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
-   "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o",
-   "published": "2026-12-30T13:03:45Z",
-   "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
-  },
-  {
    "id": "67c9dbc8d3fc",
    "type": "news",
    "source": "bbc-world",
@@ -1514,7 +3540,7 @@
    "url": "https://www.bbc.co.uk/news/videos/cr7443w7kyp7o",
    "published": "2026-12-30T13:02:34Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "625085ae69c4",
@@ -1562,7 +3588,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo",
    "published": "2026-12-30T12:51:21Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "6233f3181ee3",
@@ -1610,7 +3636,7 @@
    "url": "https://www.bbc.com/arabic/articles/cm622ky66d75o",
    "published": "2026-12-30T12:27:29Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "25eb5aea61b1",
@@ -1730,7 +3756,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko",
    "published": "2026-12-30T11:56:25Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "1139bca4a236",
@@ -1742,7 +3768,7 @@
    "url": "https://www.bbc.com/arabic/articles/cwm22y4g2793o",
    "published": "2026-12-30T11:56:02Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "4c84fdc8ea14",
@@ -1790,7 +3816,7 @@
    "url": "https://www.bbc.co.uk/news/articles/c64ggenxepklo",
    "published": "2026-12-30T11:50:23Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "b6806b4f3c77",
@@ -1802,7 +3828,7 @@
    "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo",
    "published": "2026-12-30T11:43:44Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "0ae30142b14f",
@@ -1814,7 +3840,7 @@
    "url": "https://www.yabiladi.com/articles/details/211877/tindouf-polisario-menace-militants-critiques.html",
    "published": "2026-12-30T11:43:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "b97c87640da7",
@@ -1898,7 +3924,7 @@
    "url": "https://www.yabiladi.com/articles/details/211867/france-prison-pour-sept-personnes.html",
    "published": "2026-12-30T11:40:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "7a5e3546e0dc",
@@ -1910,7 +3936,7 @@
    "url": "https://www.yabiladi.com/articles/details/211874/maroc-israel-conviennent-renforcer-leur.html",
    "published": "2026-12-30T11:38:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "8fe14c6a3cdd",
@@ -1922,7 +3948,7 @@
    "url": "https://www.yabiladi.com/articles/details/211871/canaries-craignent-touristes-britanniques-allemands.html",
    "published": "2026-12-30T11:37:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "b336baf6e1b3",
@@ -1946,7 +3972,7 @@
    "url": "https://www.yabiladi.com/articles/details/211864/ksour-kasbahs-maroc-ministere-detaille.html",
    "published": "2026-12-30T11:36:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "78718dc43cd0",
@@ -1982,7 +4008,7 @@
    "url": "https://www.yabiladi.com/articles/details/211865/maroc-campagne-agricole-2026-2027-conserve.html",
    "published": "2026-12-30T11:33:00Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "70fdd38419a5",
@@ -2006,7 +4032,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o",
    "published": "2026-12-30T11:30:30Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "4643d68c2fb7",
@@ -2198,7 +4224,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
    "published": "2026-12-30T10:47:35Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "7ab95b12102d",
@@ -2246,7 +4272,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cmgee132pp40o",
    "published": "2026-12-30T10:28:38Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "5049e140eb71",
@@ -2282,7 +4308,7 @@
    "url": "https://www.bbc.com/arabic/articles/ck244105v523o",
    "published": "2026-12-30T10:16:01Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "146f465b9467",
@@ -2510,7 +4536,7 @@
    "url": "https://www.bbc.com/arabic/articles/cw622rprg86ro",
    "published": "2026-12-30T08:33:42Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "fba38b8355cb",
@@ -2522,7 +4548,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
    "published": "2026-12-30T08:25:19Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "1c03f33ec7fd",
@@ -2558,7 +4584,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo",
    "published": "2026-12-30T07:09:20Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "e8e03b98b026",
@@ -2606,7 +4632,7 @@
    "url": "https://www.bbc.co.uk/news/videos/cwlyy3x7j8xmo",
    "published": "2026-12-30T06:10:02Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "1d2b363a61d2",
@@ -2618,7 +4644,7 @@
    "url": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo",
    "published": "2026-12-30T06:05:25Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "93243711ec5a",
@@ -2642,7 +4668,7 @@
    "url": "https://www.bbc.com/arabic/articles/c8vg22vxepr4o",
    "published": "2026-12-30T04:22:20Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "09751f324e9d",
@@ -2654,7 +4680,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cq999vg4y8lpo",
    "published": "2026-12-30T03:31:51Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "92d15510894f",
@@ -2690,7 +4716,7 @@
    "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo",
    "published": "2026-12-30T01:03:49Z",
    "first_seen": "2026-12-30T15:15:58Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "3e61f182ebea",
@@ -2824,38 +4850,6 @@
      "title": "أسعار الأسماك والمأكولات البحرية في سوق العبور اليوم الأحد.. 77 جنيها لكيلو البلطي",
      "url": "https://www.masrawy.com/news/news_economy/details/2026/12/27/3099881/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D9%83-%D9%88%D8%A7%D9%84%D9%85%D8%A3%D9%83%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-77-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D9%84%D9%83%D9%8A%D9%84%D9%88-%D8%A7%D9%84%D8%A8%D9%84%D8%B7%D9%8A",
      "source": "Masrawy"
-    }
-   ],
-   "first_seen": "2026-12-29T22:44:39Z",
-   "last_seen": "2026-12-29T22:44:39Z",
-   "days": [
-    "2026-12-29"
-   ]
-  },
-  {
-   "id": "70c1e2b9244a",
-   "type": "trend",
-   "source": "trends-ma",
-   "region": "maroc",
-   "title": "premier league",
-   "url": "https://trends.google.com/trends/explore?q=premier+league&geo=MA&date=now+7-d",
-   "published": "2026-12-29T19:50:00Z",
-   "volume": "2000+",
-   "news": [
-    {
-     "title": "Hull City 0-5 Leeds United: Daniel Farke's side brush aside Hull to move into top four",
-     "url": "https://www.bbc.com/sport/football/live/ckreez4znq0jt",
-     "source": "BBC"
-    },
-    {
-     "title": "Hull 0-5 Leeds (Dec 29, 2026) Game Analysis",
-     "url": "https://www.espn.com/soccer/report/_/gameId/401879190",
-     "source": "ESPN"
-    },
-    {
-     "title": "Leeds United climb into Premier League's top four but need Dominic Calvert-Lewin to maintain strong play",
-     "url": "https://www.cbssports.com/soccer/news/leeds-united-climb-into-premier-leagues-top-four-but-need-dominic-calvert-lewin-to-maintain-strong-play/",
-     "source": "CBS Sports"
     }
    ],
    "first_seen": "2026-12-29T22:44:39Z",
@@ -4346,7 +6340,7 @@
    "url": "https://www.bbc.com/arabic/articles/cme88y629ky2o",
    "published": "2026-12-29T17:56:04Z",
    "first_seen": "2026-12-29T22:44:39Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "404f3ad57bf8",
@@ -6290,7 +8284,7 @@
    "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o",
    "published": "2026-12-29T13:34:52Z",
    "first_seen": "2026-12-29T22:44:39Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "7f45f159a32d",
@@ -6413,42 +8407,6 @@
    "last_seen": "2026-12-29T22:44:39Z"
   },
   {
-   "id": "45758cc1b6ff",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’",
-   "url": "https://www.aljazeera.com/news/2026/12/29/israeli-former-pm-bennett-submits-bill-to-designate-qatar-as-enemy-state",
-   "published": "2026-12-29T13:03:00Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "cdf1a61fb3c9",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Avalanche kills four soldiers in Indian-administered Kashmir",
-   "url": "https://www.aljazeera.com/news/2026/12/29/avalanche-kills-four-soldiers-in-indian-administered-kashmir",
-   "published": "2026-12-29T13:01:13Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "138822437f68",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Lebanon’s second airport brings optimism over potential economic boost",
-   "url": "https://www.aljazeera.com/features/2026/12/29/lebanons-second-airport-brings-optimism-over-potential-economic-boost",
-   "published": "2026-12-29T13:00:27Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "4c36c1a857a1",
    "type": "news",
    "source": "hespress",
@@ -6471,18 +8429,6 @@
    "published": "2026-12-29T12:59:23Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T22:44:39Z"
-  },
-  {
-   "id": "3118af680723",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "What ties does Cuba have to Russia and China, and could they act?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/what-ties-does-cuba-have-to-russia-and-china-and-could-they-act",
-   "published": "2026-12-29T12:46:45Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
   },
   {
    "id": "8851214b318c",
@@ -6629,18 +8575,6 @@
    "last_seen": "2026-12-29T15:51:07Z"
   },
   {
-   "id": "6b0d5d8ed8ab",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "What did Sheikh Hasina achieve by a failed attempt to return to Bangladesh?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/what-did-sheikh-hasina-achieve-by-a-failed-attempt-to-return-to-bangladesh",
-   "published": "2026-12-29T12:07:57Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "0312238c65c9",
    "type": "news",
    "source": "aljazeera-ar",
@@ -6665,42 +8599,6 @@
    "last_seen": "2026-12-29T22:44:39Z"
   },
   {
-   "id": "b444b3093be5",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Why has Sudan’s army accused Ethiopia of supporting rebel RSF?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/why-has-sudans-army-accused-ethiopia-of-supporting-rebel-rsf",
-   "published": "2026-12-29T11:55:12Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "7c6780deda98",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "مشروع بينيت لتصنيف قطر \"دولة معادية\" يفجر غضبا وتضامنا مع الدوحة",
-   "url": "https://www.aljazeera.net/news/2026/12/29/%d9%85%d8%b4%d8%b1%d9%88%d8%b9-%d8%a8%d9%8a%d9%86%d9%8a%d8%aa-%d9%84%d8%aa%d8%b5%d9%86%d9%8a%d9%81-%d9%82%d8%b7%d8%b1-%d8%af%d9%88%d9%84%d8%a9-%d9%85%d8%b9%d8%a7%d8%af%d9%8a%d8%a9",
-   "published": "2026-12-29T11:47:52Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "d701734f7658",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "طالبا جامعة يكشفان ثغرة خطيرة في شبكة ستارلينك",
-   "url": "https://www.aljazeera.net/tech/2026/12/29/%d8%b7%d8%a7%d9%84%d8%a8%d8%a7-%d8%ac%d8%a7%d9%85%d8%b9%d8%a9-%d9%8a%d9%83%d8%b4%d9%81%d8%a7%d9%86-%d8%ab%d8%ba%d8%b1%d8%a9-%d8%ae%d8%b7%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%b4%d8%a8%d9%83%d8%a9",
-   "published": "2026-12-29T11:44:23Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "a5dbab94b543",
    "type": "news",
    "source": "f24-ar",
@@ -6711,18 +8609,6 @@
    "published": "2026-12-29T11:43:33Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T22:44:39Z"
-  },
-  {
-   "id": "667bbcabfad0",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "محكمة بولندية تبحث عن رجل ولد في القرن الـ19 لتثبت وفاته",
-   "url": "https://www.aljazeera.net/misc/2026/12/29/%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d8%a8%d9%88%d9%84%d9%86%d8%af%d9%8a%d8%a9-%d8%aa%d8%a8%d8%ad%d8%ab-%d8%b9%d9%86-%d8%b1%d8%ac%d9%84-%d9%88%d9%84%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d9%82%d8%b1%d9%86",
-   "published": "2026-12-29T11:41:20Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
   },
   {
    "id": "515b6c2e9ef5",
@@ -6737,78 +8623,6 @@
    "last_seen": "2026-12-29T15:51:07Z"
   },
   {
-   "id": "a11a98adfeb6",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "عقوبة قاسية وغرامة على لاعب جزائري حاول ضرب الحكم",
-   "url": "https://www.aljazeera.net/sport/2026/12/29/%d8%b9%d9%82%d9%88%d8%a8%d8%a9-%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d8%af%d9%8a%d9%86-%d8%a8%d9%83%d9%88%d8%b4-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1",
-   "published": "2026-12-29T11:39:41Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "791994169a98",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "In Miami, US strikes on Cuba draw mixed emotions",
-   "url": "https://www.aljazeera.com/news/2026/12/29/in-miami-us-strikes-on-cuba-draw-mixed-emotions",
-   "published": "2026-12-29T11:36:38Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "2de33ec632c0",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "احتجاجات وقطع طرق في القصير بعد وفاة سجين سوري في لبنان",
-   "url": "https://www.aljazeera.net/news/2026/12/29/%d9%82%d8%b7%d8%b9-%d8%b7%d8%b1%d9%82%d8%a7%d8%aa-%d9%88%d8%a7%d8%ad%d8%aa%d8%ac%d8%a7%d8%ac%d8%a7%d8%aa-%d9%81%d9%8a-%d8%a7%d9%84%d9%82%d8%b5%d9%8a%d8%b1-%d8%a8%d8%b9%d8%af-%d9%88%d9%81%d8%a7%d8%a9",
-   "published": "2026-12-29T11:36:03Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "29766f9ad720",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "استطلاع: 52% من الأمريكيين يعارضون ضرب كوبا",
-   "url": "https://www.aljazeera.net/news/2026/12/29/52-%d8%a8%d8%a7%d9%84%d9%85%d8%a6%d8%a9-%d9%85%d9%86-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d9%8a%d9%86-%d9%8a%d8%b9%d8%a7%d8%b1%d8%b6%d9%88%d9%86-%d8%b6%d8%b1%d8%a8-%d9%83%d9%88%d8%a8%d8%a7",
-   "published": "2026-12-29T11:35:46Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "0b03c3bb38a7",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "نتنياهو يرفض إخلاء مسكن مخصص لآيزنكوت.. بماذا يتذرّع؟",
-   "url": "https://www.aljazeera.net/news/2026/12/29/%d9%86%d8%aa%d9%86%d9%8a%d8%a7%d9%87%d9%88-%d9%8a%d8%b1%d9%81%d8%b6-%d8%a5%d8%ae%d9%84%d8%a7%d8%a1-%d9%85%d8%b3%d9%83%d9%86-%d9%85%d8%ae%d8%b5%d8%b5-%d9%84%d8%a2%d9%8a%d8%b2%d9%86%d9%83%d9%88%d8%aa",
-   "published": "2026-12-29T11:35:35Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "420c107993d4",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "قاليباف: هجوم أمريكا على كوبا تغطية على إخفاقاتها أمام إيران",
-   "url": "https://www.aljazeera.net/news/2026/12/29/%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d8%a8%d8%b1%d9%84%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%a5%d9%8a%d8%b1%d8%a7%d9%86%d9%8a-%d8%a7%d9%84%d9%87%d8%ac%d9%88%d9%85",
-   "published": "2026-12-29T11:35:26Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "4aee356acf4b",
    "type": "news",
    "source": "f24-ar",
@@ -6819,18 +8633,6 @@
    "published": "2026-12-29T11:34:59Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T22:44:39Z"
-  },
-  {
-   "id": "eacfe2fecfd3",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Cristiano Ronaldo urges world leaders to ‘stop the wars’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/cristiano-ronaldo-urges-world-leaders-to-stop-the-wars",
-   "published": "2026-12-29T11:34:46Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
   },
   {
    "id": "56c4e48c443d",
@@ -6857,30 +8659,6 @@
    "last_seen": "2026-12-29T22:44:39Z"
   },
   {
-   "id": "462ba09091b0",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "موانئ أمريكا اللاتينية عام 2026.. ساحة نفوذ ملتهبة بين واشنطن وبكين",
-   "url": "https://www.aljazeera.net/ebusiness/2026/12/29/%d9%85%d9%88%d8%a7%d9%86%d8%a6-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7-%d8%a7%d9%84%d9%84%d8%a7%d8%aa%d9%8a%d9%86%d9%8a%d8%a9-%d9%81%d9%8a-%d8%b9%d8%a7%d9%85-2026-%d8%b3%d8%a7%d8%ad%d8%a9",
-   "published": "2026-12-29T11:27:39Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "c72c5dd37975",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Britain cannot support US strike on Cuba, Foreign Secretary says",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says",
-   "published": "2026-12-29T11:23:03Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "cd7583aa3002",
    "type": "news",
    "source": "bbc-world",
@@ -6905,42 +8683,6 @@
    "last_seen": "2026-12-30T15:15:58Z"
   },
   {
-   "id": "d16c7e13c3ee",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "الحكم بحبس مسؤول عراقي 5 سنوات وإلزامه بدفع 8.6 ملايين دولار",
-   "url": "https://www.aljazeera.net/ebusiness/2026/12/29/%d8%ad%d9%83%d9%85-%d8%a8%d8%ad%d8%a8%d8%b3-%d9%85%d8%b3%d8%a4%d9%88%d9%84-%d8%b9%d8%b1%d8%a7%d9%82%d9%8a-5-%d8%b3%d9%86%d9%88%d8%a7%d8%aa-%d9%88%d8%a5%d9%84%d8%b2%d8%a7%d9%85%d9%87",
-   "published": "2026-12-29T11:16:19Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "b4c51dc85100",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "وُلدا معا وسيفترقان.. دراسة تكشف مصير العنقود المزدوج في كوكبة برشاوس",
-   "url": "https://www.aljazeera.net/science/2026/12/29/%d9%88%d9%84%d8%af%d8%a7-%d9%85%d8%b9%d8%a7-%d9%88%d8%b3%d9%8a%d9%81%d8%aa%d8%b1%d9%82%d8%a7%d9%86-%d8%af%d8%b1%d8%a7%d8%b3%d8%a9-%d8%aa%d9%83%d8%b4%d9%81-%d9%85%d8%b5%d9%8a%d8%b1",
-   "published": "2026-12-29T11:09:41Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "2356683e7416",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "شبح \"الخيانة\" يلاحق دوناروما.. وجهة محتملة تشعل الجدل في إيطاليا",
-   "url": "https://www.aljazeera.net/sport/2026/12/29/%d8%af%d9%88%d9%86%d8%a7%d8%b1%d9%88%d9%85%d8%a7-%d8%a5%d9%86%d8%aa%d8%b1-%d9%85%d9%8a%d9%84%d8%a7%d9%86-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a",
-   "published": "2026-12-29T11:06:05Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "b293fc6f83bc",
    "type": "news",
    "source": "hespress-fr",
@@ -6949,54 +8691,6 @@
    "title": "Chambre des représentants: adoption en commission du PL organique relative à la Chambre des conseillers",
    "url": "https://fr.hespress.com/502229-chambre-des-representants-adoption-en-commission-du-pl-organique-relative-a-la-chambre-des-conseillers.html",
    "published": "2026-12-29T11:02:42Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "cd32620a92e6",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "صراع الموانئ بأمريكا اللاتينية.. كيف تتنافس بكين وواشنطن؟",
-   "url": "https://www.aljazeera.net/video/2026/12/29/%d8%b5%d8%b1%d8%a7%d8%b9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d9%86%d8%a6-%d9%81%d9%8a-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7-%d8%a7%d9%84%d9%84%d8%a7%d8%aa%d9%8a%d9%86%d9%8a%d8%a9-%d9%83%d9%8a%d9%81",
-   "published": "2026-12-29T11:02:34Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "88362d85225e",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "حصاد مر.. تجار القدس يودّعون عام الشلل والخسائر",
-   "url": "https://www.aljazeera.net/politics/2026/12/29/%d8%a7%d9%84%d9%82%d8%af%d8%b3-%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d8%aa%d8%ac%d8%a7%d8%b1-%d9%81%d9%84%d8%b3%d8%b7%d9%8a%d9%86-%d8%a7%d8%ad%d8%aa%d9%84%d8%a7%d9%84",
-   "published": "2026-12-29T11:00:36Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "2f91ab7e9233",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Gaza tents flood as officials warn storm poses ‘extreme danger’",
-   "url": "https://www.aljazeera.com/news/2026/12/29/gaza-tents-flooded-as-officials-warn-storm-poses-extreme-danger",
-   "published": "2026-12-29T10:59:24Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "6d9cd6f8f161",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "الذكاء الاصطناعي يكتب ثم يزوّر سجل كتابته لكي لا ينكشف",
-   "url": "https://www.aljazeera.net/tech/2026/12/29/%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%8a%d9%83%d8%aa%d8%a8-%d8%ab%d9%85-%d9%8a%d8%b2%d9%88%d8%b1-%d8%b3%d8%ac%d9%84",
-   "published": "2026-12-29T10:58:25Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T15:51:07Z"
   },
@@ -7013,30 +8707,6 @@
    "last_seen": "2026-12-29T22:44:39Z"
   },
   {
-   "id": "6c05fbd2166d",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "The Cuba attack: A desperate attempt to distract",
-   "url": "https://www.aljazeera.com/opinions/2026/12/29/the-cuba-attack-a-desperate-attempt-to-distract",
-   "published": "2026-12-29T10:53:42Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "d57ff3afe9e5",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "32 دقيقة هزّت كوبا في أحلك ساعات الليل",
-   "url": "https://www.aljazeera.net/politics/2026/12/29/32-%d8%af%d9%82%d9%8a%d9%82%d8%a9-%d9%87%d8%b2%d8%aa-%d9%83%d9%88%d8%a8%d8%a7-%d9%81%d9%8a-%d8%a3%d8%ad%d9%84%d9%83-%d8%b3%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d9%84%d9%8a%d9%84",
-   "published": "2026-12-29T10:51:23Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "3795c4cb2bdb",
    "type": "news",
    "source": "f24-ar",
@@ -7049,42 +8719,6 @@
    "last_seen": "2026-12-29T22:44:39Z"
   },
   {
-   "id": "bdbfe18d16d8",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "وول ستريت تتراجع والأسهم الأوروبية ترتفع بعد ضربات كوبا",
-   "url": "https://www.aljazeera.net/ebusiness/2026/12/29/%d9%88%d9%88%d9%84-%d8%b3%d8%aa%d8%b1%d9%8a%d8%aa-%d8%aa%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d9%88%d8%a7%d9%84%d8%a3%d8%b3%d9%87%d9%85-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a%d8%a9",
-   "published": "2026-12-29T10:42:34Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "d2453c6f234e",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Fight, submit or rise up? What are Cuba’s options after US attack?",
-   "url": "https://www.aljazeera.com/news/2026/12/29/fight-submit-or-rise-up-what-are-cubas-options-after-us-attack",
-   "published": "2026-12-29T10:41:31Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "fb4f8726335d",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "بعد 11 دقيقة في الليغا.. ريال مدريد يعلن إعارة لاعبه الشاب",
-   "url": "https://www.aljazeera.net/sport/2026/12/29/%d8%a8%d8%b9%d8%af-11-%d8%af%d9%82%d9%8a%d9%82%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%84%d9%8a%d8%ba%d8%a7-%d8%b1%d9%8a%d8%a7%d9%84-%d9%85%d8%af%d8%b1%d9%8a%d8%af-%d9%8a%d8%b9%d9%84%d9%86",
-   "published": "2026-12-29T10:36:42Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "f695ff2e4310",
    "type": "news",
    "source": "f24-ar",
@@ -7095,42 +8729,6 @@
    "published": "2026-12-29T10:32:57Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T22:44:39Z"
-  },
-  {
-   "id": "e8acfd1cc92e",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "\"لعبة خطيرة\".. لافروف يتهم زيلينسكي بتوسيع الحرب ويحذر من مواجهة مباشرة مع الناتو",
-   "url": "https://www.aljazeera.net/news/2026/12/29/%d9%85%d8%b9-%d8%a7%d8%b3%d8%aa%d8%a6%d9%86%d8%a7%d9%81-%d8%a7%d9%84%d8%aa%d8%b5%d8%b9%d9%8a%d8%af-%d9%84%d8%a7%d9%81%d8%b1%d9%88%d9%81-%d9%84%d8%a7-%d9%85%d8%b5%d9%84%d8%ad%d8%a9",
-   "published": "2026-12-29T10:28:37Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "6faf43f5ecec",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "\"بو سمرة\" رابع ناقلة غاز قطرية تُستهدف خلال شهر.. ماذا يكشف مسارها؟",
-   "url": "https://www.aljazeera.net/news/2026/12/29/%d8%a8%d9%88-%d8%b3%d9%85%d8%b1%d8%a9-%d8%b1%d8%a7%d8%a8%d8%b9-%d9%86%d8%a7%d9%82%d9%84%d8%a9-%d8%ba%d8%a7%d8%b2-%d9%82%d8%b7%d8%b1%d9%8a%d8%a9-%d8%aa%d8%b3%d8%aa%d9%87%d8%af%d9%81",
-   "published": "2026-12-29T10:28:30Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "4dce127fe265",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "معارك تعز.. نزوح من القصف إلى مناطق لا تخلو من الخطر",
-   "url": "https://www.aljazeera.net/politics/2026/12/29/%d9%85%d8%b9%d8%a7%d8%b1%d9%83-%d8%aa%d8%b9%d8%b2-%d9%86%d8%b2%d9%88%d8%ad-%d9%85%d9%86-%d8%a7%d9%84%d9%82%d8%b5%d9%81-%d8%a5%d9%84%d9%89-%d9%85%d9%86%d8%a7%d8%b7%d9%82-%d9%84%d8%a7",
-   "published": "2026-12-29T10:27:56Z",
-   "first_seen": "2026-12-29T15:43:38Z",
-   "last_seen": "2026-12-29T15:43:38Z"
   },
   {
    "id": "2e68bcf8af07",
@@ -7169,18 +8767,6 @@
    "last_seen": "2026-12-29T15:51:07Z"
   },
   {
-   "id": "68f96c41bfa3",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Cubans describe shrapnel falling on homes during US attack",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/cubans-describe-shrapnel-falling-on-homes-during-us-attack",
-   "published": "2026-12-29T10:18:34Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "7bfc6bc54a9f",
    "type": "news",
    "source": "f24-ar",
@@ -7189,18 +8775,6 @@
    "title": "كوبا.. إلى أي مدى يمكن أن يصل التدخل الأمريكي؟",
    "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261229-%D9%83%D9%88%D8%A8%D8%A7-%D8%A5%D9%84%D9%89-%D8%A3%D9%8A-%D9%85%D8%AF%D9%89-%D9%8A%D9%85%D9%83%D9%86-%D8%A3%D9%86-%D9%8A%D8%B5%D9%84-%D8%A7%D9%84%D8%AA%D8%AF%D8%AE%D9%84-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A",
    "published": "2026-12-29T10:03:49Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "18a902af6c83",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Africa’s cocoa farmers should not foot Europe’s green bill",
-   "url": "https://www.aljazeera.com/opinions/2026/12/29/africas-cocoa-farmers-should-not-foot-europes-green-bill",
-   "published": "2026-12-29T10:03:12Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T15:51:07Z"
   },
@@ -7241,18 +8815,6 @@
    "last_seen": "2026-12-29T15:51:07Z"
   },
   {
-   "id": "c7ef970eadc9",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace",
-   "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace",
-   "published": "2026-12-29T09:43:25Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
    "id": "0210a0a0bdf7",
    "type": "news",
    "source": "f24-ar",
@@ -7261,18 +8823,6 @@
    "title": "ترامب يبرر ضرباته على كوبا وهافانا تتهم واشنطن باستهداف سيادتها",
    "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261229-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%A8%D8%B1%D8%B1-%D8%B6%D8%B1%D8%A8%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D9%83%D9%88%D8%A8%D8%A7-%D9%88%D9%87%D8%A7%D9%81%D8%A7%D9%86%D8%A7-%D8%AA%D8%AA%D9%87%D9%85-%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-%D8%A8%D8%A7%D8%B3%D8%AA%D9%87%D8%AF%D8%A7%D9%81-%D8%B3%D9%8A%D8%A7%D8%AF%D8%AA%D9%87%D8%A7",
    "published": "2026-12-29T09:42:57Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "0e019d6bf836",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Black Sun, Crusader cross: How far-right symbols spread across borders",
-   "url": "https://www.aljazeera.com/features/longform/2026/12/29/black-sun-crusader-cross-how-far-right-symbols-spread-across-borders",
-   "published": "2026-12-29T09:38:12Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T15:51:07Z"
   },
@@ -7309,30 +8859,6 @@
    "title": "الأمم المتحدة تحذّر من تصاعد القتال على الحدود بين السودان وإثيوبيا",
    "url": "https://www.bbc.com/arabic/articles/ckp88ydv38l7o",
    "published": "2026-12-29T09:21:28Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "0688ee50ecad",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Seven killed as ethnic violence flares in India’s Manipur",
-   "url": "https://www.aljazeera.com/news/2026/12/29/seven-killed-as-ethnic-violence-flares-in-indias-manipur",
-   "published": "2026-12-29T09:17:09Z",
-   "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-29T15:51:07Z"
-  },
-  {
-   "id": "62da068967bd",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Cristiano Ronaldo makes plea for world peace: ‘Stop the wars’",
-   "url": "https://www.aljazeera.com/sports/2026/12/29/cristiano-ronaldo-plea-world-peace-stop-the-wars-united-states-cuba-trump",
-   "published": "2026-12-29T09:08:44Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T15:51:07Z"
   },
@@ -7394,7 +8920,7 @@
    "url": "https://www.bbc.com/arabic/articles/c63ee3x3ypdqo",
    "published": "2026-12-29T06:29:54Z",
    "first_seen": "2026-12-29T15:33:40Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "e30687de8010",
@@ -8462,7 +9988,7 @@
    "url": "https://www.bbc.com/arabic/articles/crjww4w7z7e8o",
    "published": "2026-12-28T19:42:55Z",
    "first_seen": "2026-12-28T19:57:48Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "a93a2a1c9eee",
@@ -9101,30 +10627,6 @@
    "published": "2026-12-28T19:00:14Z",
    "first_seen": "2026-12-29T15:33:40Z",
    "last_seen": "2026-12-29T22:44:39Z"
-  },
-  {
-   "id": "13ebc675d726",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Thailand’s Supreme Court suspends 25 senators in alleged vote-rigging case",
-   "url": "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case",
-   "published": "2026-12-28T18:41:07Z",
-   "first_seen": "2026-12-28T19:18:22Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
-   "id": "05399f0b60aa",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "‘Treacherous attack’: Cuba severs diplomatic ties with US",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us",
-   "published": "2026-12-28T18:40:56Z",
-   "first_seen": "2026-12-28T19:18:22Z",
-   "last_seen": "2026-12-28T19:57:48Z"
   },
   {
    "id": "07a5f26a573c",
@@ -9819,30 +11321,6 @@
    "last_seen": "2026-12-28T19:57:48Z"
   },
   {
-   "id": "476650486dc9",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Damage and destruction at Cuban site after US strikes",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/damage-and-destruction-at-cuban-site-after-us-strikes",
-   "published": "2026-12-28T18:20:01Z",
-   "first_seen": "2026-12-28T18:34:06Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
-   "id": "bce09c59cbf6",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
-   "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland",
-   "published": "2026-12-28T18:15:48Z",
-   "first_seen": "2026-12-28T18:34:06Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
    "id": "1d9c9900d797",
    "type": "trend",
    "source": "trends-fr",
@@ -10036,18 +11514,6 @@
    "url": "https://fr.hespress.com/502157-globe-soccer-awards-2026-achraf-hakimi-sacre-meilleur-defenseur-du-monde.html",
    "published": "2026-12-28T18:06:44Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
-   "id": "09171293383b",
-   "type": "news",
-   "source": "aljazeera-en",
-   "region": "world",
-   "lang": "en",
-   "title": "Trump: Cuba was ‘a direct threat to our homeland’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our",
-   "published": "2026-12-28T17:52:55Z",
-   "first_seen": "2026-12-28T18:34:06Z",
    "last_seen": "2026-12-28T19:57:48Z"
   },
   {
@@ -10255,42 +11721,6 @@
    "last_seen": "2026-12-28T19:18:22Z"
   },
   {
-   "id": "92a87db61c36",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "مصالح اقتصادية وحسابات سياسية.. ما رهانات التقارب السوري المصري؟",
-   "url": "https://www.aljazeera.net/news/2026/12/28/%d9%85%d8%b5%d8%a7%d9%84%d8%ad-%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af%d9%8a%d8%a9-%d9%88%d8%ad%d8%b3%d8%a7%d8%a8%d8%a7%d8%aa-%d8%b3%d9%8a%d8%a7%d8%b3%d9%8a%d8%a9-%d9%85%d8%a7",
-   "published": "2026-12-28T16:44:43Z",
-   "first_seen": "2026-12-28T19:57:48Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
-   "id": "40d685662a8b",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "باغ جهلستون.. حكاية قصر ملكي تختزن ذاكرة كابل وتحولاتها",
-   "url": "https://www.aljazeera.net/culture/2026/12/28/%d8%a8%d8%a7%d8%ba-%d8%ac%d9%87%d9%84%d8%b3%d8%aa%d9%88%d9%86-%d8%ad%d9%83%d8%a7%d9%8a%d8%a9-%d9%82%d8%b5%d8%b1-%d9%85%d9%84%d9%83%d9%8a-%d8%aa%d8%ae%d8%aa%d8%b2%d9%86-%d8%b0%d8%a7%d9%83%d8%b1%d8%a9",
-   "published": "2026-12-28T16:44:00Z",
-   "first_seen": "2026-12-28T19:57:48Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
-   "id": "1cbfdcdfbf15",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "ناصر الخليفي يفوز بجائزة أفضل رئيس ناد في العالم للعام الثاني على التوالي",
-   "url": "https://www.aljazeera.net/sport/2026/12/28/%d9%86%d8%a7%d8%b5%d8%b1-%d8%a7%d9%84%d8%ae%d9%84%d9%8a%d9%81%d9%8a-%d8%ac%d8%a7%d8%a6%d8%b2%d8%a9-%d8%a3%d9%81%d8%b6%d9%84-%d8%b1%d8%a6%d9%8a%d8%b3-%d9%86%d8%a7%d8%af%d9%8a",
-   "published": "2026-12-28T16:37:29Z",
-   "first_seen": "2026-12-28T19:57:48Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
    "id": "ce9a1fc23f25",
    "type": "news",
    "source": "bbc-ar",
@@ -10300,18 +11730,6 @@
    "url": "https://www.bbc.com/arabic/articles/cw622e3j41j5o",
    "published": "2026-12-28T16:37:26Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-28T19:57:48Z"
-  },
-  {
-   "id": "369b86dfd49e",
-   "type": "news",
-   "source": "aljazeera-ar",
-   "region": "arab",
-   "lang": "ar",
-   "title": "سياحة الظلام.. لماذا يسافر الناس بحثا عن النجوم؟",
-   "url": "https://www.aljazeera.net/lifestyle/2026/12/28/%d8%b3%d9%8a%d8%a7%d8%ad%d8%a9-%d8%a7%d9%84%d8%b8%d9%84%d8%a7%d9%85-%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d9%8a%d8%b3%d8%a7%d9%81%d8%b1-%d8%a7%d9%84%d9%86%d8%a7%d8%b3-%d8%a8%d8%ad%d8%ab%d8%a7-%d8%b9%d9%86",
-   "published": "2026-12-28T16:33:31Z",
-   "first_seen": "2026-12-28T19:57:48Z",
    "last_seen": "2026-12-28T19:57:48Z"
   },
   {
@@ -10696,7 +12114,7 @@
    "url": "https://www.bbc.com/arabic/watch/cmr446vnq69do",
    "published": "2026-12-28T13:31:10Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "4427144863c6",
@@ -10840,7 +12258,7 @@
    "url": "https://www.bbc.com/arabic/articles/c64gg3yxpqjgo",
    "published": "2026-12-28T12:08:17Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "c9aebe57f546",
@@ -11140,7 +12558,7 @@
    "url": "https://www.bbc.com/arabic/articles/c6rmm7vn7elko",
    "published": "2026-12-27T17:43:40Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "8967dc5337b5",
@@ -11236,7 +12654,7 @@
    "url": "https://www.bbc.com/arabic/articles/ck8799yvzypeo",
    "published": "2026-12-27T04:54:08Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "ca4abf4dc9dc",
@@ -11272,7 +12690,7 @@
    "url": "https://www.bbc.com/arabic/watch/cw777jer7e4yo",
    "published": "2026-12-26T11:10:48Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "75529edc6816",
@@ -11296,7 +12714,7 @@
    "url": "https://www.bbc.com/arabic/articles/ck1llgz9zg7no",
    "published": "2026-12-25T09:50:28Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "7d38821f78e4",
@@ -11320,7 +12738,7 @@
    "url": "https://www.bbc.com/arabic/watch/cr2kk09498wqo",
    "published": "2026-12-24T16:51:44Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   },
   {
    "id": "c17c0b3861f4",
@@ -11332,7 +12750,7 @@
    "url": "https://www.bbc.com/arabic/watch/cq5yyr8p5rxko",
    "published": "2026-12-24T05:59:07Z",
    "first_seen": "2026-12-28T18:14:28Z",
-   "last_seen": "2026-12-30T15:15:58Z"
+   "last_seen": "2026-12-30T22:47:55Z"
   }
  ]
 }
